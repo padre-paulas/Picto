@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Picto — Curated Online Art Gallery
+   Custom Design Tokens, Accessibility Focus States, Toast & Vendor Overrides
+   ========================================================================== */
+
+:root {
+  --picto-canvas: #F7F5F0;
+  --picto-surface: #FFFFFF;
+  --picto-surface-muted: #EFECE4;
+  --picto-border: #E5E0D5;
+  --picto-ink: #1A1918;
+  --picto-ink-muted: #5F5B54;
+  --picto-accent: #B85334;
+  --picto-accent-hover: #9D4327;
+  --picto-accent-soft: #F7E8E2;
+  --picto-sage: #2E665A;
+  --picto-sage-soft: #E4F0ED;
+  --picto-danger: #B9382C;
+  --picto-ring: rgba(184, 83, 52, 0.35);
+}
+
+.dark {
+  --picto-canvas: #111110;
+  --picto-surface: #1B1A18;
+  --picto-surface-muted: #252320;
+  --picto-border: #2E2C28;
+  --picto-ink: #F3EFE7;
+  --picto-ink-muted: #A8A297;
+  --picto-accent: #DF7857;
+  --picto-accent-hover: #EB8D6E;
+  --picto-accent-soft: rgba(223, 120, 87, 0.14);
+  --picto-sage: #56A695;
+  --picto-sage-soft: rgba(86, 166, 149, 0.14);
+  --picto-danger: #E86B61;
+  --picto-ring: rgba(223, 120, 87, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--picto-canvas);
+  color: var(--picto-ink);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--picto-canvas);
+  color: var(--picto-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Skip Link for Keyboard Accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--picto-accent);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Consistent Accessible Focus Rings */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--picto-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--picto-ring);
+}
+
+/* Subtle Gallery Grain Background Accent */
+.gallery-hero-backdrop {
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(184, 83, 52, 0.08), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(46, 102, 90, 0.07), transparent 45%);
+}
+
+.dark .gallery-hero-backdrop {
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(223, 120, 87, 0.11), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(86, 166, 149, 0.09), transparent 45%);
+}
+
+/* Artwork Card Image Hover */
+.artwork-card-image {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.artwork-card:hover .artwork-card-image,
+.artwork-card:focus-within .artwork-card-image {
+  transform: scale(1.035);
+}
+
+/* Select Chevron Refinement */
+.picto-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24' stroke='%235F5B54' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+.dark .picto-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24' stroke='%23A8A297' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+}
+
+/* Swiper Custom Gallery Controls */
+.picto-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--picto-ink-muted);
+  opacity: 0.35;
+  transition: width 220ms ease, opacity 220ms ease, background-color 220ms ease;
+}
+
+.picto-swiper .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 9999px;
+  background: var(--picto-accent);
+  opacity: 1;
+}
+
+/* GLightbox Archival Styling */
+.glightbox-clean .gslide-description {
+  background: var(--picto-surface) !important;
+  color: var(--picto-ink) !important;
+}
+
+.glightbox-clean .gslide-title {
+  font-family: "Fraunces", Georgia, serif !important;
+  color: var(--picto-ink) !important;
+  font-weight: 500 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.glightbox-clean .gslide-desc {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  color: var(--picto-ink-muted) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Fallback Modal Lightbox (used seamlessly if CDN is offline) */
+.picto-modal-backdrop {
+  background-color: rgba(17, 17, 16, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+/* Custom Toast Container & Transitions */
+#picto-toast-container {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  max-width: min(24rem, calc(100vw - 2.5rem));
+  pointer-events: none;
+}
+
+.picto-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--picto-border);
+  background-color: var(--picto-surface);
+  color: var(--picto-ink);
+  box-shadow: 0 12px 32px -8px rgba(17, 17, 16, 0.22);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  animation: picto-toast-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.picto-toast.is-leaving {
+  animation: picto-toast-out 200ms ease forwards;
+}
+
+.picto-toast-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+  background-color: var(--picto-accent);
+}
+
+.picto-toast[data-variant="success"] .picto-toast-dot {
+  background-color: var(--picto-sage);
+}
+
+.picto-toast[data-variant="error"] .picto-toast-dot {
+  background-color: var(--picto-danger);
+}
+
+@keyframes picto-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes picto-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Form Validation Invalid State */
+.field-invalid {
+  border-color: var(--picto-danger) !important;
+}
+
+.field-invalid:focus-visible {
+  outline-color: var(--picto-danger);
+  box-shadow: 0 0 0 4px rgba(185, 56, 44, 0.22);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .artwork-card-image,
+  .picto-toast {
+    transition: none;
+    animation: none;
+  }
+}

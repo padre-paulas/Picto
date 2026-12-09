@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; AI Submissions — Picto AI Art Inspiration</title>
+  <meta name="description" content="Contact the Picto team or submit AI-generated visual inspiration studies with transparent model attribution for upcoming collections.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('picto_theme_v1');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              50: '#FDF4F1',
+              100: '#F9E5DE',
+              200: '#F2C7B9',
+              300: '#E8A38C',
+              400: '#DF7857',
+              500: '#CC613E',
+              600: '#B85334',
+              700: '#9A4227',
+              800: '#7D3621',
+              900: '#652D1D',
+              950: '#37140B',
+            },
+            sage: {
+              50: '#EEF6F4',
+              100: '#D8EAE6',
+              200: '#B2D5CD',
+              300: '#84BAAF',
+              400: '#56A695',
+              500: '#3D8273',
+              600: '#2E665A',
+              700: '#26534A',
+              800: '#21443D',
+              900: '#1D3933',
+              950: '#0D211D',
+            },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#F7F5F0] text-stone-900 transition-colors duration-200 dark:bg-[#111110] dark:text-stone-100">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-[#F7F5F0]/90 backdrop-blur-md dark:border-stone-800/80 dark:bg-[#111110]/90">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2.5 text-stone-900 dark:text-stone-50">
+        <img src="assets/img/logo.svg" alt="Picto logo" width="36" height="36" class="h-9 w-9 rounded-lg">
+        <div class="leading-tight">
+          <span class="font-display block text-xl font-medium tracking-tight">Picto</span>
+          <span class="font-mono-meta block text-[10px] uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400">AI Art Inspiration</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+        <a href="index.html" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Home</a>
+        <a href="gallery.html" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Gallery</a>
+        <a href="collections.html" class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">
+          <span>Collections</span>
+          <span data-collection-count class="font-mono-meta inline-flex min-w-[1.35rem] items-center justify-center rounded-full bg-accent-600 px-1.5 py-0.5 text-[11px] font-semibold text-white dark:bg-accent-500">0</span>
+        </a>
+        <a href="contact.html" aria-current="page" class="rounded-xl bg-stone-900 px-3.5 py-2 text-sm font-semibold text-white dark:bg-stone-100 dark:text-stone-950">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-accent-500 hover:text-accent-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-accent-400">
+          <svg data-theme-icon="sun" class="hidden h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg data-theme-icon="moon" class="h-4 w-4 text-stone-700 dark:text-stone-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span data-theme-label class="hidden sm:inline">Dark</span>
+        </button>
+
+        <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-700 transition hover:bg-stone-100 md:hidden dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800">
+          <svg data-menu-icon="open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg data-menu-icon="close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-panel" data-mobile-menu aria-label="Mobile navigation" class="hidden border-t border-stone-200 bg-[#F7F5F0] px-4 py-3 md:hidden dark:border-stone-800 dark:bg-[#111110]">
+      <div class="flex flex-col gap-1">
+        <a href="index.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Home</a>
+        <a href="gallery.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Gallery</a>
+        <a href="collections.html" class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">
+          <span>Collections</span>
+          <span data-collection-count class="font-mono-meta rounded-full bg-accent-600 px-2 py-0.5 text-xs font-semibold text-white">0</span>
+        </a>
+        <a href="contact.html" aria-current="page" class="rounded-xl bg-stone-900 px-3.5 py-2.5 text-sm font-semibold text-white dark:bg-stone-100 dark:text-stone-950">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <section class="border-b border-stone-200/80 bg-white/55 dark:border-stone-800/80 dark:bg-stone-950/35">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <p class="font-mono-meta text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400">AI Curation Desk</p>
+        <h1 class="font-display mt-1 text-3xl font-medium text-stone-950 sm:text-4xl dark:text-stone-50">Contact &amp; AI Art Submissions</h1>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+          Reach out to propose a new AI model showcase, submit transparently attributed AI visual studies, or suggest style categories for Picto.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Contact Details & Submission Guidelines -->
+        <aside class="flex flex-col gap-6 lg:col-span-5">
+          <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+            <h2 class="font-display text-2xl font-medium text-stone-900 dark:text-stone-50">Gallery Desk</h2>
+            <dl class="mt-5 space-y-4 text-sm">
+              <div>
+                <dt class="font-mono-meta text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Email</dt>
+                <dd class="mt-0.5 font-medium text-stone-900 dark:text-stone-100">curators@picto.gallery</dd>
+              </div>
+              <div>
+                <dt class="font-mono-meta text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Phone</dt>
+                <dd class="mt-0.5 font-medium text-stone-900 dark:text-stone-100">+380 32 258 41 90</dd>
+              </div>
+              <div>
+                <dt class="font-mono-meta text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Studio Base</dt>
+                <dd class="mt-0.5 font-medium text-stone-900 dark:text-stone-100">Lviv, Ukraine · Online Artspace</dd>
+              </div>
+              <div>
+                <dt class="font-mono-meta text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Review Hours</dt>
+                <dd class="mt-0.5 text-stone-600 dark:text-stone-400">Monday – Friday, 10:00 – 18:00 EET</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+            <h2 class="font-display text-2xl font-medium text-stone-900 dark:text-stone-50">AI Submission Guidelines</h2>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+              <li class="flex gap-2.5">
+                <span class="font-mono-meta mt-0.5 text-xs font-semibold text-accent-600 dark:text-accent-400">01</span>
+                <span><strong class="text-stone-900 dark:text-stone-100">Honest Model Attribution:</strong> Every submission must name the exact AI image model and version that generated the piece (never fictional artist personas).</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-mono-meta mt-0.5 text-xs font-semibold text-accent-600 dark:text-accent-400">02</span>
+                <span><strong class="text-stone-900 dark:text-stone-100">Image Specification:</strong> High-resolution 3:2 landscape exports (at least 1200×800 px) optimized in <code class="font-mono-meta rounded bg-stone-100 px-1.5 py-0.5 text-xs dark:bg-stone-800">.webp</code> format without watermarks.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-mono-meta mt-0.5 text-xs font-semibold text-accent-600 dark:text-accent-400">03</span>
+                <span><strong class="text-stone-900 dark:text-stone-100">Style &amp; Prompt Context:</strong> Include genre, visual style/technique, real generation year, and a concise 1–2 sentence visual direction note.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-mono-meta mt-0.5 text-xs font-semibold text-accent-600 dark:text-accent-400">04</span>
+                <span><strong class="text-stone-900 dark:text-stone-100">Response Window:</strong> Every inquiry receives a reply within 2 business days.</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Validated Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8 dark:border-stone-800 dark:bg-stone-900">
+            <h2 class="font-display text-2xl font-medium text-stone-900 dark:text-stone-50">Send an Inquiry</h2>
+            <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
+              All fields marked with <span class="text-accent-600 dark:text-accent-400">*</span> are required and validated before submission.
+            </p>
+
+            <form id="contact-form" novalidate class="mt-6 space-y-5">
+              <div>
+                <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+                  Full Name <span class="text-accent-600 dark:text-accent-400">*</span>
+                </label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" aria-describedby="error-name" class="mt-1.5 w-full rounded-xl border border-stone-300 bg-[#F7F5F0] px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-500">
+                <p id="error-name" role="alert" class="mt-1.5 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+                    Email Address <span class="text-accent-600 dark:text-accent-400">*</span>
+                  </label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="error-email" class="mt-1.5 w-full rounded-xl border border-stone-300 bg-[#F7F5F0] px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-500">
+                  <p id="error-email" role="alert" class="mt-1.5 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+                </div>
+
+                <div>
+                  <label for="contact-phone" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+                    Phone Number <span class="text-accent-600 dark:text-accent-400">*</span>
+                  </label>
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380 67 123 45 67" aria-describedby="error-phone" class="mt-1.5 w-full rounded-xl border border-stone-300 bg-[#F7F5F0] px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-500">
+                  <p id="error-phone" role="alert" class="mt-1.5 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+                  Inquiry Topic <span class="text-accent-600 dark:text-accent-400">*</span>
+                </label>
+                <select id="contact-subject" name="subject" aria-describedby="error-subject" class="picto-select mt-1.5 w-full rounded-xl border border-stone-300 bg-[#F7F5F0] px-4 py-2.5 text-sm text-stone-900 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100">
+                  <option value="">Select a topic…</option>
+                  <option value="AI Artwork & Model Submission">AI Artwork &amp; Model Submission</option>
+                  <option value="Model Showcase Suggestion">Model Showcase Suggestion</option>
+                  <option value="Visual Style & Prompt Inquiry">Visual Style &amp; Prompt Inquiry</option>
+                  <option value="General Gallery Question">General Gallery Question</option>
+                </select>
+                <p id="error-subject" role="alert" class="mt-1.5 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+                    Message <span class="text-accent-600 dark:text-accent-400">*</span>
+                  </label>
+                  <span id="message-char-count" class="font-mono-meta text-[11px] text-stone-500 dark:text-stone-400">0 / 1500 characters</span>
+                </div>
+                <textarea id="contact-message" name="message" rows="5" maxlength="1500" placeholder="Share the AI model name, visual style, and context behind the inspiration pieces you would like to feature…" aria-describedby="error-message" class="mt-1.5 w-full resize-y rounded-xl border border-stone-300 bg-[#F7F5F0] px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-500"></textarea>
+                <p id="error-message" role="alert" class="mt-1.5 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-stone-500 dark:text-stone-400">
+                  Validated client-side with XSS-safe text output.
+                </p>
+                <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400">
+                  Send Inquiry →
+                </button>
+              </div>
+            </form>
+
+            <div id="form-status-banner" role="status" aria-live="polite" class="mt-6 hidden">
+              <p id="form-status-title" class="font-semibold"></p>
+              <p id="form-status-detail" class="mt-1"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200/90 bg-white/70 dark:border-stone-800 dark:bg-stone-950/60">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <img src="assets/img/logo.svg" alt="Picto logo" width="32" height="32" class="h-8 w-8 rounded-lg">
+        <div>
+          <p class="font-display text-base font-medium text-stone-900 dark:text-stone-100">Picto AI Art Gallery</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Transparent AI art inspiration &amp; model style archive.</p>
+        </div>
+      </div>
+
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600 dark:text-stone-400">
+        <a href="index.html" class="hover:text-accent-600 dark:hover:text-accent-400">Home</a>
+        <a href="gallery.html" class="hover:text-accent-600 dark:hover:text-accent-400">Gallery</a>
+        <a href="collections.html" class="hover:text-accent-600 dark:hover:text-accent-400">Collections</a>
+        <a href="contact.html" class="hover:text-accent-600 dark:hover:text-accent-400">Contact</a>
+      </nav>
+
+      <p class="font-mono-meta text-xs text-stone-500 dark:text-stone-500">© 2026 Picto Artspace</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/theme.js"></script>
+  <script type="module" src="assets/js/form.js"></script>
+</body>
+</html>
