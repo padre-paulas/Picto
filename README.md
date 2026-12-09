@@ -29,18 +29,22 @@ Picto/
 ├── contact.html                # Contact details, transparent AI submission guidelines & RegExp-validated inquiry form
 ├── assets/
 │   ├── css/
-│   │   └── styles.css          # Warm archival palette tokens, focus states, custom toasts & vendor overrides
+│   │   ├── tailwind.min.css    # Pre-compiled, purged Tailwind CSS utility bundle (~5.8 KB gzipped)
+│   │   └── styles.css          # Warm archival palette tokens, focus states, carousel, lightbox & toast styles
 │   ├── data/
 │   │   └── data.json           # Curated catalog of 22 AI artworks across 5 real generating models
 │   ├── img/
-│   │   ├── logo.svg            # Minimalist Picto gallery emblem
-│   │   └── artworks/           # 22 optimized 3:2 .webp AI-generated visual studies
+│   │   ├── logo.svg            # Bauhaus architectural "P" Picto emblem
+│   │   └── artworks/           # 22 full-res 3:2 .webp studies + thumbs/ 600×400 responsive card thumbnails
 │   └── js/
 │       ├── theme.js            # Dark/Light Mode toggle, mobile menu & live collection counter sync
-│       ├── storage.js          # Safe localStorage CRUD (try/catch, validation, 20-item limit), catalog fetch & toasts
-│       ├── gallery.js          # Multi-filter engine, XSS-safe DOM rendering, fullscreen lightbox & home previews
-│       ├── collections.js      # Collection title editing, summary analytics & item management
+│       ├── storage.js          # Safe multi-collection localStorage CRUD, catalog fetch & toasts
+│       ├── home.js             # Lightweight home module: native scroll-snap showcase slider & collection previews
+│       ├── gallery.js          # Multi-filter engine, XSS-safe DOM rendering, fullscreen lightbox & Lists modal
+│       ├── collections.js      # Multi-collection studio: create, switch, rename, delete, analytics & scroll
 │       └── form.js             # RegExp contact form validation, textContent inline errors & toast notifications
+├── vercel.json                 # Immutable static asset Cache-Control headers for Vercel
+├── _headers                    # Immutable static asset Cache-Control headers for Netlify
 └── README.md
 ```
 

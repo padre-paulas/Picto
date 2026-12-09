@@ -87,15 +87,16 @@ export function syncCollectionBadges(state = getCollectionsState()) {
   const collectionCount = state.collections.length;
   const activeCol =
     state.collections.find((c) => c.id === state.activeCollectionId) || state.collections[0];
+  const summaryLabel = `Collections (${totalSaved} saved ${
+    totalSaved === 1 ? 'artwork' : 'artworks'
+  } across ${collectionCount} ${collectionCount === 1 ? 'collection' : 'collections'})`;
 
   document.querySelectorAll('[data-collection-count]').forEach((badge) => {
     badge.textContent = String(totalSaved);
-    badge.setAttribute(
-      'aria-label',
-      `${totalSaved} saved ${totalSaved === 1 ? 'artwork' : 'artworks'} across ${collectionCount} ${
-        collectionCount === 1 ? 'collection' : 'collections'
-      }`,
-    );
+    const parentLink = typeof badge.closest === 'function' ? badge.closest('a') : null;
+    if (parentLink) {
+      parentLink.setAttribute('aria-label', summaryLabel);
+    }
   });
 
   document.querySelectorAll('[data-collections-total]').forEach((el) => {
