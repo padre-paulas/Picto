@@ -36,7 +36,7 @@ function buildHomeMosaic(artworks, collectionTitle) {
   if (artworks.length === 0) {
     wrap.className += ' flex flex-col items-center justify-center gap-1 p-4 text-center';
     const icon = document.createElement('span');
-    icon.className = 'font-mono-meta text-lg text-stone-500 dark:text-stone-400';
+    icon.className = 'font-mono-meta text-lg text-stone-600 dark:text-stone-400';
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = '□';
 
@@ -340,7 +340,7 @@ async function initHomePage() {
           const link = document.createElement('a');
           link.href = `gallery.html?genre=${encodeURIComponent(art.genre)}`;
           link.className =
-            'mt-4 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-accent-700 transition hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300';
+            'mt-2.5 inline-flex items-center py-1.5 text-xs font-semibold uppercase tracking-wider text-accent-700 transition hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300';
           link.textContent = `Explore ${art.genre} →`;
 
           body.append(title, sub, link);

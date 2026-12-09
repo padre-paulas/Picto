@@ -413,7 +413,7 @@ async function initCollectionsPage() {
       const enlargeBtn = document.createElement('button');
       enlargeBtn.type = 'button';
       enlargeBtn.className =
-        'text-xs font-semibold text-stone-700 transition hover:text-accent-600 dark:text-stone-300 dark:hover:text-accent-400';
+        'inline-flex items-center py-1.5 px-1 -ml-1 text-xs font-semibold text-stone-700 transition hover:text-accent-700 dark:text-stone-300 dark:hover:text-accent-400';
       enlargeBtn.textContent = 'Enlarge ↗';
       enlargeBtn.addEventListener('click', () => {
         lightbox.openAt(index, enlargeBtn);

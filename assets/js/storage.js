@@ -776,7 +776,7 @@ export function showToast(message, variant = 'info', durationMs = 3600) {
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className =
-    'ml-1 -mr-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
+    'ml-1 -mr-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-stone-600 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
   closeBtn.setAttribute('aria-label', 'Dismiss notification');
 
   const ns = 'http://www.w3.org/2000/svg';

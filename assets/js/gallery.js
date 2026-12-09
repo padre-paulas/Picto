@@ -649,7 +649,7 @@ export class SaveToCollectionsModal {
 
     const eyebrow = document.createElement('p');
     eyebrow.className =
-      'font-mono-meta text-[10px] uppercase tracking-widest text-accent-600 dark:text-accent-400';
+      'font-mono-meta text-[10px] uppercase tracking-widest text-accent-700 dark:text-accent-400';
     eyebrow.textContent = 'Assign to Collections';
 
     const title = document.createElement('h3');
@@ -667,7 +667,7 @@ export class SaveToCollectionsModal {
     closeBtn.type = 'button';
     closeBtn.dataset.saveModalClose = 'true';
     closeBtn.className =
-      'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
+      'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
     closeBtn.setAttribute('aria-label', 'Close collections dialog');
     closeBtn.appendChild(createSvgIcon('close', 16));
 
@@ -707,7 +707,7 @@ export class SaveToCollectionsModal {
     input.placeholder = 'Collection name…';
     input.autocomplete = 'off';
     input.className =
-      'flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-500';
+      'flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400';
 
     const createBtn = document.createElement('button');
     createBtn.type = 'submit';
@@ -730,7 +730,7 @@ export class SaveToCollectionsModal {
     const manageLink = document.createElement('a');
     manageLink.href = 'collections.html';
     manageLink.className =
-      'text-xs font-semibold text-accent-600 transition hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-300';
+      'inline-flex items-center py-1.5 text-xs font-semibold text-accent-700 transition hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300';
     manageLink.textContent = 'Open Collections Studio →';
 
     const doneBtn = document.createElement('button');
@@ -1130,7 +1130,7 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
   const viewBtn = document.createElement('button');
   viewBtn.type = 'button';
   viewBtn.className =
-    'inline-flex items-center gap-1 text-xs font-semibold text-stone-700 transition hover:text-accent-600 dark:text-stone-300 dark:hover:text-accent-400';
+    'inline-flex items-center gap-1 py-1.5 px-1 -ml-1 text-xs font-semibold text-stone-700 transition hover:text-accent-700 dark:text-stone-300 dark:hover:text-accent-400';
   viewBtn.textContent = 'Enlarge ↗';
   viewBtn.addEventListener('click', () => {
     lightbox.openAt(index, viewBtn);
@@ -1427,7 +1427,7 @@ async function initGalleryPage() {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className =
-        'inline-flex items-center gap-1.5 rounded-full border border-accent-500/30 bg-accent-50 px-3 py-1 text-xs font-medium text-accent-700 transition hover:bg-accent-100 dark:border-accent-400/30 dark:bg-accent-950/50 dark:text-accent-300';
+        'inline-flex items-center gap-1.5 rounded-full border border-accent-500/30 bg-accent-50 px-3 py-1.5 text-xs font-medium text-accent-700 transition hover:bg-accent-100 dark:border-accent-400/30 dark:bg-accent-950/50 dark:text-accent-300';
       chip.textContent = `${entry.label}: ${entry.value} ×`;
       chip.setAttribute('aria-label', `Remove ${entry.label} filter: ${entry.value}`);
       chip.addEventListener('click', () => {
@@ -1591,7 +1591,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
   if (artworks.length === 0) {
     wrap.className += ' flex flex-col items-center justify-center gap-1 p-4 text-center';
     const icon = document.createElement('span');
-    icon.className = 'font-mono-meta text-lg text-stone-400 dark:text-stone-500';
+    icon.className = 'font-mono-meta text-lg text-stone-600 dark:text-stone-400';
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = '□';
 

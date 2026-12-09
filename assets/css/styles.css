@@ -158,23 +158,36 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
 }
 
 .picto-carousel-dot {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
   padding: 0;
   border: none;
   border-radius: 9999px;
-  background-color: var(--picto-ink-muted);
-  opacity: 0.35;
+  background-color: transparent;
   cursor: pointer;
+}
+
+.picto-carousel-dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--picto-ink-muted);
+  opacity: 0.45;
   transition: width 220ms ease, opacity 220ms ease, background-color 220ms ease;
 }
 
-.picto-carousel-dot.is-active {
+.picto-carousel-dot.is-active::before {
   width: 24px;
   background-color: var(--picto-accent);
   opacity: 1;
