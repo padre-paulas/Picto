@@ -712,7 +712,7 @@ export class SaveToCollectionsModal {
     const createBtn = document.createElement('button');
     createBtn.type = 'submit';
     createBtn.className =
-      'shrink-0 rounded-xl bg-accent-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500';
+      'shrink-0 rounded-xl bg-accent-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
     createBtn.textContent = '+ Create';
 
     inputRow.append(input, createBtn);
@@ -720,7 +720,7 @@ export class SaveToCollectionsModal {
     const errText = document.createElement('p');
     errText.id = 'picto-save-modal-error';
     errText.setAttribute('role', 'alert');
-    errText.className = 'mt-1.5 hidden text-xs font-medium text-red-600 dark:text-red-400';
+    errText.className = 'mt-1.5 hidden text-xs font-medium text-red-700 dark:text-red-400';
 
     form.append(formLabel, inputRow, errText);
 
@@ -919,7 +919,7 @@ export class SaveToCollectionsModal {
 
       const countSpan = document.createElement('span');
       countSpan.className = isFull
-        ? 'font-mono-meta shrink-0 text-xs font-medium text-red-600 dark:text-red-400'
+        ? 'font-mono-meta shrink-0 text-xs font-medium text-red-700 dark:text-red-400'
         : 'font-mono-meta shrink-0 text-xs text-stone-600 dark:text-stone-400';
       countSpan.textContent = `${col.items.length} / ${MAX_COLLECTION_ITEMS}`;
 
@@ -969,7 +969,7 @@ export function buildErrorBanner(message, onRetry) {
   const retryBtn = document.createElement('button');
   retryBtn.type = 'button';
   retryBtn.className =
-    'mt-5 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500';
+    'mt-5 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
   retryBtn.textContent = 'Retry Loading';
   retryBtn.addEventListener('click', onRetry);
 
@@ -1232,7 +1232,9 @@ async function initGalleryPage() {
     document.getElementById('filter-technique')
   );
   const searchInput = /** @type {HTMLInputElement | null} */ (document.getElementById('filter-search'));
-  const resetBtn = document.getElementById('filter-reset');
+  const resetBtn = /** @type {HTMLButtonElement | null} */ (
+    document.getElementById('filter-reset')
+  );
   const resultsSummary = document.getElementById('gallery-results-count');
   const activeFiltersContainer = document.getElementById('active-filter-chips');
 
@@ -1455,7 +1457,9 @@ async function initGalleryPage() {
       filters.genre || filters.artist || filters.technique || filters.query.trim(),
     );
     if (resetBtn) {
+      resetBtn.disabled = !hasActiveFilter;
       resetBtn.classList.toggle('opacity-50', !hasActiveFilter);
+      resetBtn.classList.toggle('cursor-not-allowed', !hasActiveFilter);
     }
 
     grid.replaceChildren();
@@ -1477,7 +1481,7 @@ async function initGalleryPage() {
       const emptyResetBtn = document.createElement('button');
       emptyResetBtn.type = 'button';
       emptyResetBtn.className =
-        'mt-6 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500';
+        'mt-6 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
       emptyResetBtn.textContent = 'Reset Filters';
       emptyResetBtn.addEventListener('click', resetAllFilters);
 

@@ -119,7 +119,7 @@ async function initCollectionsPage() {
     }
     titleFeedback.textContent = message;
     titleFeedback.className = isError
-      ? 'mt-2 min-h-[1rem] text-xs font-medium text-red-600 dark:text-red-400'
+      ? 'mt-2 min-h-[1rem] text-xs font-medium text-red-700 dark:text-red-400'
       : 'mt-2 min-h-[1rem] text-xs text-sage-700 dark:text-sage-400';
   };
 
@@ -292,7 +292,7 @@ async function initCollectionsPage() {
     if (clearBtn) {
       const disableClear = savedArtworks.length === 0;
       clearBtn.disabled = disableClear;
-      clearBtn.classList.toggle('opacity-45', disableClear);
+      clearBtn.classList.toggle('opacity-50', disableClear);
       clearBtn.classList.toggle('cursor-not-allowed', disableClear);
     }
     if (savedArtworks.length === 0) {
@@ -303,7 +303,7 @@ async function initCollectionsPage() {
     const isOnlyCollection = state.collections.length <= 1;
     if (deleteBtn) {
       deleteBtn.disabled = isOnlyCollection;
-      deleteBtn.classList.toggle('opacity-45', isOnlyCollection);
+      deleteBtn.classList.toggle('opacity-50', isOnlyCollection);
       deleteBtn.classList.toggle('cursor-not-allowed', isOnlyCollection);
     }
     if (deleteHint) {
@@ -332,7 +332,7 @@ async function initCollectionsPage() {
       const cta = document.createElement('a');
       cta.href = `gallery.html?collection=${encodeURIComponent(active.id)}`;
       cta.className =
-        'mt-6 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500';
+        'mt-6 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
       cta.textContent = `Browse Gallery for "${active.title}" →`;
 
       empty.append(heading, copy, cta);

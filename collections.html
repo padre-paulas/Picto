@@ -116,12 +116,12 @@
             <span id="new-collection-counter" class="font-mono-meta text-[11px] text-stone-600 dark:text-stone-400">0 / 60</span>
           </div>
           <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
-            <input id="new-collection-input" type="text" maxlength="60" placeholder="e.g. Surreal Architecture, Botanical Prints, FLUX Warm Studies…" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-500">
-            <button id="new-collection-submit" type="submit" class="shrink-0 rounded-xl bg-accent-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500">
+            <input id="new-collection-input" type="text" maxlength="60" placeholder="e.g. Surreal Architecture, Botanical Prints, FLUX Warm Studies…" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400">
+            <button id="new-collection-submit" type="submit" class="shrink-0 rounded-xl bg-accent-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700">
               + Create Collection
             </button>
           </div>
-          <p id="new-collection-error" role="alert" class="mt-2 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+          <p id="new-collection-error" role="alert" class="mt-2 hidden text-xs font-medium text-red-700 dark:text-red-400"></p>
         </form>
 
         <!-- All Collections Switcher Grid -->
@@ -139,7 +139,7 @@
           <p class="font-mono-meta text-xs uppercase tracking-widest text-accent-700 dark:text-accent-400">Selected Collection</p>
           <h2 id="active-collection-heading" class="font-display mt-1 text-3xl font-medium text-stone-950 dark:text-stone-50">My Collection</h2>
         </div>
-        <a id="add-to-active-gallery-link" href="gallery.html" class="inline-flex max-w-full items-center gap-2 truncate rounded-xl bg-accent-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-500">
+        <a id="add-to-active-gallery-link" href="gallery.html" class="inline-flex max-w-full items-center gap-2 truncate rounded-xl bg-accent-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700">
           + Add Artworks to This Collection
         </a>
       </div>
@@ -156,7 +156,7 @@
               <span id="collection-title-counter" class="font-mono-meta text-[11px] text-stone-600 dark:text-stone-400">0 / 60</span>
             </div>
             <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
-              <input id="collection-title-input" type="text" maxlength="60" placeholder="Collection title" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm font-medium text-stone-900 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100">
+              <input id="collection-title-input" type="text" maxlength="60" placeholder="Collection title" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm font-medium text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400">
               <button type="submit" class="shrink-0 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-600 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-accent-400">
                 Save Title
               </button>
@@ -183,10 +183,10 @@
                 Remove all artworks from this collection?
               </p>
               <div class="flex items-center gap-2">
-                <button id="clear-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
+                <button id="clear-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
                   Cancel
                 </button>
-                <button id="clear-confirm-accept" type="button" class="rounded-lg bg-amber-700 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-800">
+                <button id="clear-confirm-accept" type="button" class="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800">
                   Yes, Clear
                 </button>
               </div>
@@ -200,10 +200,10 @@
                 Permanently delete this collection?
               </p>
               <div class="flex items-center gap-2">
-                <button id="delete-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
+                <button id="delete-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
                   Cancel
                 </button>
-                <button id="delete-confirm-accept" type="button" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">
+                <button id="delete-confirm-accept" type="button" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700">
                   Yes, Delete
                 </button>
               </div>
@@ -241,7 +241,7 @@
           <h3 id="collection-images-heading" class="font-display text-2xl font-medium text-stone-900 dark:text-stone-100">
             Artworks in My Collection
           </h3>
-          <a href="#boards-section" class="text-xs font-semibold text-stone-500 transition hover:text-accent-600 dark:text-stone-400 dark:hover:text-accent-400">
+          <a href="#boards-section" class="inline-flex items-center py-1.5 text-xs font-semibold text-stone-600 transition hover:text-accent-700 dark:text-stone-400 dark:hover:text-accent-400">
             ↑ Back to Boards
           </a>
         </div>
@@ -260,11 +260,11 @@
         </div>
       </div>
 
-      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600 dark:text-stone-400">
-        <a href="index.html" class="hover:text-accent-600 dark:hover:text-accent-400">Home</a>
-        <a href="gallery.html" class="hover:text-accent-600 dark:hover:text-accent-400">Gallery</a>
-        <a href="collections.html" class="hover:text-accent-600 dark:hover:text-accent-400">Collections</a>
-        <a href="contact.html" class="hover:text-accent-600 dark:hover:text-accent-400">Contact</a>
+      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-stone-600 dark:text-stone-400">
+        <a href="index.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Home</a>
+        <a href="gallery.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Gallery</a>
+        <a href="collections.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Collections</a>
+        <a href="contact.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Contact</a>
       </nav>
 
       <p class="font-mono-meta text-xs text-stone-600 dark:text-stone-400">© 2026 Picto Artspace</p>
