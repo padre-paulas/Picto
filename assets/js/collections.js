@@ -49,6 +49,8 @@ async function initCollectionsPage() {
   const newError = document.getElementById('new-collection-error');
 
   const activeHeading = document.getElementById('active-collection-heading');
+  const imagesSection = document.getElementById('collection-images-section');
+  const imagesHeading = document.getElementById('collection-images-heading');
   const addToActiveLink = /** @type {HTMLAnchorElement | null} */ (
     document.getElementById('add-to-active-gallery-link')
   );
@@ -127,6 +129,27 @@ async function initCollectionsPage() {
     }
     newError.textContent = message;
     newError.classList.toggle('hidden', !message);
+  };
+
+  const scrollToCollectionImages = () => {
+    const target = imagesSection || grid;
+    if (!target || typeof target.scrollIntoView !== 'function') {
+      return;
+    }
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const performScroll = () => {
+      target.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(performScroll);
+    } else {
+      performScroll();
+    }
   };
 
   const renderBadgeList = (container, values, emptyLabel) => {
@@ -210,12 +233,12 @@ async function initCollectionsPage() {
 
       cardBtn.append(mosaic, meta);
       cardBtn.addEventListener('click', () => {
-        if (col.id === getActiveCollection().id) {
-          return;
+        if (col.id !== getActiveCollection().id) {
+          hideConfirmBars();
+          setTitleFeedback('');
+          setActiveCollection(col.id);
         }
-        hideConfirmBars();
-        setTitleFeedback('');
-        setActiveCollection(col.id);
+        scrollToCollectionImages();
       });
 
       fragment.appendChild(cardBtn);
@@ -233,6 +256,10 @@ async function initCollectionsPage() {
 
     if (activeHeading) {
       activeHeading.textContent = active.title;
+    }
+
+    if (imagesHeading) {
+      imagesHeading.textContent = `Artworks in "${active.title}"`;
     }
 
     if (addToActiveLink) {
