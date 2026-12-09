@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Collections — Picto AI Art Inspiration</title>
-  <meta name="description" content="Assemble your personal AI art inspiration moodboard in Picto. Rename your collection, compare AI models and visual styles, inspect fullscreen views, and persist everything locally in your browser.">
+  <meta name="description" content="Create and manage multiple named AI art inspiration collections in Picto. Organize different artworks into separate moodboards, compare models and styles, and save everything in your browser.">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 
   <script>
@@ -23,7 +23,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -129,97 +128,152 @@
   </header>
 
   <main id="main-content" class="flex-1">
+    <!-- Collections Library Header & Create Bar -->
     <section class="border-b border-stone-200/80 bg-white/55 dark:border-stone-800/80 dark:bg-stone-950/35">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <p class="font-mono-meta text-xs uppercase tracking-widest text-sage-600 dark:text-sage-400">Personal AI Moodboard · LocalStorage</p>
-        <div class="mt-1 flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 class="font-display text-3xl font-medium text-stone-950 sm:text-4xl dark:text-stone-50">AI Inspiration Collection Builder</h1>
+            <p class="font-mono-meta text-xs uppercase tracking-widest text-sage-600 dark:text-sage-400">Multi-Board Studio · LocalStorage</p>
+            <h1 class="font-display mt-1 text-3xl font-medium text-stone-950 sm:text-4xl dark:text-stone-50">AI Inspiration Collections</h1>
             <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-              Give your inspiration board a custom title, review which AI models, genres, and visual styles appear in your selection, and manage saved references — stored automatically in your browser.
+              Create separate named collections for different themes, color studies, or AI models. Switch between boards below, rename or delete collections, and curate different pictures in each.
             </p>
           </div>
-          <a href="gallery.html" class="inline-flex items-center gap-2 rounded-xl bg-accent-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400">
-            + Add More Artworks
-          </a>
+          <span id="collections-count-badge" class="font-mono-meta rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300">
+            1 / 12 collections
+          </span>
         </div>
 
-        <!-- Collection Builder Controls & Summary -->
-        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <!-- Title Form -->
-          <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm lg:col-span-5 dark:border-stone-800 dark:bg-stone-900">
-            <form id="collection-title-form" novalidate>
-              <div class="flex items-center justify-between gap-2">
-                <label for="collection-title-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
-                  Collection Title
-                </label>
-                <span id="collection-title-counter" class="font-mono-meta text-[11px] text-stone-500 dark:text-stone-400">0 / 60</span>
-              </div>
-              <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
-                <input id="collection-title-input" type="text" maxlength="60" placeholder="My Collection" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm font-medium text-stone-900 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100">
-                <button type="submit" class="shrink-0 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-600 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-accent-400">
-                  Save Title
-                </button>
-              </div>
-              <p id="collection-title-feedback" aria-live="polite" class="mt-2 min-h-[1rem] text-xs text-sage-700 dark:text-sage-400"></p>
-            </form>
-
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4 dark:border-stone-800">
-              <p class="text-xs text-stone-500 dark:text-stone-400">
-                Leave blank to reset to <span class="font-medium text-stone-700 dark:text-stone-300">My Collection</span>.
-              </p>
-              <button id="clear-collection-btn" type="button" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-900/50 dark:text-red-300 dark:hover:bg-red-950/40">
-                Clear Collection
-              </button>
-            </div>
-
-            <!-- Accessible Inline Clear Confirmation (no window.confirm) -->
-            <div id="clear-confirm-bar" role="alertdialog" aria-labelledby="clear-confirm-title" class="mt-3 hidden rounded-xl border border-red-200 bg-red-50/90 p-3.5 dark:border-red-900/60 dark:bg-red-950/50">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <p id="clear-confirm-title" class="text-xs font-medium text-red-900 dark:text-red-200">
-                  Remove all artworks from this collection?
-                </p>
-                <div class="flex items-center gap-2">
-                  <button id="clear-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
-                    Cancel
-                  </button>
-                  <button id="clear-confirm-accept" type="button" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">
-                    Yes, Clear All
-                  </button>
-                </div>
-              </div>
-            </div>
+        <!-- Create New Collection Bar -->
+        <form id="new-collection-form" novalidate class="mt-7 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5 dark:border-stone-800 dark:bg-stone-900">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="new-collection-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+              Create New Collection
+            </label>
+            <span id="new-collection-counter" class="font-mono-meta text-[11px] text-stone-500 dark:text-stone-400">0 / 60</span>
           </div>
-
-          <!-- Summary Stats -->
-          <div class="grid grid-cols-1 gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:col-span-7 dark:border-stone-800 dark:bg-stone-900">
-            <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Saved References</p>
-              <p id="summary-artwork-count" class="font-display mt-1 text-3xl font-medium text-stone-900 dark:text-stone-50">0 / 20</p>
-            </div>
-
-            <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">AI Models Included</p>
-              <p id="summary-artist-count" class="font-display mt-1 text-3xl font-medium text-stone-900 dark:text-stone-50">0</p>
-            </div>
-
-            <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Genres Included</p>
-              <div id="summary-genres-list" class="mt-2 flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-              <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Visual Styles Included</p>
-              <div id="summary-techniques-list" class="mt-2 flex flex-wrap gap-1.5"></div>
-            </div>
+          <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
+            <input id="new-collection-input" type="text" maxlength="60" placeholder="e.g. Surreal Architecture, Botanical Prints, FLUX Warm Studies…" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-500">
+            <button id="new-collection-submit" type="submit" class="shrink-0 rounded-xl bg-accent-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400">
+              + Create Collection
+            </button>
           </div>
+          <p id="new-collection-error" role="alert" class="mt-2 hidden text-xs font-medium text-red-600 dark:text-red-400"></p>
+        </form>
+
+        <!-- All Collections Switcher Grid -->
+        <div class="mt-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Your Boards (click to open)</p>
+          <div id="collections-list" class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
         </div>
       </div>
     </section>
 
-    <!-- Saved Artworks Grid -->
-    <section aria-label="Saved artworks in collection" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-      <div id="collection-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <!-- Active Selected Collection Workspace -->
+    <section aria-labelledby="active-collection-heading" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono-meta text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400">Selected Collection</p>
+          <h2 id="active-collection-heading" class="font-display mt-1 text-3xl font-medium text-stone-950 dark:text-stone-50">My Collection</h2>
+        </div>
+        <a id="add-to-active-gallery-link" href="gallery.html" class="inline-flex max-w-full items-center gap-2 truncate rounded-xl bg-accent-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400">
+          + Add Artworks to This Collection
+        </a>
+      </div>
+
+      <!-- Active Collection Controls & Analytics -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Rename, Clear & Delete Controls -->
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm lg:col-span-5 dark:border-stone-800 dark:bg-stone-900">
+          <form id="collection-title-form" novalidate>
+            <div class="flex items-center justify-between gap-2">
+              <label for="collection-title-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+                Rename Selected Collection
+              </label>
+              <span id="collection-title-counter" class="font-mono-meta text-[11px] text-stone-500 dark:text-stone-400">0 / 60</span>
+            </div>
+            <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
+              <input id="collection-title-input" type="text" maxlength="60" placeholder="Collection title" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm font-medium text-stone-900 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100">
+              <button type="submit" class="shrink-0 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-600 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-accent-400">
+                Save Title
+              </button>
+            </div>
+            <p id="collection-title-feedback" aria-live="polite" class="mt-2 min-h-[1rem] text-xs text-sage-700 dark:text-sage-400"></p>
+          </form>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4 dark:border-stone-800">
+            <button id="clear-collection-btn" type="button" class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-stone-700 dark:text-stone-300 dark:hover:border-red-900/60 dark:hover:bg-red-950/40 dark:hover:text-red-300">
+              Clear Artworks
+            </button>
+            <button id="delete-collection-btn" type="button" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-900/50 dark:text-red-300 dark:hover:bg-red-950/40">
+              Delete Collection
+            </button>
+          </div>
+          <p id="delete-collection-hint" class="mt-2 hidden text-[11px] text-stone-500 dark:text-stone-400">
+            Create another collection first to delete this one, or use Clear Artworks to empty it.
+          </p>
+
+          <!-- Accessible Inline Clear Confirmation -->
+          <div id="clear-confirm-bar" role="alertdialog" aria-labelledby="clear-confirm-title" class="mt-3 hidden rounded-xl border border-amber-300/70 bg-amber-50/90 p-3.5 dark:border-amber-900/60 dark:bg-amber-950/40">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p id="clear-confirm-title" class="text-xs font-medium text-stone-900 dark:text-amber-100">
+                Remove all artworks from this collection?
+              </p>
+              <div class="flex items-center gap-2">
+                <button id="clear-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
+                  Cancel
+                </button>
+                <button id="clear-confirm-accept" type="button" class="rounded-lg bg-amber-700 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-800">
+                  Yes, Clear
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessible Inline Delete Collection Confirmation -->
+          <div id="delete-confirm-bar" role="alertdialog" aria-labelledby="delete-confirm-title" class="mt-3 hidden rounded-xl border border-red-200 bg-red-50/90 p-3.5 dark:border-red-900/60 dark:bg-red-950/50">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p id="delete-confirm-title" class="text-xs font-medium text-red-900 dark:text-red-200">
+                Permanently delete this collection?
+              </p>
+              <div class="flex items-center gap-2">
+                <button id="delete-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
+                  Cancel
+                </button>
+                <button id="delete-confirm-accept" type="button" class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">
+                  Yes, Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Stats for Selected Collection -->
+        <div class="grid grid-cols-1 gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:col-span-7 dark:border-stone-800 dark:bg-stone-900">
+          <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Saved References</p>
+            <p id="summary-artwork-count" class="font-display mt-1 text-3xl font-medium text-stone-900 dark:text-stone-50">0 / 20</p>
+          </div>
+
+          <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">AI Models Included</p>
+            <p id="summary-artist-count" class="font-display mt-1 text-3xl font-medium text-stone-900 dark:text-stone-50">0</p>
+          </div>
+
+          <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Genres Included</p>
+            <div id="summary-genres-list" class="mt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Visual Styles Included</p>
+            <div id="summary-techniques-list" class="mt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Artworks Grid for Selected Collection -->
+      <div id="collection-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
   </main>
 
@@ -244,7 +298,6 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
   <script type="module" src="assets/js/theme.js"></script>
   <script type="module" src="assets/js/collections.js"></script>
 </body>

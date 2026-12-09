@@ -179,7 +179,13 @@ export function initShell() {
       event.key === COLLECTION_STORAGE_KEY ||
       event.key === LEGACY_COLLECTION_STORAGE_KEY
     ) {
-      syncCollectionBadges(getCollectionsState());
+      const latest = getCollectionsState();
+      syncCollectionBadges(latest);
+      window.dispatchEvent(
+        new CustomEvent('picto:collections-changed', {
+          detail: latest,
+        }),
+      );
     }
   });
 }

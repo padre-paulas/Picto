@@ -1,256 +1,354 @@
 {
+  "taxonomy": {
+    "genres": [
+      {
+        "name": "Natural Landscapes",
+        "summary": "Atmospheric valleys, deserts, coastal cliffs, canyons, and forested horizons."
+      },
+      {
+        "name": "Architectural Spaces",
+        "summary": "Monumental concrete forms, courtyards, skylights, and tranquil pavilions."
+      },
+      {
+        "name": "Botanical & Still Life",
+        "summary": "Mediterranean flora, ceramic stoneware, herbarium arrangements, and macro specimens."
+      },
+      {
+        "name": "Speculative & Surreal",
+        "summary": "Impossible floating structures, submerged sanctuaries, and poetic dreamworlds."
+      },
+      {
+        "name": "Abstract & Optical",
+        "summary": "Non-figurative geometry, fluid mineral marbling, contour strata, and prism caustics."
+      }
+    ],
+    "styles": [
+      {
+        "name": "Photorealism & Optics",
+        "summary": "Camera-lens architectural light, natural photography, macro dark-field, and optical prism studies."
+      },
+      {
+        "name": "Painterly & Fluid Media",
+        "summary": "Visible oil and gouache brushwork, impressionist atmospheres, and marbled mineral ink washes."
+      },
+      {
+        "name": "Editorial & Printmaking",
+        "summary": "Risograph, mid-century lithographs, fine ink linework, and plotted contour paper prints."
+      },
+      {
+        "name": "Cinematic Concept Art",
+        "summary": "Visionary architectural visualization, atmospheric lighting, and surreal worldbuilding renders."
+      }
+    ]
+  },
   "artworks": [
     {
       "id": "art-01",
       "title": "Quiet Morning Over the River",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Landscape",
-      "technique": "Digital Painting",
+      "genre": "Natural Landscapes",
+      "technique": "Painterly & Fluid Media",
       "year": 2026,
       "image": "assets/img/artworks/quiet-morning.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated atmospheric digital painting study exploring low dawn mist drifting across a mirror-still river valley in warm ochre and slate-blue tones."
+      "description": "Atmospheric painterly study exploring low dawn mist drifting across a mirror-still river valley in warm ochre and slate-blue brushwork."
     },
     {
       "id": "art-02",
       "title": "Brutalist Sunbeam No. 4",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Architecture",
-      "technique": "Fine Art Photography",
+      "genre": "Architectural Spaces",
+      "technique": "Photorealism & Optics",
       "year": 2026,
       "image": "assets/img/artworks/brutalist-sunbeam.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated architectural light study depicting late-afternoon sunbeams slicing diagonally across cast-concrete arches and minimalist colonnades."
+      "description": "Photorealistic architectural light study depicting late-afternoon sunbeams slicing diagonally across cast-concrete arches and minimalist colonnades."
     },
     {
       "id": "art-03",
       "title": "Botanical Field Notes: Fig & Olive",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Botanical",
-      "technique": "Editorial Illustration",
+      "genre": "Botanical & Still Life",
+      "technique": "Editorial & Printmaking",
       "year": 2026,
       "image": "assets/img/artworks/botanical-fig-olive.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated risograph-style botanical illustration pairing crisp charcoal ink linework with muted sage and terracotta washes of Mediterranean foliage."
+      "description": "Risograph-inspired botanical print pairing crisp charcoal ink linework with muted sage and terracotta washes of Mediterranean foliage."
     },
     {
       "id": "art-04",
       "title": "Harmonic Strata 09",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Abstract",
-      "technique": "Generative Art",
+      "genre": "Abstract & Optical",
+      "technique": "Editorial & Printmaking",
       "year": 2026,
       "image": "assets/img/artworks/harmonic-strata.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated flow-field composition layering woven sand, burnt sienna, and verdigris ribbons into a plotted topographic rhythm."
+      "description": "Plotted ink flow-field print layering delicate woven sand, burnt sienna, and verdigris contour lines across warm cotton rag paper."
     },
     {
       "id": "art-05",
       "title": "Solstice Ridge",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Landscape",
-      "technique": "Editorial Illustration",
+      "genre": "Natural Landscapes",
+      "technique": "Editorial & Printmaking",
       "year": 2026,
       "image": "assets/img/artworks/solstice-ridge.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated matte gouache illustration study of layered coastal cliffs glowing beneath an amber twilight sky and a delicate pale crescent moon."
+      "description": "Matte gouache editorial print of layered coastal cliffs glowing beneath an amber twilight sky and a delicate pale crescent moon."
     },
     {
       "id": "art-06",
       "title": "Glass Atrium at Dusk",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Architecture",
-      "technique": "Fine Art Photography",
+      "genre": "Architectural Spaces",
+      "technique": "Photorealism & Optics",
       "year": 2026,
       "image": "assets/img/artworks/glass-atrium-dusk.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated symmetrical low-angle architectural photograph study of a contemporary skylight canopy reflecting deep indigo dusk and warm limestone galleries."
+      "description": "Symmetrical low-angle architectural photography study of a contemporary skylight canopy reflecting deep indigo dusk and warm limestone galleries."
     },
     {
       "id": "art-07",
       "title": "Pressed Herbarium Study",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Botanical",
-      "technique": "Digital Painting",
+      "genre": "Botanical & Still Life",
+      "technique": "Painterly & Fluid Media",
       "year": 2026,
       "image": "assets/img/artworks/pressed-herbarium.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated painterly still-life study of dried eucalyptus stems, fern fronds, and matte terracotta stoneware in soft directional north-window light."
+      "description": "Painterly still-life study of dried eucalyptus stems, fern fronds, and matte terracotta stoneware bathed in soft directional north-window light."
     },
     {
       "id": "art-08",
       "title": "Chromatic Echoes",
       "artist": "Gemini Nano Banana 3",
       "provider": "Google",
-      "genre": "Abstract",
-      "technique": "Generative Art",
+      "genre": "Abstract & Optical",
+      "technique": "Editorial & Printmaking",
       "year": 2026,
       "image": "assets/img/artworks/chromatic-echoes.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated minimalist geometric print study exploring translucent overlapping monoliths in warm limestone, rust terracotta, verdigris, and charcoal."
+      "description": "Bauhaus-inspired geometric fine-art print exploring translucent overlapping monoliths in warm limestone, rust terracotta, verdigris, and charcoal."
     },
     {
       "id": "art-09",
       "title": "Terracotta Courtyard Noon",
       "artist": "FLUX.1 Schnell",
       "provider": "Black Forest Labs",
-      "genre": "Architecture",
-      "technique": "Fine Art Photography",
+      "genre": "Architectural Spaces",
+      "technique": "Photorealism & Optics",
       "year": 2026,
       "image": "assets/img/artworks/terracotta-courtyard-noon.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated architectural photograph study capturing crisp midday shadows sweeping across warm terracotta plaster walls, curved Mediterranean archways, and pale limestone tiles."
+      "description": "Photorealistic courtyard study capturing crisp midday shadows sweeping across warm terracotta plaster walls, curved Mediterranean archways, and pale limestone tiles."
     },
     {
       "id": "art-10",
       "title": "Amber Dunes at First Light",
       "artist": "FLUX.1 Schnell",
       "provider": "Black Forest Labs",
-      "genre": "Landscape",
-      "technique": "Fine Art Photography",
+      "genre": "Natural Landscapes",
+      "technique": "Photorealism & Optics",
       "year": 2026,
       "image": "assets/img/artworks/amber-dunes-first-light.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated fine-art landscape study of sweeping desert sand dunes sculpted by wind into dramatic S-curves of glowing amber light and velvety umber shadow."
+      "description": "Fine-art landscape photography study of sweeping desert sand dunes sculpted by wind into dramatic S-curves of glowing amber light and velvety umber shadow."
     },
     {
       "id": "art-11",
       "title": "Floating Colonnade Above Clouds",
       "artist": "FLUX.1 Schnell",
       "provider": "Black Forest Labs",
-      "genre": "Surrealism",
-      "technique": "Concept Art",
+      "genre": "Speculative & Surreal",
+      "technique": "Cinematic Concept Art",
       "year": 2026,
       "image": "assets/img/artworks/floating-library-clouds.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated surreal architectural concept study envisioning a tranquil classical limestone colonnade floating peacefully above luminous rose-and-slate twilight cloud banks."
+      "description": "Surreal architectural concept render envisioning a tranquil classical limestone colonnade floating peacefully above luminous rose-and-slate twilight cloud banks."
     },
     {
       "id": "art-12",
       "title": "Ceramic Vessels & Persimmons",
       "artist": "Leonardo Lucid Origin",
       "provider": "Leonardo.Ai",
-      "genre": "Botanical",
-      "technique": "Editorial Illustration",
+      "genre": "Botanical & Still Life",
+      "technique": "Editorial & Printmaking",
       "year": 2026,
       "image": "assets/img/artworks/ceramic-vessels-persimmons.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated editorial still-life illustration pairing matte stoneware vessels with bright persimmons and leafy botanical branches on warm archival paper."
+      "description": "Editorial still-life print pairing matte stoneware vessels with bright persimmons and leafy botanical branches on warm archival paper."
     },
     {
       "id": "art-13",
       "title": "Verdigris Canyon Horizon",
       "artist": "Leonardo Lucid Origin",
       "provider": "Leonardo.Ai",
-      "genre": "Landscape",
-      "technique": "Digital Painting",
+      "genre": "Natural Landscapes",
+      "technique": "Painterly & Fluid Media",
       "year": 2026,
       "image": "assets/img/artworks/verdigris-canyon-horizon.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated painterly landscape study contrasting layered burnt-terracotta sandstone mesas against a winding verdigris river basin under hazy atmospheric light."
+      "description": "Painterly oil-inspired landscape contrasting layered burnt-terracotta sandstone mesas against a winding verdigris river basin under hazy atmospheric light."
     },
     {
       "id": "art-14",
       "title": "Clockwork Conservatory",
       "artist": "Leonardo Lucid Origin",
       "provider": "Leonardo.Ai",
-      "genre": "Surrealism",
-      "technique": "Concept Art",
+      "genre": "Speculative & Surreal",
+      "technique": "Cinematic Concept Art",
       "year": 2026,
       "image": "assets/img/artworks/clockwork-conservatory.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated surreal concept study depicting a vaulted glass botanical conservatory with concentric brushed-brass rings suspended over misty reflecting pools and ferns."
+      "description": "Surreal architectural concept study depicting a vaulted glass botanical conservatory with concentric brushed-brass rings suspended over misty reflecting pools and ferns."
     },
     {
       "id": "art-15",
       "title": "Luminous Paper Pavilions",
       "artist": "Leonardo Phoenix 1.0",
       "provider": "Leonardo.Ai",
-      "genre": "Architecture",
-      "technique": "Concept Art",
+      "genre": "Architectural Spaces",
+      "technique": "Cinematic Concept Art",
       "year": 2026,
       "image": "assets/img/artworks/luminous-paper-pavilions.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated architectural concept study of minimalist translucent timber-and-paper pavilions glowing with warm amber lantern light across a dark blue-hour reflecting pond."
+      "description": "Atmospheric architectural concept render of minimalist translucent timber-and-paper pavilions glowing with warm amber lantern light across a dark blue-hour reflecting pond."
     },
     {
       "id": "art-16",
       "title": "Tidal Ink Topographies",
       "artist": "Leonardo Phoenix 1.0",
       "provider": "Leonardo.Ai",
-      "genre": "Abstract",
-      "technique": "Generative Art",
+      "genre": "Abstract & Optical",
+      "technique": "Painterly & Fluid Media",
       "year": 2026,
       "image": "assets/img/artworks/tidal-ink-topographies.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated abstract fluid mineral study evoking marbled coastal bathymetry in flowing bands of verdigris teal, warm alabaster cream, copper dust, and charcoal ink."
+      "description": "Abstract fluid ink and mineral marbling study evoking coastal bathymetry in flowing bands of verdigris teal, warm alabaster cream, copper dust, and charcoal wash."
     },
     {
       "id": "art-17",
       "title": "Misty Pine Valley Study",
       "artist": "FLUX.2 Dev",
       "provider": "Black Forest Labs",
-      "genre": "Landscape",
-      "technique": "Digital Painting",
+      "genre": "Natural Landscapes",
+      "technique": "Painterly & Fluid Media",
       "year": 2026,
       "image": "assets/img/artworks/misty-pine-valley-study.webp",
       "width": 1200,
       "height": 800,
       "featured": false,
-      "description": "AI-generated moody digital painting study of dense mist drifting between dark Nordic pine forest ridges beneath a quiet pale amber morning horizon."
+      "description": "Moody oil-painting study of dense mist drifting between dark Nordic pine forest ridges beneath a quiet pale amber morning horizon."
     },
     {
       "id": "art-18",
       "title": "Ochre & Cobalt Geometry",
       "artist": "FLUX.2 Dev",
       "provider": "Black Forest Labs",
-      "genre": "Abstract",
-      "technique": "Editorial Illustration",
+      "genre": "Abstract & Optical",
+      "technique": "Editorial & Printmaking",
       "year": 2026,
       "image": "assets/img/artworks/ochre-cobalt-geometry.webp",
       "width": 1200,
       "height": 800,
       "featured": true,
-      "description": "AI-generated mid-century modernist lithograph study balancing translucent organic arches and blocks in burnt ochre, muted slate blue, sage green, and charcoal."
+      "description": "Mid-century modernist lithograph print balancing translucent organic arches and blocks in burnt ochre, muted slate blue, sage green, and charcoal."
+    },
+    {
+      "id": "art-19",
+      "title": "Submerged Acoustic Amphitheater",
+      "artist": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "genre": "Speculative & Surreal",
+      "technique": "Cinematic Concept Art",
+      "year": 2026,
+      "image": "assets/img/artworks/submerged-acoustic-amphitheater.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Visionary architectural concept render depicting a circular travertine and oxidized-copper domed amphitheater half-submerged in clear turquoise water beneath slanting shafts of daylight."
+    },
+    {
+      "id": "art-20",
+      "title": "Bioluminescent Mycelium Reliquary",
+      "artist": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "genre": "Botanical & Still Life",
+      "technique": "Photorealism & Optics",
+      "year": 2026,
+      "image": "assets/img/artworks/bioluminescent-mycelium-reliquary.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Macro dark-field photography study of translucent ghost-cyan and amber bioluminescent mushrooms and glowing mycelium threads growing from porous basalt inside a ribbed glass bell jar."
+    },
+    {
+      "id": "art-21",
+      "title": "Refraction Choir No. 7",
+      "artist": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "genre": "Abstract & Optical",
+      "technique": "Photorealism & Optics",
+      "year": 2026,
+      "image": "assets/img/artworks/refraction-choir-07.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": false,
+      "description": "Studio optical photography study of fluted crystal prisms and curved dichroic lenses splitting a stark beam of warm light into razor-sharp spectral caustics across matte dark basalt."
+    },
+    {
+      "id": "art-22",
+      "title": "Porcelain Observatory on Sea Ice",
+      "artist": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "genre": "Speculative & Surreal",
+      "technique": "Cinematic Concept Art",
+      "year": 2026,
+      "image": "assets/img/artworks/porcelain-observatory-sea-ice.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Surreal architectural concept study of a hand-glazed blue-and-white porcelain astronomical dome repaired with gleaming kintsugi gold seams resting on fractured arctic sea ice under aurora borealis."
     }
   ],
   "models": [

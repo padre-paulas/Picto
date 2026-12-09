@@ -776,9 +776,27 @@ export function showToast(message, variant = 'info', durationMs = 3600) {
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className =
-    'ml-1 -mr-1 -mt-0.5 rounded-md px-1.5 py-0.5 text-xs text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100';
+    'ml-1 -mr-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
   closeBtn.setAttribute('aria-label', 'Dismiss notification');
-  closeBtn.textContent = '×';
+
+  const ns = 'http://www.w3.org/2000/svg';
+  const makeEl = (tag) =>
+    typeof document.createElementNS === 'function'
+      ? document.createElementNS(ns, tag)
+      : document.createElement(tag);
+  const closeSvg = makeEl('svg');
+  closeSvg.setAttribute('width', '13');
+  closeSvg.setAttribute('height', '13');
+  closeSvg.setAttribute('viewBox', '0 0 24 24');
+  closeSvg.setAttribute('fill', 'none');
+  closeSvg.setAttribute('stroke', 'currentColor');
+  closeSvg.setAttribute('stroke-width', '2.2');
+  closeSvg.setAttribute('stroke-linecap', 'round');
+  closeSvg.setAttribute('aria-hidden', 'true');
+  const closePath = makeEl('path');
+  closePath.setAttribute('d', 'M6 6L18 18M18 6L6 18');
+  closeSvg.appendChild(closePath);
+  closeBtn.appendChild(closeSvg);
 
   const dismiss = () => {
     if (!toast.isConnected || toast.classList.contains('is-leaving')) {
