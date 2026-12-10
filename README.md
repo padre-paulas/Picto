@@ -1,13 +1,13 @@
 # Picto — AI Art Inspiration Gallery MVP
 
-**Picto** is a fast, minimalist client-side web application for exploring **AI-generated art inspiration** across visual styles, genres, and image generation models. Every piece in the 41-artwork catalog is transparently attributed to the exact AI model that generated it and its actual generation year (`2026`). Built with semantic **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript (ES Modules)** with no backend required, Picto lets visitors filter works simultaneously by **Genre**, **AI Model**, and **Visual Style**, inspect pieces fullscreen in a lightbox, and assemble multiple browser-saved inspiration moodboards in `localStorage`.
+**Picto** is a fast, minimalist client-side web application for exploring **AI-generated art inspiration** across visual styles, genres, and image generation models. Every piece in the 46-artwork catalog is transparently attributed to the exact AI model that generated it and its actual generation year (`2026`). Built with semantic **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript (ES Modules)** with no backend required, Picto lets visitors filter works simultaneously by **Genre**, **AI Model**, and **Visual Style**, inspect pieces fullscreen in a lightbox, and assemble multiple browser-saved inspiration moodboards in `localStorage`.
 
 ## Catalog Models Represented
 
 | AI Model | Provider | Works in Catalog |
 | --- | --- | --- |
 | **Gemini Nano Banana 3** | Google | 24 |
-| **FLUX.2 Dev** | Black Forest Labs | 4 |
+| **FLUX.2 Dev** | Black Forest Labs | 9 |
 | **Leonardo Lucid Origin** | Leonardo.Ai | 4 |
 | **FLUX.1 Schnell** | Black Forest Labs | 3 |
 | **FLUX.2 Klein 9B** | Black Forest Labs | 3 |
@@ -17,8 +17,8 @@
 
 Because every artwork in Picto is AI-generated, the taxonomy avoids redundant labels like "Generative Art" and separates **what is depicted** from **what aesthetic/medium is emulated**:
 
-- **Subject Genres (5):** `Natural Landscapes` (9), `Architectural Spaces` (8), `Botanical & Still Life` (8), `Speculative & Surreal` (7), `Abstract & Optical` (9).
-- **Visual Styles (4):** `Photorealism & Optics` (12), `Painterly & Fluid Media` (10), `Editorial & Printmaking` (10), `Cinematic Concept Art` (9).
+- **Subject Genres (5):** `Natural Landscapes` (11), `Architectural Spaces` (9), `Botanical & Still Life` (9), `Speculative & Surreal` (8), `Abstract & Optical` (9).
+- **Visual Styles (4):** `Photorealism & Optics` (14), `Painterly & Fluid Media` (11), `Editorial & Printmaking` (10), `Cinematic Concept Art` (11).
 
 ## Project Structure
 
@@ -33,10 +33,10 @@ Picto/
 │   │   ├── tailwind.min.css    # Pre-compiled, purged Tailwind CSS utility bundle (~5.8 KB gzipped)
 │   │   └── styles.css          # Warm archival palette tokens, focus states, carousel, lightbox & toast styles
 │   ├── data/
-│   │   └── data.json           # Curated catalog of 41 AI artworks across 6 real generating models
+│   │   └── data.json           # Curated catalog of 46 AI artworks across 6 real generating models
 │   ├── img/
 │   │   ├── logo.svg            # Bauhaus architectural "P" Picto emblem
-│   │   └── artworks/           # 41 full-res 3:2 .webp studies + thumbs/ 600×400 responsive card thumbnails
+│   │   └── artworks/           # 46 full-res 3:2 .webp studies + thumbs/ 600×400 responsive card thumbnails
 │   └── js/
 │       ├── theme.js            # Dark/Light Mode toggle, mobile menu & live collection counter sync
 │       ├── storage.js          # Safe multi-collection localStorage CRUD, catalog fetch & toasts
