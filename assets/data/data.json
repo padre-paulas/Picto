@@ -218,7 +218,7 @@
       "image": "assets/img/artworks/ceramic-vessels-persimmons.webp",
       "width": 1200,
       "height": 800,
-      "featured": true,
+      "featured": false,
       "description": "Editorial still-life print pairing matte stoneware vessels with bright persimmons and leafy botanical branches on warm archival paper.",
       "thumb": "assets/img/artworks/thumbs/ceramic-vessels-persimmons.webp"
     },
@@ -248,7 +248,7 @@
       "image": "assets/img/artworks/clockwork-conservatory.webp",
       "width": 1200,
       "height": 800,
-      "featured": true,
+      "featured": false,
       "description": "Surreal architectural concept study depicting a vaulted glass botanical conservatory with concentric brushed-brass rings suspended over misty reflecting pools and ferns.",
       "thumb": "assets/img/artworks/thumbs/clockwork-conservatory.webp"
     },
@@ -308,7 +308,7 @@
       "image": "assets/img/artworks/ochre-cobalt-geometry.webp",
       "width": 1200,
       "height": 800,
-      "featured": true,
+      "featured": false,
       "description": "Mid-century modernist lithograph print balancing translucent organic arches and blocks in burnt ochre, muted slate blue, sage green, and charcoal.",
       "thumb": "assets/img/artworks/thumbs/ochre-cobalt-geometry.webp"
     },
@@ -323,7 +323,7 @@
       "image": "assets/img/artworks/submerged-acoustic-amphitheater.webp",
       "width": 1248,
       "height": 832,
-      "featured": true,
+      "featured": false,
       "description": "Visionary architectural concept render depicting a circular travertine and oxidized-copper domed amphitheater half-submerged in clear turquoise water beneath slanting shafts of daylight.",
       "thumb": "assets/img/artworks/thumbs/submerged-acoustic-amphitheater.webp"
     },
@@ -368,7 +368,7 @@
       "image": "assets/img/artworks/porcelain-observatory-sea-ice.webp",
       "width": 1248,
       "height": 832,
-      "featured": true,
+      "featured": false,
       "description": "Surreal architectural concept study of a hand-glazed blue-and-white porcelain astronomical dome repaired with gleaming kintsugi gold seams resting on fractured arctic sea ice under aurora borealis.",
       "thumb": "assets/img/artworks/thumbs/porcelain-observatory-sea-ice.webp"
     },
@@ -551,6 +551,111 @@
       "featured": true,
       "description": "Dramatic medium-format Nordic landscape photograph capturing sheer wet black granite fjord cliffs streaked with silver meltwater waterfalls as a molten golden stormbreak beam pierces heavy thunderclouds.",
       "thumb": "assets/img/artworks/thumbs/stormbreak-lysefjord.webp"
+    },
+    {
+      "id": "art-35",
+      "title": "Late August Veranda, 1994",
+      "artist": "FLUX.2 Klein 9B",
+      "provider": "Black Forest Labs",
+      "genre": "Architectural Spaces",
+      "technique": "Photorealism & Optics",
+      "year": 2026,
+      "image": "assets/img/artworks/late-august-veranda.webp",
+      "width": 1344,
+      "height": 896,
+      "featured": true,
+      "description": "Hushed nostalgic 120mm film photograph of a weathered timber lakeside veranda at late-afternoon golden hour, with billowing cream linen curtains, floating dust motes, a steaming stoneware teacup, and a mirror-calm misty lake beyond.",
+      "thumb": "assets/img/artworks/thumbs/late-august-veranda.webp"
+    },
+    {
+      "id": "art-36",
+      "title": "Post-Monument: Chartreuse & Chrome",
+      "artist": "Leonardo Lucid Origin",
+      "provider": "Leonardo.Ai",
+      "genre": "Abstract & Optical",
+      "technique": "Editorial & Printmaking",
+      "year": 2026,
+      "image": "assets/img/artworks/post-monument-chartreuse-chrome.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Provocative postmodernist sculptural assemblage balancing a translucent acid-chartreuse acrylic slab atop a mirror-polished chrome sphere and black-and-white checkered marble plinth against raking travertine gallery shadows.",
+      "thumb": "assets/img/artworks/thumbs/post-monument-chartreuse-chrome.webp"
+    },
+    {
+      "id": "art-37",
+      "title": "Consumer Reliquary No. 11",
+      "artist": "Leonardo Phoenix 1.0",
+      "provider": "Leonardo.Ai",
+      "genre": "Abstract & Optical",
+      "technique": "Painterly & Fluid Media",
+      "year": 2026,
+      "image": "assets/img/artworks/consumer-reliquary-11.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Audacious postmodernist mixed-media canvas juxtaposing aggressive cadmium-vermilion, ochre, and cobalt impasto brushwork, architectural grid lines, a tilted gilded baroque frame, shattered concrete, and a stark classical plaster bust.",
+      "thumb": "assets/img/artworks/thumbs/consumer-reliquary-11.webp"
+    },
+    {
+      "id": "art-38",
+      "title": "Obsidian Salt Cathedral",
+      "artist": "FLUX.2 Dev",
+      "provider": "Black Forest Labs",
+      "genre": "Architectural Spaces",
+      "technique": "Cinematic Concept Art",
+      "year": 2026,
+      "image": "assets/img/artworks/obsidian-salt-cathedral.webp",
+      "width": 1344,
+      "height": 896,
+      "featured": true,
+      "description": "Subterranean architectural visualization of a vast sanctuary carved into banded crystalline mineral pillars and obsidian cavern walls around a mirror-black brine pool beneath a single oculus beam of cool silver daylight.",
+      "thumb": "assets/img/artworks/thumbs/obsidian-salt-cathedral.webp"
+    },
+    {
+      "id": "art-39",
+      "title": "Charred Driftwood & Coral Ikebana",
+      "artist": "FLUX.2 Klein 9B",
+      "provider": "Black Forest Labs",
+      "genre": "Botanical & Still Life",
+      "technique": "Painterly & Fluid Media",
+      "year": 2026,
+      "image": "assets/img/artworks/charred-driftwood-ikebana.webp",
+      "width": 1269,
+      "height": 846,
+      "featured": false,
+      "description": "Brooding wabi-sabi oil-and-cold-wax still-life painting of twisted silvered driftwood, pale blush sea-fan coral, metallic slate-blue sea thistles, and glowing orange physalis pods set in a cracked matte obsidian raku vessel.",
+      "thumb": "assets/img/artworks/thumbs/charred-driftwood-ikebana.webp"
+    },
+    {
+      "id": "art-40",
+      "title": "Abyssal Glass-Sponge Garden",
+      "artist": "FLUX.2 Dev",
+      "provider": "Black Forest Labs",
+      "genre": "Botanical & Still Life",
+      "technique": "Photorealism & Optics",
+      "year": 2026,
+      "image": "assets/img/artworks/abyssal-glass-sponge-garden.webp",
+      "width": 1344,
+      "height": 896,
+      "featured": false,
+      "description": "Deep-ocean scientific macro photograph capturing crystalline lattice-woven silica glass sponges and delicate feathery sea anemones anchored on volcanic basalt columns in velvety pitch-black abyssal water.",
+      "thumb": "assets/img/artworks/thumbs/abyssal-glass-sponge-garden.webp"
+    },
+    {
+      "id": "art-41",
+      "title": "Glacier Melt & Ash Lithograph",
+      "artist": "FLUX.2 Klein 9B",
+      "provider": "Black Forest Labs",
+      "genre": "Natural Landscapes",
+      "technique": "Editorial & Printmaking",
+      "year": 2026,
+      "image": "assets/img/artworks/glacier-melt-ash-lithograph.webp",
+      "width": 1344,
+      "height": 896,
+      "featured": false,
+      "description": "Contemporary Nordic stone lithograph and linocut print portraying braided Icelandic glacial rivers carving luminous verdigris-turquoise, cream, and burnt-ochre mineral channels across black basalt ash plains toward a misty glacier.",
+      "thumb": "assets/img/artworks/thumbs/glacier-melt-ash-lithograph.webp"
     }
   ],
   "models": [
@@ -568,6 +673,11 @@
       "name": "FLUX.2 Dev",
       "provider": "Black Forest Labs",
       "category": "Next-Gen Diffusion Transformer"
+    },
+    {
+      "name": "FLUX.2 Klein 9B",
+      "provider": "Black Forest Labs",
+      "category": "9B Distilled Diffusion Transformer"
     },
     {
       "name": "Leonardo Lucid Origin",
