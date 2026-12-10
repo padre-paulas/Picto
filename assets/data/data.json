@@ -521,6 +521,36 @@
       "featured": false,
       "description": "Bauhaus and Swiss modernist archival silkscreen print composing concentric offset solar arcs and translucent shadow wedges in matte terracotta, graphite charcoal, verdigris sage, and bone alabaster.",
       "thumb": "assets/img/artworks/thumbs/equinox-aperture-study.webp"
+    },
+    {
+      "id": "art-33",
+      "title": "Monolith Array of the Quiet Nebula",
+      "artist": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "genre": "Speculative & Surreal",
+      "technique": "Cinematic Concept Art",
+      "year": 2026,
+      "image": "assets/img/artworks/monolith-array-nebula.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Monumental cosmic concept render depicting a symmetrical alien megastructure of matte-obsidian monoliths and rotating burnished-copper orbital phase rings cradling an artificial white star inside an indigo and copper nebula.",
+      "thumb": "assets/img/artworks/thumbs/monolith-array-nebula.webp"
+    },
+    {
+      "id": "art-34",
+      "title": "Stormbreak Over Lysefjord",
+      "artist": "Gemini Nano Banana 3",
+      "provider": "Google",
+      "genre": "Natural Landscapes",
+      "technique": "Photorealism & Optics",
+      "year": 2026,
+      "image": "assets/img/artworks/stormbreak-lysefjord.webp",
+      "width": 1248,
+      "height": 832,
+      "featured": true,
+      "description": "Dramatic medium-format Nordic landscape photograph capturing sheer wet black granite fjord cliffs streaked with silver meltwater waterfalls as a molten golden stormbreak beam pierces heavy thunderclouds.",
+      "thumb": "assets/img/artworks/thumbs/stormbreak-lysefjord.webp"
     }
   ],
   "models": [
