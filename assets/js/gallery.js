@@ -17,9 +17,22 @@ import {
   showToast,
   toggleArtworkInCollection,
 } from './storage.js';
+import {
+  GENRE_UK_MAP,
+  STYLE_UK_MAP,
+  applyTranslations,
+  displayCollectionTitle,
+  formatCountPhrase,
+  getArtworkDescription,
+  getArtworkTitle,
+  t,
+  translateGenre,
+  translateStyle,
+} from './i18n.js';
 
 /**
  * Pure multi-criteria filter using logical AND across all active filters.
+ * Supports bilingual keyword matching across both English and Ukrainian metadata.
  * @param {Array<Record<string, any>>} artworks
  * @param {{ genre?: string, artist?: string, technique?: string, query?: string }} filters
  * @returns {Array<Record<string, any>>}
@@ -39,11 +52,15 @@ export function filterArtworks(artworks, filters = {}) {
     if (query) {
       const searchable = [
         artwork.title,
+        artwork.title_uk || '',
         artwork.artist,
         artwork.provider || '',
         artwork.genre,
+        GENRE_UK_MAP[artwork.genre] || '',
         artwork.technique,
+        STYLE_UK_MAP[artwork.technique] || '',
         artwork.description || '',
+        artwork.description_uk || '',
         String(artwork.year || ''),
       ]
         .join(' ')
@@ -142,17 +159,20 @@ function ensureLightboxDom() {
   const swipeHint = document.createElement('span');
   swipeHint.id = 'picto-lb-swipe-hint';
   swipeHint.className = 'picto-lb-swipe-hint';
-  swipeHint.textContent = 'Swipe ← / →';
+  swipeHint.setAttribute('data-i18n', 'lb.swipeHint');
+  swipeHint.textContent = t('lb.swipeHint');
 
   const kbdHint = document.createElement('span');
   kbdHint.className = 'picto-lb-kbd-hint';
-  kbdHint.textContent = '← / → navigate · Esc close';
+  kbdHint.setAttribute('data-i18n', 'lb.kbdHint');
+  kbdHint.textContent = t('lb.kbdHint');
 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.dataset.lbClose = 'true';
   closeBtn.className = 'picto-lb-close';
-  closeBtn.setAttribute('aria-label', 'Close fullscreen artwork view');
+  closeBtn.setAttribute('data-i18n-aria', 'lb.closeAria');
+  closeBtn.setAttribute('aria-label', t('lb.closeAria'));
   closeBtn.appendChild(createSvgIcon('close', 18));
 
   topActions.append(swipeHint, kbdHint, closeBtn);
@@ -170,7 +190,8 @@ function ensureLightboxDom() {
   prevStageBtn.type = 'button';
   prevStageBtn.dataset.lbPrev = 'true';
   prevStageBtn.className = 'picto-lb-nav picto-lb-nav-prev';
-  prevStageBtn.setAttribute('aria-label', 'Previous artwork');
+  prevStageBtn.setAttribute('data-i18n-aria', 'lb.prevAria');
+  prevStageBtn.setAttribute('aria-label', t('lb.prevAria'));
   prevStageBtn.appendChild(createSvgIcon('prev', 20));
 
   const track = document.createElement('div');
@@ -178,13 +199,15 @@ function ensureLightboxDom() {
   track.className = 'picto-lb-track';
   track.dataset.lbTrack = 'true';
   track.setAttribute('role', 'region');
-  track.setAttribute('aria-label', 'Fullscreen artwork carousel');
+  track.setAttribute('data-i18n-aria', 'lb.carouselAria');
+  track.setAttribute('aria-label', t('lb.carouselAria'));
 
   const nextStageBtn = document.createElement('button');
   nextStageBtn.type = 'button';
   nextStageBtn.dataset.lbNext = 'true';
   nextStageBtn.className = 'picto-lb-nav picto-lb-nav-next';
-  nextStageBtn.setAttribute('aria-label', 'Next artwork');
+  nextStageBtn.setAttribute('data-i18n-aria', 'lb.nextAria');
+  nextStageBtn.setAttribute('aria-label', t('lb.nextAria'));
   nextStageBtn.appendChild(createSvgIcon('next', 20));
 
   stage.append(prevStageBtn, track, nextStageBtn);
@@ -192,7 +215,8 @@ function ensureLightboxDom() {
   // Exhibition Placard Sidebar
   const placard = document.createElement('aside');
   placard.className = 'picto-lb-placard';
-  placard.setAttribute('aria-label', 'Artwork details');
+  placard.setAttribute('data-i18n-aria', 'lb.detailsAria');
+  placard.setAttribute('aria-label', t('lb.detailsAria'));
 
   const tagsRow = document.createElement('div');
   tagsRow.className = 'picto-lb-tags';
@@ -218,14 +242,15 @@ function ensureLightboxDom() {
   const specs = document.createElement('dl');
   specs.className = 'picto-lb-specs';
 
-  const makeSpecRow = (labelText, valueId) => {
+  const makeSpecRow = (i18nKey, valueId) => {
     const row = document.createElement('div');
     row.className = 'picto-lb-spec-row';
     row.dataset.specRow = valueId;
 
     const dt = document.createElement('dt');
     dt.className = 'picto-lb-spec-label';
-    dt.textContent = labelText;
+    dt.setAttribute('data-i18n', i18nKey);
+    dt.textContent = t(i18nKey);
 
     const dd = document.createElement('dd');
     dd.id = valueId;
@@ -236,10 +261,10 @@ function ensureLightboxDom() {
   };
 
   specs.append(
-    makeSpecRow('AI Model', 'picto-lb-model'),
-    makeSpecRow('Provider', 'picto-lb-provider'),
-    makeSpecRow('Year', 'picto-lb-year'),
-    makeSpecRow('Resolution', 'picto-lb-resolution'),
+    makeSpecRow('lb.specModel', 'picto-lb-model'),
+    makeSpecRow('lb.specProvider', 'picto-lb-provider'),
+    makeSpecRow('lb.specYear', 'picto-lb-year'),
+    makeSpecRow('lb.specResolution', 'picto-lb-resolution'),
   );
 
   // Save & Multi-Collection controls inside fullscreen
@@ -266,13 +291,15 @@ function ensureLightboxDom() {
   prevFooterBtn.type = 'button';
   prevFooterBtn.dataset.lbPrev = 'true';
   prevFooterBtn.className = 'picto-lb-step-btn';
-  prevFooterBtn.textContent = '← Previous';
+  prevFooterBtn.setAttribute('data-i18n', 'lb.prevStep');
+  prevFooterBtn.textContent = t('lb.prevStep');
 
   const nextFooterBtn = document.createElement('button');
   nextFooterBtn.type = 'button';
   nextFooterBtn.dataset.lbNext = 'true';
   nextFooterBtn.className = 'picto-lb-step-btn';
-  nextFooterBtn.textContent = 'Next →';
+  nextFooterBtn.setAttribute('data-i18n', 'lb.nextStep');
+  nextFooterBtn.textContent = t('lb.nextStep');
 
   footerNav.append(prevFooterBtn, nextFooterBtn);
 
@@ -311,6 +338,27 @@ export class ArtworkLightboxController {
     this.boundCollectionSync = () => {
       if (this.isOpen) {
         this.syncCollectionControls();
+      }
+    };
+    this.boundLangSync = () => {
+      const overlay = document.getElementById('picto-lightbox');
+      if (!overlay) {
+        return;
+      }
+      applyTranslations(overlay);
+      this.slideImages.forEach((img, idx) => {
+        const art = this.artworks[idx];
+        if (img && art) {
+          img.alt = t('art.imgAltFull', {
+            title: getArtworkTitle(art),
+            model: art.artist,
+            style: translateStyle(art.technique),
+            genre: translateGenre(art.genre),
+          });
+        }
+      });
+      if (this.isOpen) {
+        this.renderPlacard(overlay, this.currentIndex);
       }
     };
   }
@@ -360,7 +408,12 @@ export class ArtworkLightboxController {
 
       const img = document.createElement('img');
       img.className = 'picto-lb-image';
-      img.alt = `${art.title} generated by ${art.artist} — ${art.technique}, ${art.genre}`;
+      img.alt = t('art.imgAltFull', {
+        title: getArtworkTitle(art),
+        model: art.artist,
+        style: translateStyle(art.technique),
+        genre: translateGenre(art.genre),
+      });
       img.decoding = 'async';
       img.draggable = false;
       if (art.width) img.width = Number(art.width);
@@ -572,13 +625,23 @@ export class ArtworkLightboxController {
         if (!art) return;
         const target = getActiveCollection();
         const result = toggleArtworkInCollection(art.id, target.id);
+        const artTitle = getArtworkTitle(art);
         if (result.status === 'added' && result.collection) {
-          showToast(`Added "${art.title}" to "${result.collection.title}".`, 'success');
+          showToast(
+            t('toast.added', { art: artTitle, col: displayCollectionTitle(result.collection.title) }),
+            'success',
+          );
         } else if (result.status === 'removed' && result.collection) {
-          showToast(`Removed "${art.title}" from "${result.collection.title}".`, 'info');
+          showToast(
+            t('toast.removed', { art: artTitle, col: displayCollectionTitle(result.collection.title) }),
+            'info',
+          );
         } else if (result.status === 'limit' && result.collection) {
           showToast(
-            `"${result.collection.title}" reached the ${MAX_COLLECTION_ITEMS}-artwork limit.`,
+            t('toast.limitReached', {
+              col: displayCollectionTitle(result.collection.title),
+              max: MAX_COLLECTION_ITEMS,
+            }),
             'error',
           );
         }
@@ -598,6 +661,7 @@ export class ArtworkLightboxController {
       this.buildSlides(overlay);
     }
 
+    applyTranslations(overlay);
     this.hydrateWindow(index);
     this.renderPlacard(overlay, index);
     this.isOpen = true;
@@ -615,8 +679,9 @@ export class ArtworkLightboxController {
     }
 
     document.addEventListener('keydown', this.boundKeyHandler);
-    window.addEventListener('resize', this.boundResizeHandler);
-    window.addEventListener('picto:collections-changed', this.boundCollectionSync);
+    window.addEventListener?.('resize', this.boundResizeHandler);
+    window.addEventListener?.('picto:collections-changed', this.boundCollectionSync);
+    window.addEventListener?.('picto:lang-changed', this.boundLangSync);
     /** @type {HTMLElement | null} */ (overlay.querySelector('[data-lb-close]'))?.focus();
   }
 
@@ -648,16 +713,16 @@ export class ArtworkLightboxController {
       ).padStart(2, '0')}`;
     }
     if (genreBadge) {
-      genreBadge.textContent = art.genre;
+      genreBadge.textContent = translateGenre(art.genre);
     }
     if (styleBadge) {
-      styleBadge.textContent = art.technique;
+      styleBadge.textContent = translateStyle(art.technique);
     }
     if (title) {
-      title.textContent = art.title;
+      title.textContent = getArtworkTitle(art);
     }
     if (desc) {
-      desc.textContent = art.description || '';
+      desc.textContent = getArtworkDescription(art);
     }
     if (modelEl) {
       modelEl.textContent = art.artist;
@@ -706,25 +771,21 @@ export class ArtworkLightboxController {
     const activeCol = getActiveCollection();
     const inActive = isArtworkInCollection(art.id, activeCol.id);
     const totalLists = getCollectionsContainingArtwork(art.id).length;
+    const colTitle = displayCollectionTitle(activeCol.title);
 
     if (saveBtn) {
       saveBtn.classList.toggle('is-saved', inActive);
       saveBtn.setAttribute('aria-pressed', String(inActive));
       saveBtn.textContent = inActive
-        ? `✓ In "${activeCol.title}"`
-        : `+ Save to "${activeCol.title}"`;
+        ? t('lb.inCollection', { title: colTitle })
+        : t('lb.saveInto', { title: colTitle });
     }
 
     if (listsBtn) {
-      listsBtn.textContent =
-        totalLists === 0
-          ? 'Lists ▾'
-          : totalLists === 1
-            ? '1 list ▾'
-            : `${totalLists} lists ▾`;
+      listsBtn.textContent = formatCountPhrase('listsBadge', totalLists);
       listsBtn.setAttribute(
         'aria-label',
-        `Assign ${art.title} to collections (currently in ${totalLists})`,
+        t('lb.assignAria', { title: getArtworkTitle(art), count: totalLists }),
       );
     }
   }
@@ -790,8 +851,9 @@ export class ArtworkLightboxController {
     overlay.classList.remove('is-open');
     document.body.style.overflow = '';
     document.removeEventListener('keydown', this.boundKeyHandler);
-    window.removeEventListener('resize', this.boundResizeHandler);
-    window.removeEventListener('picto:collections-changed', this.boundCollectionSync);
+    window.removeEventListener?.('resize', this.boundResizeHandler);
+    window.removeEventListener?.('picto:collections-changed', this.boundCollectionSync);
+    window.removeEventListener?.('picto:lang-changed', this.boundLangSync);
     if (this.lastTrigger && this.lastTrigger.isConnected) {
       this.lastTrigger.focus();
     }
@@ -827,6 +889,14 @@ export class SaveToCollectionsModal {
       if (event.key === 'Escape') {
         this.close();
       }
+    };
+    this.boundLangSync = () => {
+      if (!this.modal || !this.currentArtwork) {
+        return;
+      }
+      applyTranslations(this.modal);
+      this.renderHeader();
+      this.renderChecklist();
     };
   }
 
@@ -871,7 +941,8 @@ export class SaveToCollectionsModal {
     const eyebrow = document.createElement('p');
     eyebrow.className =
       'font-mono-meta text-[10px] uppercase tracking-widest text-accent-700 dark:text-accent-400';
-    eyebrow.textContent = 'Assign to Collections';
+    eyebrow.setAttribute('data-i18n', 'modal.eyebrow');
+    eyebrow.textContent = t('modal.eyebrow');
 
     const title = document.createElement('h3');
     title.id = 'picto-save-modal-title';
@@ -889,7 +960,8 @@ export class SaveToCollectionsModal {
     closeBtn.dataset.saveModalClose = 'true';
     closeBtn.className =
       'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
-    closeBtn.setAttribute('aria-label', 'Close collections dialog');
+    closeBtn.setAttribute('data-i18n-aria', 'modal.closeAria');
+    closeBtn.setAttribute('aria-label', t('modal.closeAria'));
     closeBtn.appendChild(createSvgIcon('close', 16));
 
     header.append(artSummary, closeBtn);
@@ -916,7 +988,8 @@ export class SaveToCollectionsModal {
     formLabel.htmlFor = 'picto-save-modal-new-input';
     formLabel.className =
       'block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400';
-    formLabel.textContent = 'Create a new collection & add';
+    formLabel.setAttribute('data-i18n', 'modal.createLabel');
+    formLabel.textContent = t('modal.createLabel');
 
     const inputRow = document.createElement('div');
     inputRow.className = 'mt-2 flex gap-2';
@@ -925,7 +998,8 @@ export class SaveToCollectionsModal {
     input.id = 'picto-save-modal-new-input';
     input.type = 'text';
     input.maxLength = MAX_TITLE_LENGTH;
-    input.placeholder = 'Collection name…';
+    input.setAttribute('data-i18n-placeholder', 'modal.createPlaceholder');
+    input.placeholder = t('modal.createPlaceholder');
     input.autocomplete = 'off';
     input.className =
       'flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400';
@@ -934,7 +1008,8 @@ export class SaveToCollectionsModal {
     createBtn.type = 'submit';
     createBtn.className =
       'shrink-0 rounded-xl bg-accent-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
-    createBtn.textContent = '+ Create';
+    createBtn.setAttribute('data-i18n', 'modal.createBtn');
+    createBtn.textContent = t('modal.createBtn');
 
     inputRow.append(input, createBtn);
 
@@ -952,14 +1027,16 @@ export class SaveToCollectionsModal {
     manageLink.href = 'collections.html';
     manageLink.className =
       'inline-flex items-center py-1.5 text-xs font-semibold text-accent-700 transition hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300';
-    manageLink.textContent = 'Open Collections Studio →';
+    manageLink.setAttribute('data-i18n', 'modal.openStudio');
+    manageLink.textContent = t('modal.openStudio');
 
     const doneBtn = document.createElement('button');
     doneBtn.type = 'button';
     doneBtn.dataset.saveModalDone = 'true';
     doneBtn.className =
       'rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-stone-300';
-    doneBtn.textContent = 'Done';
+    doneBtn.setAttribute('data-i18n', 'modal.done');
+    doneBtn.textContent = t('modal.done');
 
     bottomRow.append(manageLink, doneBtn);
     footer.append(form, bottomRow);
@@ -983,19 +1060,19 @@ export class SaveToCollectionsModal {
       }
       const res = createCollection(input.value, [this.currentArtwork.id]);
       if (res.status === 'empty_title') {
-        errText.textContent = 'Please enter a name for the new collection.';
+        errText.textContent = t('err.emptyColName');
         errText.classList.remove('hidden');
         input.focus();
         return;
       }
       if (res.status === 'duplicate') {
-        errText.textContent = 'A collection with that name already exists.';
+        errText.textContent = t('err.duplicateColShort');
         errText.classList.remove('hidden');
         input.focus();
         return;
       }
       if (res.status === 'limit') {
-        errText.textContent = `Maximum of ${MAX_COLLECTIONS} collections reached.`;
+        errText.textContent = t('err.maxColsShort', { max: MAX_COLLECTIONS });
         errText.classList.remove('hidden');
         return;
       }
@@ -1004,12 +1081,15 @@ export class SaveToCollectionsModal {
         errText.textContent = '';
         errText.classList.add('hidden');
         showToast(
-          `Created "${res.collection.title}" and added "${this.currentArtwork.title}".`,
+          t('toast.createdAndAdded', {
+            col: displayCollectionTitle(res.collection.title),
+            art: getArtworkTitle(this.currentArtwork),
+          }),
           'success',
         );
         this.renderChecklist();
       } else {
-        errText.textContent = 'Unable to save new collection to browser storage.';
+        errText.textContent = t('err.storageSaveNew');
         errText.classList.remove('hidden');
       }
     });
@@ -1023,31 +1103,41 @@ export class SaveToCollectionsModal {
     return backdrop;
   }
 
+  renderHeader() {
+    if (!this.modal || !this.currentArtwork) {
+      return;
+    }
+    const artwork = this.currentArtwork;
+    const artTitle = getArtworkTitle(artwork);
+    const thumb = /** @type {HTMLImageElement | null} */ (
+      this.modal.querySelector('#picto-save-modal-thumb')
+    );
+    const title = this.modal.querySelector('#picto-save-modal-title');
+    const meta = this.modal.querySelector('#picto-save-modal-meta');
+
+    if (thumb) {
+      thumb.src = artwork.thumb || artwork.image;
+      thumb.alt = artTitle;
+    }
+    if (title) {
+      title.textContent = artTitle;
+    }
+    if (meta) {
+      meta.textContent = `${t('gallery.modelPrefix', { model: artwork.artist })} · ${translateStyle(artwork.technique)}`;
+    }
+  }
+
   open(artwork, triggerEl = null) {
     this.currentArtwork = artwork;
     this.lastTrigger = triggerEl;
     const modal = this.ensureDom();
+    applyTranslations(modal);
+    this.renderHeader();
 
-    const thumb = /** @type {HTMLImageElement | null} */ (
-      modal.querySelector('#picto-save-modal-thumb')
-    );
-    const title = modal.querySelector('#picto-save-modal-title');
-    const meta = modal.querySelector('#picto-save-modal-meta');
     const errText = modal.querySelector('#picto-save-modal-error');
     const newInput = /** @type {HTMLInputElement | null} */ (
       modal.querySelector('#picto-save-modal-new-input')
     );
-
-    if (thumb) {
-      thumb.src = artwork.thumb || artwork.image;
-      thumb.alt = artwork.title;
-    }
-    if (title) {
-      title.textContent = artwork.title;
-    }
-    if (meta) {
-      meta.textContent = `Model: ${artwork.artist} · ${artwork.technique}`;
-    }
     if (errText) {
       errText.textContent = '';
       errText.classList.add('hidden');
@@ -1061,6 +1151,7 @@ export class SaveToCollectionsModal {
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', this.boundKeydown);
+    window.addEventListener?.('picto:lang-changed', this.boundLangSync);
 
     /** @type {HTMLElement | null} */ (modal.querySelector('[data-save-modal-close]'))?.focus();
   }
@@ -1075,12 +1166,14 @@ export class SaveToCollectionsModal {
     }
     const state = getCollectionsState();
     const artwork = this.currentArtwork;
+    const artTitle = getArtworkTitle(artwork);
     list.replaceChildren();
 
     state.collections.forEach((col) => {
       const checked = col.items.includes(artwork.id);
       const isFull = !checked && col.items.length >= MAX_COLLECTION_ITEMS;
       const isActive = col.id === state.activeCollectionId;
+      const colTitle = displayCollectionTitle(col.title);
 
       const label = document.createElement('label');
       label.className = checked
@@ -1098,24 +1191,24 @@ export class SaveToCollectionsModal {
         'h-4 w-4 rounded border-stone-300 accent-[#2E665A] dark:border-stone-600';
       checkbox.setAttribute(
         'aria-label',
-        `${checked ? 'Remove from' : 'Add to'} ${col.title}`,
+        checked ? t('modal.checkboxRemove', { title: colTitle }) : t('modal.checkboxAdd', { title: colTitle }),
       );
 
       checkbox.addEventListener('change', () => {
         const result = toggleArtworkInCollection(artwork.id, col.id);
         if (result.status === 'added') {
-          showToast(`Added "${artwork.title}" to "${col.title}".`, 'success');
+          showToast(t('toast.added', { art: artTitle, col: colTitle }), 'success');
         } else if (result.status === 'removed') {
-          showToast(`Removed "${artwork.title}" from "${col.title}".`, 'info');
+          showToast(t('toast.removed', { art: artTitle, col: colTitle }), 'info');
         } else if (result.status === 'limit') {
           checkbox.checked = false;
           showToast(
-            `"${col.title}" reached the ${MAX_COLLECTION_ITEMS}-artwork limit.`,
+            t('toast.limitReached', { col: colTitle, max: MAX_COLLECTION_ITEMS }),
             'error',
           );
         } else {
           checkbox.checked = checked;
-          showToast('Unable to update collection in browser storage.', 'error');
+          showToast(t('err.storageUpdateCol'), 'error');
         }
         this.renderChecklist();
       });
@@ -1125,14 +1218,14 @@ export class SaveToCollectionsModal {
 
       const nameText = document.createElement('span');
       nameText.className = 'truncate text-sm font-medium text-stone-900 dark:text-stone-100';
-      nameText.textContent = col.title;
+      nameText.textContent = colTitle;
       nameWrap.appendChild(nameText);
 
       if (isActive) {
         const activeTag = document.createElement('span');
         activeTag.className =
           'shrink-0 rounded-full bg-accent-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-700 dark:bg-accent-950/60 dark:text-accent-300';
-        activeTag.textContent = 'Active';
+        activeTag.textContent = t('home.activeBadge');
         nameWrap.appendChild(activeTag);
       }
 
@@ -1160,6 +1253,7 @@ export class SaveToCollectionsModal {
       document.body.style.overflow = '';
     }
     document.removeEventListener('keydown', this.boundKeydown);
+    window.removeEventListener?.('picto:lang-changed', this.boundLangSync);
     this.currentArtwork = null;
     if (this.lastTrigger && this.lastTrigger.isConnected) {
       this.lastTrigger.focus();
@@ -1181,7 +1275,7 @@ export function buildErrorBanner(message, onRetry) {
 
   const heading = document.createElement('h3');
   heading.className = 'font-display text-xl font-medium text-stone-900 dark:text-stone-100';
-  heading.textContent = 'Unable to load artworks';
+  heading.textContent = t('gallery.errorHeading');
 
   const body = document.createElement('p');
   body.className = 'mx-auto mt-2 max-w-md text-sm text-stone-600 dark:text-stone-400';
@@ -1191,7 +1285,7 @@ export function buildErrorBanner(message, onRetry) {
   retryBtn.type = 'button';
   retryBtn.className =
     'mt-5 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
-  retryBtn.textContent = 'Retry Loading';
+  retryBtn.textContent = t('gallery.retryLoading');
   retryBtn.addEventListener('click', onRetry);
 
   wrapper.append(heading, body, retryBtn);
@@ -1206,28 +1300,29 @@ export function buildErrorBanner(message, onRetry) {
  * @param {string} activeCollectionTitle
  */
 function styleQuickSaveButton(button, savedInActive, artworkTitle, activeCollectionTitle) {
+  const colLabel = displayCollectionTitle(activeCollectionTitle);
   button.setAttribute('aria-pressed', String(savedInActive));
   button.setAttribute(
     'aria-label',
     savedInActive
-      ? `Remove ${artworkTitle} from ${activeCollectionTitle}`
-      : `Add ${artworkTitle} to ${activeCollectionTitle}`,
+      ? t('gallery.removeFromColAria', { title: artworkTitle, collection: colLabel })
+      : t('gallery.addToColAria', { title: artworkTitle, collection: colLabel }),
   );
   button.setAttribute(
     'title',
     savedInActive
-      ? `Remove from "${activeCollectionTitle}"`
-      : `Save to "${activeCollectionTitle}"`,
+      ? t('gallery.removeFromColTitle', { collection: colLabel })
+      : t('gallery.addToColTitle', { collection: colLabel }),
   );
 
   if (savedInActive) {
     button.className =
       'inline-flex items-center justify-center gap-1 rounded-xl border border-sage-600/35 bg-sage-50 px-3 py-2 text-xs font-semibold text-sage-700 transition hover:bg-sage-100 dark:border-sage-500/40 dark:bg-sage-950/60 dark:text-sage-300 dark:hover:bg-sage-900/60';
-    button.textContent = '✓ Saved';
+    button.textContent = t('gallery.savedBtn');
   } else {
     button.className =
       'inline-flex items-center justify-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800 transition hover:border-accent-500 hover:text-accent-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300';
-    button.textContent = '+ Save';
+    button.textContent = t('gallery.saveBtn');
   }
 }
 
@@ -1240,17 +1335,17 @@ function styleQuickSaveButton(button, savedInActive, artworkTitle, activeCollect
 function styleListsPickerButton(button, membershipCount, artworkTitle) {
   button.setAttribute(
     'aria-label',
-    `Choose collections for ${artworkTitle} (currently in ${membershipCount})`,
+    t('gallery.chooseColsAria', { title: artworkTitle, count: membershipCount }),
   );
 
   if (membershipCount > 0) {
     button.className =
       'inline-flex items-center justify-center gap-1 rounded-xl border border-accent-500/35 bg-accent-50 px-2.5 py-2 text-xs font-semibold text-accent-700 transition hover:bg-accent-100 dark:border-accent-400/35 dark:bg-accent-950/50 dark:text-accent-300 dark:hover:bg-accent-900/50';
-    button.textContent = membershipCount === 1 ? '1 list ▾' : `${membershipCount} lists ▾`;
+    button.textContent = formatCountPhrase('listsBadge', membershipCount);
   } else {
     button.className =
       'inline-flex items-center justify-center gap-1 rounded-xl border border-stone-200 bg-[#F7F5F0] px-2.5 py-2 text-xs font-medium text-stone-600 transition hover:border-stone-400 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400 dark:hover:border-stone-500 dark:hover:text-stone-200';
-    button.textContent = 'Lists ▾';
+    button.textContent = t('gallery.listsBtn');
   }
 }
 
@@ -1263,6 +1358,10 @@ function styleListsPickerButton(button, membershipCount, artworkTitle) {
  * @returns {HTMLElement}
  */
 function buildArtworkCard(artwork, index, lightbox, saveModal) {
+  const artTitle = getArtworkTitle(artwork);
+  const genreLabel = translateGenre(artwork.genre);
+  const styleLabel = translateStyle(artwork.technique);
+
   const article = document.createElement('article');
   article.className =
     'artwork-card group flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition hover:border-stone-300 hover:shadow-md dark:border-stone-800 dark:bg-stone-900 dark:hover:border-stone-700';
@@ -1275,7 +1374,7 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
     'relative block aspect-[3/2] w-full overflow-hidden bg-stone-200 text-left dark:bg-stone-800';
   mediaButton.setAttribute(
     'aria-label',
-    `Enlarge AI artwork: ${artwork.title} generated by ${artwork.artist}`,
+    t('gallery.enlargeAria', { title: artTitle, model: artwork.artist }),
   );
   mediaButton.addEventListener('click', () => {
     lightbox.openAt(index, mediaButton);
@@ -1287,7 +1386,12 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
     img.srcset = `${artwork.thumb} 600w, ${artwork.image} ${Number(artwork.width) || 1200}w`;
     img.sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px';
   }
-  img.alt = `${artwork.title} generated by ${artwork.artist} — ${artwork.technique}, ${artwork.genre}`;
+  img.alt = t('art.imgAltFull', {
+    title: artTitle,
+    model: artwork.artist,
+    style: styleLabel,
+    genre: genreLabel,
+  });
   img.width = 600;
   img.height = 400;
   img.loading = index < 3 ? 'eager' : 'lazy';
@@ -1300,7 +1404,7 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
   const zoomHint = document.createElement('span');
   zoomHint.className =
     'pointer-events-none absolute bottom-3 right-3 rounded-full bg-stone-950/75 px-3 py-1 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100 group-focus-within:opacity-100';
-  zoomHint.textContent = 'View Fullscreen';
+  zoomHint.textContent = t('gallery.viewFullscreen');
 
   const idBadge = document.createElement('span');
   idBadge.className =
@@ -1319,30 +1423,30 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
   const genreTag = document.createElement('span');
   genreTag.className =
     'rounded-full bg-accent-50 px-2.5 py-0.5 text-accent-700 dark:bg-accent-950/60 dark:text-accent-300';
-  genreTag.textContent = artwork.genre;
+  genreTag.textContent = genreLabel;
 
   const techTag = document.createElement('span');
   techTag.className =
     'rounded-full bg-stone-100 px-2.5 py-0.5 text-stone-700 dark:bg-stone-800 dark:text-stone-300';
-  techTag.textContent = artwork.technique;
+  techTag.textContent = styleLabel;
 
   tagsRow.append(genreTag, techTag);
 
   const titleEl = document.createElement('h2');
   titleEl.className =
     'font-display mt-3 text-xl font-medium leading-snug text-stone-900 dark:text-stone-50';
-  titleEl.textContent = artwork.title;
+  titleEl.textContent = artTitle;
 
   const artistRow = document.createElement('p');
   artistRow.className = 'mt-1 text-sm font-medium text-stone-600 dark:text-stone-400';
   artistRow.textContent = artwork.year
-    ? `Model: ${artwork.artist} · ${artwork.year}`
-    : `Model: ${artwork.artist}`;
+    ? t('gallery.modelYearPrefix', { model: artwork.artist, year: artwork.year })
+    : t('gallery.modelPrefix', { model: artwork.artist });
 
   const descEl = document.createElement('p');
   descEl.className =
     'mt-2.5 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400';
-  descEl.textContent = artwork.description || '';
+  descEl.textContent = getArtworkDescription(artwork);
 
   const actionsRow = document.createElement('div');
   actionsRow.className =
@@ -1352,7 +1456,7 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
   viewBtn.type = 'button';
   viewBtn.className =
     'inline-flex items-center gap-1 py-1.5 px-1 -ml-1 text-xs font-semibold text-stone-700 transition hover:text-accent-700 dark:text-stone-300 dark:hover:text-accent-400';
-  viewBtn.textContent = 'Enlarge ↗';
+  viewBtn.textContent = t('gallery.enlarge');
   viewBtn.addEventListener('click', () => {
     lightbox.openAt(index, viewBtn);
   });
@@ -1369,31 +1473,44 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
   styleQuickSaveButton(
     saveBtn,
     isArtworkInCollection(artwork.id, activeCol.id),
-    artwork.title,
+    artTitle,
     activeCol.title,
   );
 
   saveBtn.addEventListener('click', () => {
     const target = getActiveCollection();
     const result = toggleArtworkInCollection(artwork.id, target.id);
+    const currentTitle = getArtworkTitle(artwork);
     if (result.status === 'added' && result.collection) {
-      showToast(`Added "${artwork.title}" to "${result.collection.title}".`, 'success');
+      showToast(
+        t('toast.added', { art: currentTitle, col: displayCollectionTitle(result.collection.title) }),
+        'success',
+      );
     } else if (result.status === 'removed' && result.collection) {
-      showToast(`Removed "${artwork.title}" from "${result.collection.title}".`, 'info');
+      showToast(
+        t('toast.removed', {
+          art: currentTitle,
+          col: displayCollectionTitle(result.collection.title),
+        }),
+        'info',
+      );
     } else if (result.status === 'limit' && result.collection) {
       showToast(
-        `"${result.collection.title}" reached the ${MAX_COLLECTION_ITEMS}-artwork limit. Switch collections or create a new one.`,
+        t('toast.limitSwitch', {
+          col: displayCollectionTitle(result.collection.title),
+          max: MAX_COLLECTION_ITEMS,
+        }),
         'error',
       );
     } else {
-      showToast('Could not update your collection in browser storage.', 'error');
+      showToast(t('err.storageUpdateCol'), 'error');
     }
   });
 
   const listsBtn = document.createElement('button');
   listsBtn.type = 'button';
   listsBtn.dataset.collectionPickerId = artwork.id;
-  styleListsPickerButton(listsBtn, membershipCount, artwork.title);
+  styleListsPickerButton(listsBtn, membershipCount, artTitle);
   listsBtn.addEventListener('click', () => {
     saveModal.open(artwork, listsBtn);
   });
@@ -1408,12 +1525,20 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
 
 /**
  * Populate a <select> dropdown with an "All ..." default option plus sorted unique values.
+ * Keeps canonical option values intact while supporting localized display labels.
  * @param {HTMLSelectElement | null} select
  * @param {string[]} values
  * @param {string} defaultLabel
- * @param {string} initialValue
+ * @param {string} [initialValue='']
+ * @param {(val: string) => string} [labelFormatter]
  */
-function populateSelect(select, values, defaultLabel, initialValue = '') {
+function populateSelect(
+  select,
+  values,
+  defaultLabel,
+  initialValue = '',
+  labelFormatter = (val) => val,
+) {
   if (!select) {
     return;
   }
@@ -1427,7 +1552,7 @@ function populateSelect(select, values, defaultLabel, initialValue = '') {
   values.forEach((value) => {
     const opt = document.createElement('option');
     opt.value = value;
-    opt.textContent = value;
+    opt.textContent = labelFormatter(value);
     select.appendChild(opt);
   });
 
@@ -1485,7 +1610,7 @@ async function initGalleryPage() {
     state.collections.forEach((col) => {
       const opt = document.createElement('option');
       opt.value = col.id;
-      opt.textContent = `${col.title} (${col.items.length}/${MAX_COLLECTION_ITEMS})`;
+      opt.textContent = `${displayCollectionTitle(col.title)} (${col.items.length}/${MAX_COLLECTION_ITEMS})`;
       targetCollectionSelect.appendChild(opt);
     });
     targetCollectionSelect.value = state.activeCollectionId;
@@ -1500,7 +1625,7 @@ async function initGalleryPage() {
       const id = button.dataset.collectionToggleId || '';
       const art = allArtworks.find((item) => item.id === id);
       if (art) {
-        styleQuickSaveButton(button, activeSet.has(id), art.title, activeCol.title);
+        styleQuickSaveButton(button, activeSet.has(id), getArtworkTitle(art), activeCol.title);
       }
     });
 
@@ -1510,7 +1635,7 @@ async function initGalleryPage() {
       const art = allArtworks.find((item) => item.id === id);
       if (art) {
         const count = getCollectionsContainingArtwork(id).length;
-        styleListsPickerButton(button, count, art.title);
+        styleListsPickerButton(button, count, getArtworkTitle(art));
       }
     });
   };
@@ -1534,7 +1659,11 @@ async function initGalleryPage() {
   targetCollectionSelect?.addEventListener('change', () => {
     const res = setActiveCollection(targetCollectionSelect.value);
     if (res.saved && res.activeCollection) {
-      showToast(`Quick-save target switched to "${res.activeCollection.title}".`, 'info', 2400);
+      showToast(
+        t('toast.targetSwitched', { col: displayCollectionTitle(res.activeCollection.title) }),
+        'info',
+        2400,
+      );
     }
   });
 
@@ -1563,7 +1692,7 @@ async function initGalleryPage() {
     const res = createCollection(newColInput.value);
     if (res.status === 'empty_title') {
       if (newColError) {
-        newColError.textContent = 'Please enter a collection name.';
+        newColError.textContent = t('err.emptyColNameShort');
         newColError.classList.remove('hidden');
       }
       newColInput.focus();
@@ -1571,7 +1700,7 @@ async function initGalleryPage() {
     }
     if (res.status === 'duplicate') {
       if (newColError) {
-        newColError.textContent = 'A collection with that name already exists.';
+        newColError.textContent = t('err.duplicateColShort');
         newColError.classList.remove('hidden');
       }
       newColInput.focus();
@@ -1579,7 +1708,7 @@ async function initGalleryPage() {
     }
     if (res.status === 'limit') {
       if (newColError) {
-        newColError.textContent = `Maximum of ${MAX_COLLECTIONS} collections reached.`;
+        newColError.textContent = t('err.maxColsShort', { max: MAX_COLLECTIONS });
         newColError.classList.remove('hidden');
       }
       return;
@@ -1587,7 +1716,7 @@ async function initGalleryPage() {
     if (res.status === 'created' && res.collection) {
       setNewColFormOpen(false);
       showToast(
-        `Created "${res.collection.title}" — now active for quick-saving.`,
+        t('toast.createdActive', { col: displayCollectionTitle(res.collection.title) }),
         'success',
       );
     }
@@ -1622,6 +1751,29 @@ async function initGalleryPage() {
     renderFilteredGallery();
   };
 
+  const populateFilterSelects = (genreVal, artistVal, techniqueVal) => {
+    populateSelect(
+      genreSelect,
+      getUniqueFieldValues(allArtworks, 'genre'),
+      t('gallery.allGenres'),
+      genreVal,
+      translateGenre,
+    );
+    populateSelect(
+      artistSelect,
+      getUniqueFieldValues(allArtworks, 'artist'),
+      t('gallery.allModels'),
+      artistVal,
+    );
+    populateSelect(
+      techniqueSelect,
+      getUniqueFieldValues(allArtworks, 'technique'),
+      t('gallery.allStyles'),
+      techniqueVal,
+      translateStyle,
+    );
+  };
+
   const renderActiveChips = (filters) => {
     if (!activeFiltersContainer) {
       return;
@@ -1629,16 +1781,28 @@ async function initGalleryPage() {
     activeFiltersContainer.replaceChildren();
 
     const entries = [
-      { label: 'Genre', value: filters.genre, clear: () => genreSelect && (genreSelect.value = '') },
-      { label: 'AI Model', value: filters.artist, clear: () => artistSelect && (artistSelect.value = '') },
       {
-        label: 'Style',
+        label: t('gallery.chipGenre'),
+        value: filters.genre,
+        displayValue: filters.genre ? translateGenre(filters.genre) : '',
+        clear: () => genreSelect && (genreSelect.value = ''),
+      },
+      {
+        label: t('gallery.chipModel'),
+        value: filters.artist,
+        displayValue: filters.artist,
+        clear: () => artistSelect && (artistSelect.value = ''),
+      },
+      {
+        label: t('gallery.chipStyle'),
         value: filters.technique,
+        displayValue: filters.technique ? translateStyle(filters.technique) : '',
         clear: () => techniqueSelect && (techniqueSelect.value = ''),
       },
       {
-        label: 'Search',
+        label: t('gallery.chipSearch'),
         value: filters.query.trim(),
+        displayValue: filters.query.trim(),
         clear: () => searchInput && (searchInput.value = ''),
       },
     ].filter((entry) => entry.value);
@@ -1651,8 +1815,11 @@ async function initGalleryPage() {
       chip.type = 'button';
       chip.className =
         'inline-flex items-center gap-1.5 rounded-full border border-accent-500/30 bg-accent-50 px-3 py-1.5 text-xs font-medium text-accent-700 transition hover:bg-accent-100 dark:border-accent-400/30 dark:bg-accent-950/50 dark:text-accent-300';
-      chip.textContent = `${entry.label}: ${entry.value} ×`;
-      chip.setAttribute('aria-label', `Remove ${entry.label} filter: ${entry.value}`);
+      chip.textContent = `${entry.label}: ${entry.displayValue} ×`;
+      chip.setAttribute(
+        'aria-label',
+        t('gallery.removeFilterAria', { label: entry.label, value: entry.displayValue }),
+      );
       chip.addEventListener('click', () => {
         entry.clear();
         renderFilteredGallery();
@@ -1670,8 +1837,7 @@ async function initGalleryPage() {
     lightbox.setArtworks(filtered);
 
     if (resultsSummary) {
-      const noun = filtered.length === 1 ? 'artwork' : 'artworks';
-      resultsSummary.textContent = `Showing ${filtered.length} of ${allArtworks.length} ${noun}`;
+      resultsSummary.textContent = formatCountPhrase('showing', filtered.length, allArtworks.length);
     }
 
     const hasActiveFilter = Boolean(
@@ -1692,18 +1858,17 @@ async function initGalleryPage() {
 
       const emptyTitle = document.createElement('h3');
       emptyTitle.className = 'font-display text-2xl font-medium text-stone-900 dark:text-stone-100';
-      emptyTitle.textContent = 'No matching artworks found';
+      emptyTitle.textContent = t('gallery.emptyTitle');
 
       const emptyText = document.createElement('p');
       emptyText.className = 'mx-auto mt-2 max-w-md text-sm text-stone-600 dark:text-stone-400';
-      emptyText.textContent =
-        'Try broadening your genre, AI model, or visual style combination to explore more AI art inspiration in Picto.';
+      emptyText.textContent = t('gallery.emptyBody');
 
       const emptyResetBtn = document.createElement('button');
       emptyResetBtn.type = 'button';
       emptyResetBtn.className =
         'mt-6 inline-flex items-center justify-center rounded-xl bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700';
-      emptyResetBtn.textContent = 'Reset Filters';
+      emptyResetBtn.textContent = t('gallery.resetFilters');
       emptyResetBtn.addEventListener('click', resetAllFilters);
 
       emptyBox.append(emptyTitle, emptyText, emptyResetBtn);
@@ -1721,7 +1886,7 @@ async function initGalleryPage() {
   const loadCatalog = async () => {
     grid.replaceChildren();
     if (resultsSummary) {
-      resultsSummary.textContent = 'Loading exhibition catalog…';
+      resultsSummary.textContent = t('gallery.loadingCatalog');
     }
 
     for (let i = 0; i < 6; i += 1) {
@@ -1751,22 +1916,9 @@ async function initGalleryPage() {
 
       syncTargetCollectionSelect();
 
-      populateSelect(
-        genreSelect,
-        getUniqueFieldValues(allArtworks, 'genre'),
-        'All Genres',
+      populateFilterSelects(
         params.get('genre') || '',
-      );
-      populateSelect(
-        artistSelect,
-        getUniqueFieldValues(allArtworks, 'artist'),
-        'All AI Models',
         params.get('artist') || '',
-      );
-      populateSelect(
-        techniqueSelect,
-        getUniqueFieldValues(allArtworks, 'technique'),
-        'All Styles',
         params.get('technique') || '',
       );
       if (searchInput && params.get('q')) {
@@ -1777,12 +1929,12 @@ async function initGalleryPage() {
     } catch (error) {
       grid.replaceChildren(
         buildErrorBanner(
-          error instanceof Error ? error.message : 'Unexpected error loading gallery data.',
+          error instanceof Error ? error.message : t('gallery.unexpectedError'),
           loadCatalog,
         ),
       );
       if (resultsSummary) {
-        resultsSummary.textContent = 'Catalog unavailable';
+        resultsSummary.textContent = t('gallery.catalogUnavailable');
       }
     }
   };
@@ -1796,6 +1948,15 @@ async function initGalleryPage() {
   window.addEventListener('picto:collections-changed', () => {
     syncTargetCollectionSelect();
     syncCardCollectionButtons();
+  });
+
+  window.addEventListener('picto:lang-changed', () => {
+    syncTargetCollectionSelect();
+    if (allArtworks.length > 0) {
+      const current = getCurrentFilters();
+      populateFilterSelects(current.genre, current.artist, current.technique);
+      renderFilteredGallery();
+    }
   });
 
   syncTargetCollectionSelect();
@@ -1812,6 +1973,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
   const wrap = document.createElement('div');
   wrap.className =
     'aspect-[3/2] w-full overflow-hidden bg-stone-100 dark:bg-stone-800/80';
+  const colLabel = displayCollectionTitle(collectionTitle);
 
   if (artworks.length === 0) {
     wrap.className += ' flex flex-col items-center justify-center gap-1 p-4 text-center';
@@ -1822,7 +1984,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
 
     const label = document.createElement('span');
     label.className = 'text-xs text-stone-600 dark:text-stone-400';
-    label.textContent = 'Empty board';
+    label.textContent = t('home.emptyBoard');
 
     wrap.append(icon, label);
     return wrap;
@@ -1831,7 +1993,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
   if (artworks.length === 1) {
     const img = document.createElement('img');
     img.src = artworks[0].thumb || artworks[0].image;
-    img.alt = `${collectionTitle} cover featuring ${artworks[0].title}`;
+    img.alt = t('mosaic.coverAlt', { col: colLabel, art: getArtworkTitle(artworks[0]) });
     img.width = 600;
     img.height = 400;
     img.loading = 'lazy';
@@ -1847,7 +2009,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
     artworks.slice(0, 2).forEach((art) => {
       const img = document.createElement('img');
       img.src = art.thumb || art.image;
-      img.alt = `${art.title} in ${collectionTitle}`;
+      img.alt = t('mosaic.itemAlt', { art: getArtworkTitle(art), col: colLabel });
       img.width = 300;
       img.height = 400;
       img.loading = 'lazy';
@@ -1865,7 +2027,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
 
   const first = document.createElement('img');
   first.src = artworks[0].thumb || artworks[0].image;
-  first.alt = `${artworks[0].title} in ${collectionTitle}`;
+  first.alt = t('mosaic.itemAlt', { art: getArtworkTitle(artworks[0]), col: colLabel });
   first.width = 400;
   first.height = 400;
   first.loading = 'lazy';
@@ -1874,7 +2036,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
 
   const second = document.createElement('img');
   second.src = artworks[1].thumb || artworks[1].image;
-  second.alt = `${artworks[1].title} in ${collectionTitle}`;
+  second.alt = t('mosaic.itemAlt', { art: getArtworkTitle(artworks[1]), col: colLabel });
   second.width = 200;
   second.height = 200;
   second.loading = 'lazy';
@@ -1883,7 +2045,7 @@ export function buildCollectionCoverMosaic(artworks, collectionTitle) {
 
   const third = document.createElement('img');
   third.src = artworks[2].thumb || artworks[2].image;
-  third.alt = `${artworks[2].title} in ${collectionTitle}`;
+  third.alt = t('mosaic.itemAlt', { art: getArtworkTitle(artworks[2]), col: colLabel });
   third.width = 200;
   third.height = 200;
   third.loading = 'lazy';

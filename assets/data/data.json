@@ -3,41 +3,59 @@
     "genres": [
       {
         "name": "Natural Landscapes",
-        "summary": "Atmospheric valleys, deserts, coastal cliffs, canyons, and forested horizons."
+        "summary": "Atmospheric valleys, deserts, coastal cliffs, canyons, and forested horizons.",
+        "name_uk": "Природні пейзажі",
+        "summary_uk": "Атмосферні долини, пустелі, прибережні скелі, каньйони та лісові горизонти."
       },
       {
         "name": "Architectural Spaces",
-        "summary": "Monumental concrete forms, courtyards, skylights, and tranquil pavilions."
+        "summary": "Monumental concrete forms, courtyards, skylights, and tranquil pavilions.",
+        "name_uk": "Архітектурні простори",
+        "summary_uk": "Монументальні бетонні форми, внутрішні дворики, світлові атріуми та спокійні павільйони."
       },
       {
         "name": "Botanical & Still Life",
-        "summary": "Mediterranean flora, ceramic stoneware, herbarium arrangements, and macro specimens."
+        "summary": "Mediterranean flora, ceramic stoneware, herbarium arrangements, and macro specimens.",
+        "name_uk": "Ботаніка та натюрморт",
+        "summary_uk": "Середземноморська флора, матова кераміка, гербарні композиції та макрозйомка природних зразків."
       },
       {
         "name": "Speculative & Surreal",
-        "summary": "Impossible floating structures, submerged sanctuaries, and poetic dreamworlds."
+        "summary": "Impossible floating structures, submerged sanctuaries, and poetic dreamworlds.",
+        "name_uk": "Фантастика та сюрреалізм",
+        "summary_uk": "Неможливі летючі споруди, затоплені святилища, космічні мегаструктури та поетичні світи мрій."
       },
       {
         "name": "Abstract & Optical",
-        "summary": "Non-figurative geometry, fluid mineral marbling, contour strata, and prism caustics."
+        "summary": "Non-figurative geometry, fluid mineral marbling, contour strata, and prism caustics.",
+        "name_uk": "Абстракція та оптика",
+        "summary_uk": "Безпредметна геометрія, флюїдне мінеральне мармурування, контурні пласти та оптична каустика."
       }
     ],
     "styles": [
       {
         "name": "Photorealism & Optics",
-        "summary": "Camera-lens architectural light, natural photography, macro dark-field, and optical prism studies."
+        "summary": "Camera-lens architectural light, natural photography, macro dark-field, and optical prism studies.",
+        "name_uk": "Фотореалізм та оптика",
+        "summary_uk": "Архітектурне світло об’єктива, природна фотографія, темнопольна макрозйомка та оптичні призми."
       },
       {
         "name": "Painterly & Fluid Media",
-        "summary": "Visible oil and gouache brushwork, impressionist atmospheres, and marbled mineral ink washes."
+        "summary": "Visible oil and gouache brushwork, impressionist atmospheres, and marbled mineral ink washes.",
+        "name_uk": "Живопис та флюїдні техніки",
+        "summary_uk": "Виразні мазки олії та гуаші, імпресіоністичні настрої та мармуровані розливи мінеральної туші."
       },
       {
         "name": "Editorial & Printmaking",
-        "summary": "Risograph, mid-century lithographs, fine ink linework, and plotted contour paper prints."
+        "summary": "Risograph, mid-century lithographs, fine ink linework, and plotted contour paper prints.",
+        "name_uk": "Ілюстрація та естамп",
+        "summary_uk": "Різографія, модерністські літографії середини XX століття, тонка тушева графіка та плотерні естампи."
       },
       {
         "name": "Cinematic Concept Art",
-        "summary": "Visionary architectural visualization, atmospheric lighting, and surreal worldbuilding renders."
+        "summary": "Visionary architectural visualization, atmospheric lighting, and surreal worldbuilding renders.",
+        "name_uk": "Кінематографічний концепт-арт",
+        "summary_uk": "Візіонерська архітектурна візуалізація, атмосферне світло та сюрреалістичне світобудування."
       }
     ]
   },
@@ -55,7 +73,9 @@
       "height": 800,
       "featured": true,
       "description": "Atmospheric painterly study exploring low dawn mist drifting across a mirror-still river valley in warm ochre and slate-blue brushwork.",
-      "thumb": "assets/img/artworks/thumbs/quiet-morning.webp"
+      "thumb": "assets/img/artworks/thumbs/quiet-morning.webp",
+      "title_uk": "Тихий ранок над річкою",
+      "description_uk": "Атмосферний живописний етюд із низьким світанковим туманом, що стелиться над дзеркально тихою річковою долиною в теплих мазках охри та грифельної сині."
     },
     {
       "id": "art-02",
@@ -70,7 +90,9 @@
       "height": 800,
       "featured": false,
       "description": "Photorealistic architectural light study depicting late-afternoon sunbeams slicing diagonally across cast-concrete arches and minimalist colonnades.",
-      "thumb": "assets/img/artworks/thumbs/brutalist-sunbeam.webp"
+      "thumb": "assets/img/artworks/thumbs/brutalist-sunbeam.webp",
+      "title_uk": "Бруталістський промінь № 4",
+      "description_uk": "Фотореалістична студія архітектурного світла, де надвечірні сонячні промені діагонально розсікають литі бетонні арки та мінімалістичні колонади."
     },
     {
       "id": "art-03",
@@ -85,7 +107,9 @@
       "height": 800,
       "featured": false,
       "description": "Risograph-inspired botanical print pairing crisp charcoal ink linework with muted sage and terracotta washes of Mediterranean foliage.",
-      "thumb": "assets/img/artworks/thumbs/botanical-fig-olive.webp"
+      "thumb": "assets/img/artworks/thumbs/botanical-fig-olive.webp",
+      "title_uk": "Ботанічні нотатки: інжир і олива",
+      "description_uk": "Ботанічний принт у дусі різографії, що поєднує чіткий графічний контур вугільної туші з приглушеними шавлієвими й теракотовими акварельними плямами середземноморської флори."
     },
     {
       "id": "art-04",
@@ -100,7 +124,9 @@
       "height": 800,
       "featured": false,
       "description": "Plotted ink flow-field print layering delicate woven sand, burnt sienna, and verdigris contour lines across warm cotton rag paper.",
-      "thumb": "assets/img/artworks/thumbs/harmonic-strata.webp"
+      "thumb": "assets/img/artworks/thumbs/harmonic-strata.webp",
+      "title_uk": "Гармонійні пласти 09",
+      "description_uk": "Плотерний графічний естамп із потоковими лініями, що нашаровує витончені плетені контури піщаного, паленої сієни та мідно-зеленого відтінків на теплому бавовняному папері."
     },
     {
       "id": "art-05",
@@ -115,7 +141,9 @@
       "height": 800,
       "featured": false,
       "description": "Matte gouache editorial print of layered coastal cliffs glowing beneath an amber twilight sky and a delicate pale crescent moon.",
-      "thumb": "assets/img/artworks/thumbs/solstice-ridge.webp"
+      "thumb": "assets/img/artworks/thumbs/solstice-ridge.webp",
+      "title_uk": "Хребет сонцестояння",
+      "description_uk": "Матовий гуашевий журнальний принт багатошарових прибережних скель, які тепліють під бурштиновим сутінковим небом і тонким блідим серпом місяця."
     },
     {
       "id": "art-06",
@@ -130,7 +158,9 @@
       "height": 800,
       "featured": false,
       "description": "Symmetrical low-angle architectural photography study of a contemporary skylight canopy reflecting deep indigo dusk and warm limestone galleries.",
-      "thumb": "assets/img/artworks/thumbs/glass-atrium-dusk.webp"
+      "thumb": "assets/img/artworks/thumbs/glass-atrium-dusk.webp",
+      "title_uk": "Скляний атріум у сутінках",
+      "description_uk": "Симетрична нижньоракурсна архітектурна фотостудія сучасного скляного перекриття, що відбиває глибокі індигові сутінки та теплі вапнякові галереї."
     },
     {
       "id": "art-07",
@@ -145,7 +175,9 @@
       "height": 800,
       "featured": false,
       "description": "Painterly still-life study of dried eucalyptus stems, fern fronds, and matte terracotta stoneware bathed in soft directional north-window light.",
-      "thumb": "assets/img/artworks/thumbs/pressed-herbarium.webp"
+      "thumb": "assets/img/artworks/thumbs/pressed-herbarium.webp",
+      "title_uk": "Етюд засушеного гербарію",
+      "description_uk": "Живописний натюрморт із сушеними гілками евкаліпта, листям папороті та матовою теракотовою керамікою в м’якому спрямованому світлі північного вікна."
     },
     {
       "id": "art-08",
@@ -160,7 +192,9 @@
       "height": 800,
       "featured": false,
       "description": "Bauhaus-inspired geometric fine-art print exploring translucent overlapping monoliths in warm limestone, rust terracotta, verdigris, and charcoal.",
-      "thumb": "assets/img/artworks/thumbs/chromatic-echoes.webp"
+      "thumb": "assets/img/artworks/thumbs/chromatic-echoes.webp",
+      "title_uk": "Хроматичні відлуння",
+      "description_uk": "Геометричний артпринт у традиції Баугаузу, що досліджує напівпрозорі монолітні площини теплого вапняку, іржавої теракоти, мідної зелені та графіту."
     },
     {
       "id": "art-09",
@@ -175,7 +209,9 @@
       "height": 800,
       "featured": true,
       "description": "Photorealistic courtyard study capturing crisp midday shadows sweeping across warm terracotta plaster walls, curved Mediterranean archways, and pale limestone tiles.",
-      "thumb": "assets/img/artworks/thumbs/terracotta-courtyard-noon.webp"
+      "thumb": "assets/img/artworks/thumbs/terracotta-courtyard-noon.webp",
+      "title_uk": "Теракотовий дворик опівдні",
+      "description_uk": "Фотореалістична студія внутрішнього дворика з чіткими полуденними тінями на теплих теракотових тинькованих стінах, середземноморських арках і світлій вапняковій плитці."
     },
     {
       "id": "art-10",
@@ -190,7 +226,9 @@
       "height": 800,
       "featured": false,
       "description": "Fine-art landscape photography study of sweeping desert sand dunes sculpted by wind into dramatic S-curves of glowing amber light and velvety umber shadow.",
-      "thumb": "assets/img/artworks/thumbs/amber-dunes-first-light.webp"
+      "thumb": "assets/img/artworks/thumbs/amber-dunes-first-light.webp",
+      "title_uk": "Бурштинові дюни на світанку",
+      "description_uk": "Художня пейзажна фотостудія безкраїх піщаних дюн, виліплених вітром у виразні S-подібні гребені між сяйливим бурштиновим світлом і оксамитовою умбровою тінню."
     },
     {
       "id": "art-11",
@@ -205,7 +243,9 @@
       "height": 800,
       "featured": false,
       "description": "Surreal architectural concept render envisioning a tranquil classical limestone colonnade floating peacefully above luminous rose-and-slate twilight cloud banks.",
-      "thumb": "assets/img/artworks/thumbs/floating-library-clouds.webp"
+      "thumb": "assets/img/artworks/thumbs/floating-library-clouds.webp",
+      "title_uk": "Колонада над хмарами",
+      "description_uk": "Сюрреалістичний архітектурний концепт, де спокійна класична вапнякова колонада велично зависла над сяйливими рожево-грифельними сутінковими хмарами."
     },
     {
       "id": "art-12",
@@ -220,7 +260,9 @@
       "height": 800,
       "featured": false,
       "description": "Editorial still-life print pairing matte stoneware vessels with bright persimmons and leafy botanical branches on warm archival paper.",
-      "thumb": "assets/img/artworks/thumbs/ceramic-vessels-persimmons.webp"
+      "thumb": "assets/img/artworks/thumbs/ceramic-vessels-persimmons.webp",
+      "title_uk": "Керамічні посудини та хурма",
+      "description_uk": "Журнальний натюрморт-естамп, у якому матові кам’яні вази сусідять зі стиглою хурмою та живими ботанічними гілками на теплому архівному папері."
     },
     {
       "id": "art-13",
@@ -235,7 +277,9 @@
       "height": 800,
       "featured": false,
       "description": "Painterly oil-inspired landscape contrasting layered burnt-terracotta sandstone mesas against a winding verdigris river basin under hazy atmospheric light.",
-      "thumb": "assets/img/artworks/thumbs/verdigris-canyon-horizon.webp"
+      "thumb": "assets/img/artworks/thumbs/verdigris-canyon-horizon.webp",
+      "title_uk": "Горизонт мідного каньйону",
+      "description_uk": "Живописний пейзаж у дусі олійного малярства, що протиставляє шаруваті пісковикові столові гори паленої теракоти звивистій бірюзовій річці в серпанку надвечірнього світла."
     },
     {
       "id": "art-14",
@@ -250,7 +294,9 @@
       "height": 800,
       "featured": false,
       "description": "Surreal architectural concept study depicting a vaulted glass botanical conservatory with concentric brushed-brass rings suspended over misty reflecting pools and ferns.",
-      "thumb": "assets/img/artworks/thumbs/clockwork-conservatory.webp"
+      "thumb": "assets/img/artworks/thumbs/clockwork-conservatory.webp",
+      "title_uk": "Годинникова оранжерея",
+      "description_uk": "Сюрреалістичний архітектурний концепт склепінчастої скляної оранжереї з концентричними кільцями матової латуні, підвішеними над туманними дзеркальними водоймами та папоротями."
     },
     {
       "id": "art-15",
@@ -265,7 +311,9 @@
       "height": 800,
       "featured": false,
       "description": "Atmospheric architectural concept render of minimalist translucent timber-and-paper pavilions glowing with warm amber lantern light across a dark blue-hour reflecting pond.",
-      "thumb": "assets/img/artworks/thumbs/luminous-paper-pavilions.webp"
+      "thumb": "assets/img/artworks/thumbs/luminous-paper-pavilions.webp",
+      "title_uk": "Сяйливі паперові павільйони",
+      "description_uk": "Атмосферний архітектурний концепт мінімалістичних напівпрозорих дерев’яно-паперових павільйонів із теплим ліхтарним світлом над темним ставом у синю годину."
     },
     {
       "id": "art-16",
@@ -280,7 +328,9 @@
       "height": 800,
       "featured": false,
       "description": "Abstract fluid ink and mineral marbling study evoking coastal bathymetry in flowing bands of verdigris teal, warm alabaster cream, copper dust, and charcoal wash.",
-      "thumb": "assets/img/artworks/thumbs/tidal-ink-topographies.webp"
+      "thumb": "assets/img/artworks/thumbs/tidal-ink-topographies.webp",
+      "title_uk": "Припливні топографії туші",
+      "description_uk": "Абстрактна флюїдна композиція з туші та мінерального мармурування, що нагадує прибережну батиметрію в плинних смугах бірюзи, теплого алебастру, мідного пилу й вугільної відмивки."
     },
     {
       "id": "art-17",
@@ -295,7 +345,9 @@
       "height": 800,
       "featured": false,
       "description": "Moody oil-painting study of dense mist drifting between dark Nordic pine forest ridges beneath a quiet pale amber morning horizon.",
-      "thumb": "assets/img/artworks/thumbs/misty-pine-valley-study.webp"
+      "thumb": "assets/img/artworks/thumbs/misty-pine-valley-study.webp",
+      "title_uk": "Туманна соснова долина",
+      "description_uk": "Настроєвий олійний пейзажний етюд із густим туманом, що пливе між темними північними сосновими хребтами під тихим блідо-бурштиновим ранковим горизонтом."
     },
     {
       "id": "art-18",
@@ -310,7 +362,9 @@
       "height": 800,
       "featured": false,
       "description": "Mid-century modernist lithograph print balancing translucent organic arches and blocks in burnt ochre, muted slate blue, sage green, and charcoal.",
-      "thumb": "assets/img/artworks/thumbs/ochre-cobalt-geometry.webp"
+      "thumb": "assets/img/artworks/thumbs/ochre-cobalt-geometry.webp",
+      "title_uk": "Геометрія охри та кобальту",
+      "description_uk": "Модерністська літографія середини XX століття, що врівноважує напівпрозорі органічні арки та блоки паленої охри, приглушеного грифельного синього, шавлії та вугілля."
     },
     {
       "id": "art-19",
@@ -325,7 +379,9 @@
       "height": 832,
       "featured": false,
       "description": "Visionary architectural concept render depicting a circular travertine and oxidized-copper domed amphitheater half-submerged in clear turquoise water beneath slanting shafts of daylight.",
-      "thumb": "assets/img/artworks/thumbs/submerged-acoustic-amphitheater.webp"
+      "thumb": "assets/img/artworks/thumbs/submerged-acoustic-amphitheater.webp",
+      "title_uk": "Затоплений акустичний амфітеатр",
+      "description_uk": "Візіонерський архітектурний концепт круглого купольного амфітеатру з травертину та окисленої міді, наполовину зануреного в прозору бірюзову воду під косими снопами денного світла."
     },
     {
       "id": "art-20",
@@ -340,7 +396,9 @@
       "height": 832,
       "featured": false,
       "description": "Macro dark-field photography study of translucent ghost-cyan and amber bioluminescent mushrooms and glowing mycelium threads growing from porous basalt inside a ribbed glass bell jar.",
-      "thumb": "assets/img/artworks/thumbs/bioluminescent-mycelium-reliquary.webp"
+      "thumb": "assets/img/artworks/thumbs/bioluminescent-mycelium-reliquary.webp",
+      "title_uk": "Біолюмінесцентний релікварій міцелію",
+      "description_uk": "Темнопольна макрофотографія напівпрозорих ціаново-бурштинових біолюмінесцентних грибів і сяйливих ниток міцелію, що проростають із пористого базальту під ребристим скляним ковпаком."
     },
     {
       "id": "art-21",
@@ -355,7 +413,9 @@
       "height": 832,
       "featured": false,
       "description": "Studio optical photography study of fluted crystal prisms and curved dichroic lenses splitting a stark beam of warm light into razor-sharp spectral caustics across matte dark basalt.",
-      "thumb": "assets/img/artworks/thumbs/refraction-choir-07.webp"
+      "thumb": "assets/img/artworks/thumbs/refraction-choir-07.webp",
+      "title_uk": "Хор заломлення № 7",
+      "description_uk": "Студійна оптична фотографія рифлених кришталевих призм і вигнутих дихроїчних лінз, які розщеплюють чіткий промінь теплого світла на гострі спектральні каустики на матовому чорному базальті."
     },
     {
       "id": "art-22",
@@ -370,7 +430,9 @@
       "height": 832,
       "featured": false,
       "description": "Surreal architectural concept study of a hand-glazed blue-and-white porcelain astronomical dome repaired with gleaming kintsugi gold seams resting on fractured arctic sea ice under aurora borealis.",
-      "thumb": "assets/img/artworks/thumbs/porcelain-observatory-sea-ice.webp"
+      "thumb": "assets/img/artworks/thumbs/porcelain-observatory-sea-ice.webp",
+      "title_uk": "Порцелянова обсерваторія на морській кризі",
+      "description_uk": "Сюрреалістичний архітектурний концепт глазурованої біло-синьої порцелянової астрономічної бані із золотими швами кінцуґі посеред тріснутої арктичної криги під полярним сяйвом."
     },
     {
       "id": "art-23",
@@ -385,7 +447,9 @@
       "height": 832,
       "featured": true,
       "description": "Medium-format twilight landscape photograph of a rain-flooded high-altitude salt flat mirroring copper-lit monsoon anvil clouds and subtle hexagonal salt crusts beneath glassy still water.",
-      "thumb": "assets/img/artworks/thumbs/salt-flat-monsoon-mirror.webp"
+      "thumb": "assets/img/artworks/thumbs/salt-flat-monsoon-mirror.webp",
+      "title_uk": "Дзеркало мусону на солончаку",
+      "description_uk": "Середньоформатна сутінкова пейзажна фотографія залитого дощем високогірного солончака, де скляна вода відбиває підсвічені міддю грозові хмари й тонку шестикутну сітку солі."
     },
     {
       "id": "art-24",
@@ -400,7 +464,9 @@
       "height": 832,
       "featured": true,
       "description": "Atmospheric architectural visualization of a monolithic brutalist concrete monastery carved into wet hexagonal North Atlantic basalt sea cliffs with warm candlelit slit windows emerging through ocean mist.",
-      "thumb": "assets/img/artworks/thumbs/basalt-tide-monastery.webp"
+      "thumb": "assets/img/artworks/thumbs/basalt-tide-monastery.webp",
+      "title_uk": "Базальтовий монастир припливу",
+      "description_uk": "Атмосферна архітектурна візуалізація монолітного бруталістського бетонного монастиря, врізаного в мокрі шестикутні базальтові скелі Північної Атлантики з теплими вузькими вікнами крізь морський туман."
     },
     {
       "id": "art-25",
@@ -415,7 +481,9 @@
       "height": 832,
       "featured": false,
       "description": "Fine-art architectural study inside a 19th-century verdigris iron-and-glass botanical orangerie during a dusk rainstorm, pairing glowing brass pendant lamps with rain-streaked indigo twilight glass and wet terracotta tiles.",
-      "thumb": "assets/img/artworks/thumbs/rain-palm-orangerie.webp"
+      "thumb": "assets/img/artworks/thumbs/rain-palm-orangerie.webp",
+      "title_uk": "Дощ у пальмовій оранжереї",
+      "description_uk": "Художня архітектурна фотографія всередині кованої оранжереї XIX століття під час вечірньої зливи, де теплі латунні світильники контрастують із залитим індиговим склом і вологою теракотовою плиткою."
     },
     {
       "id": "art-26",
@@ -430,7 +498,9 @@
       "height": 832,
       "featured": false,
       "description": "Chiaroscuro oil-on-linen still life arranging ripe golden quinces, dried poppy pods, tarnished brass, and a charcoal stoneware incense vessel curling delicate silver smoke across a weathered slate plinth.",
-      "thumb": "assets/img/artworks/thumbs/smoke-quince-study.webp"
+      "thumb": "assets/img/artworks/thumbs/smoke-quince-study.webp",
+      "title_uk": "Етюд диму та айви",
+      "description_uk": "Світлотіньовий олійний натюрморт на льоні зі стиглою золотистою айвою, сухими маківками, потемнілою латунню та вугільно-керамічною курильницею, з якої в’ється срібляста стрічка диму на сланцевій плиті."
     },
     {
       "id": "art-27",
@@ -445,7 +515,9 @@
       "height": 832,
       "featured": false,
       "description": "Contemporary shin-hanga inspired woodblock print capturing ancient cedar trunks rising through layered alabaster valley fog as soft burnt-sienna dawn light filters across forested mountain ridges.",
-      "thumb": "assets/img/artworks/thumbs/cedar-canopy-morning-fog.webp"
+      "thumb": "assets/img/artworks/thumbs/cedar-canopy-morning-fog.webp",
+      "title_uk": "Кедрові крони й ранковий туман",
+      "description_uk": "Сучасна ксилографія в традиції сін-ханга зі стовбурами прадавніх кедрів, що здіймаються крізь шаруваті стрічки алебастрового долинного туману в першому промінні паленої сієни."
     },
     {
       "id": "art-28",
@@ -460,7 +532,9 @@
       "height": 832,
       "featured": false,
       "description": "Studio macro optical study of translucent Baltic amber blocks encapsulating fern fronds, ginkgo leaves, and wildflowers beside ribbed apothecary glass vessels casting honeyed caustics across honed travertine.",
-      "thumb": "assets/img/artworks/thumbs/botanical-amber-herbarium.webp"
+      "thumb": "assets/img/artworks/thumbs/botanical-amber-herbarium.webp",
+      "title_uk": "Ботанічний бурштиновий гербарій",
+      "description_uk": "Студійна оптична макрозйомка прозорих шматків балтійського бурштину з інклюзами папороті, гінкго та польових квітів поруч із рифленими аптекарськими флаконами, що відкидають медові каустики на травертин."
     },
     {
       "id": "art-29",
@@ -475,7 +549,9 @@
       "height": 832,
       "featured": false,
       "description": "Surreal architectural concept render envisioning a wind-carved ochre sandstone amphitheater strung with taut bronze wind-harp cables across a sunlit canyon chasm while golden sand drifts over terraced steps.",
-      "thumb": "assets/img/artworks/thumbs/aeolian-stone-sanctuary.webp"
+      "thumb": "assets/img/artworks/thumbs/aeolian-stone-sanctuary.webp",
+      "title_uk": "Еолове кам’яне святилище",
+      "description_uk": "Сюрреалістичний архітектурний концепт вирізьбленого вітром амфітеатру з охристого пісковику, через ущелину якого натягнуто сотні тонких бронзових струн вітрової арфи, доки золотий пісок пересипається крізь терасові сходи."
     },
     {
       "id": "art-30",
@@ -490,7 +566,9 @@
       "height": 832,
       "featured": false,
       "description": "Atmospheric gouache and oil-wash painting of a solitary weathered travertine spiral staircase emerging from mirror-still tidal pools beneath a vast mist-ringed moon and distant sea stacks.",
-      "thumb": "assets/img/artworks/thumbs/tidal-staircase-low-moon.webp"
+      "thumb": "assets/img/artworks/thumbs/tidal-staircase-low-moon.webp",
+      "title_uk": "Припливні сходи під низьким місяцем",
+      "description_uk": "Атмосферний живопис гуашшю та олійною відмивкою: самотні вивітрені гвинтові сходи з травертину виринають із дзеркально тихих припливних озер під величезним затуманеним місяцем."
     },
     {
       "id": "art-31",
@@ -505,7 +583,9 @@
       "height": 832,
       "featured": false,
       "description": "Overhead abstract mineral pigment and encaustic wax study layering matte obsidian charcoal, raw alabaster, oxidized verdigris patina, and burnished terracotta-ochre veins in tactile geological strata.",
-      "thumb": "assets/img/artworks/thumbs/basalt-ochre-mineral-drift.webp"
+      "thumb": "assets/img/artworks/thumbs/basalt-ochre-mineral-drift.webp",
+      "title_uk": "Мінеральний дрейф базальту й охри",
+      "description_uk": "Абстрактна верхньоракурсна студія мінерального пігменту та енкаустики, що нашаровує матовий обсидіан, сирий алебастр, окислену мідну патину й жилки теракотової охри у тактильних геологічних пластах."
     },
     {
       "id": "art-32",
@@ -520,7 +600,9 @@
       "height": 764,
       "featured": false,
       "description": "Bauhaus and Swiss modernist archival silkscreen print composing concentric offset solar arcs and translucent shadow wedges in matte terracotta, graphite charcoal, verdigris sage, and bone alabaster.",
-      "thumb": "assets/img/artworks/thumbs/equinox-aperture-study.webp"
+      "thumb": "assets/img/artworks/thumbs/equinox-aperture-study.webp",
+      "title_uk": "Студія апертури рівнодення",
+      "description_uk": "Архівна шовкографія в традиції Баугаузу та швейцарського модернізму з концентричними зміщеними сонячними дугами й напівпрозорими тіньовими клинами в матових фарбах теракоти, графіту, шавлії та алебастру."
     },
     {
       "id": "art-33",
@@ -535,7 +617,9 @@
       "height": 832,
       "featured": true,
       "description": "Monumental cosmic concept render depicting a symmetrical alien megastructure of matte-obsidian monoliths and rotating burnished-copper orbital phase rings cradling an artificial white star inside an indigo and copper nebula.",
-      "thumb": "assets/img/artworks/thumbs/monolith-array-nebula.webp"
+      "thumb": "assets/img/artworks/thumbs/monolith-array-nebula.webp",
+      "title_uk": "Масив монолітів тихої туманності",
+      "description_uk": "Монументальний космічний концепт симетричної іншопланетної мегаструктури з матово-обсидіанових монолітів і рухомих мідних орбітальних кілець, що огортають штучну білу зірку в індиговій туманності."
     },
     {
       "id": "art-34",
@@ -550,7 +634,9 @@
       "height": 832,
       "featured": true,
       "description": "Dramatic medium-format Nordic landscape photograph capturing sheer wet black granite fjord cliffs streaked with silver meltwater waterfalls as a molten golden stormbreak beam pierces heavy thunderclouds.",
-      "thumb": "assets/img/artworks/thumbs/stormbreak-lysefjord.webp"
+      "thumb": "assets/img/artworks/thumbs/stormbreak-lysefjord.webp",
+      "title_uk": "Прорив бурі над Люсефіордом",
+      "description_uk": "Драматична середньоформатна північна фотографія прямовисних мокрих гранітних стін фіорду зі срібними водоспадами в мить, коли розпечений золотий промінь пробиває важкі грозові хмари."
     },
     {
       "id": "art-35",
@@ -565,7 +651,9 @@
       "height": 896,
       "featured": true,
       "description": "Hushed nostalgic 120mm film photograph of a weathered timber lakeside veranda at late-afternoon golden hour, with billowing cream linen curtains, floating dust motes, a steaming stoneware teacup, and a mirror-calm misty lake beyond.",
-      "thumb": "assets/img/artworks/thumbs/late-august-veranda.webp"
+      "thumb": "assets/img/artworks/thumbs/late-august-veranda.webp",
+      "title_uk": "Серпнева веранда, 1994",
+      "description_uk": "Тиха ностальгійна плівкова фотографія вивітреної дерев’яної веранди біля озера в золоту надвечірню годину: легкі лляні штори на вітрі, пилинки в промінні, чашка з парою та туманне озеро за вікном."
     },
     {
       "id": "art-36",
@@ -580,7 +668,9 @@
       "height": 832,
       "featured": true,
       "description": "Provocative postmodernist sculptural assemblage balancing a translucent acid-chartreuse acrylic slab atop a mirror-polished chrome sphere and black-and-white checkered marble plinth against raking travertine gallery shadows.",
-      "thumb": "assets/img/artworks/thumbs/post-monument-chartreuse-chrome.webp"
+      "thumb": "assets/img/artworks/thumbs/post-monument-chartreuse-chrome.webp",
+      "title_uk": "Постмонумент: шартрез і хром",
+      "description_uk": "Провокативний постмодерністський скульптурний асамбляж, де напівпрозора кислотно-шартрезова акрилова плита балансує на дзеркальній хромованій сфері та шаховому мармуровому постаменті у різкому галерейному світлі."
     },
     {
       "id": "art-37",
@@ -595,7 +685,9 @@
       "height": 832,
       "featured": true,
       "description": "Audacious postmodernist mixed-media canvas juxtaposing aggressive cadmium-vermilion, ochre, and cobalt impasto brushwork, architectural grid lines, a tilted gilded baroque frame, shattered concrete, and a stark classical plaster bust.",
-      "thumb": "assets/img/artworks/thumbs/consumer-reliquary-11.webp"
+      "thumb": "assets/img/artworks/thumbs/consumer-reliquary-11.webp",
+      "title_uk": "Споживацький релікварій № 11",
+      "description_uk": "Зухвале постмодерністське полотно у змішаній техніці, що зіштовхує агресивні мазки кадмієвої кіноварі, охри та кобальту з архітектурною сіткою, перехиленою бароковою золоченою рамою, битим бетоном і класичним гіпсовим погруддям."
     },
     {
       "id": "art-38",
@@ -610,7 +702,9 @@
       "height": 896,
       "featured": true,
       "description": "Subterranean architectural visualization of a vast sanctuary carved into banded crystalline mineral pillars and obsidian cavern walls around a mirror-black brine pool beneath a single oculus beam of cool silver daylight.",
-      "thumb": "assets/img/artworks/thumbs/obsidian-salt-cathedral.webp"
+      "thumb": "assets/img/artworks/thumbs/obsidian-salt-cathedral.webp",
+      "title_uk": "Обсидіановий соляний собор",
+      "description_uk": "Підземна архітектурна візуалізація величного святилища серед смугастих кристалічних мінеральних колон і обсидіанових стін печери навколо чорного соляного дзеркала під єдиним променем сріблястого окулюса."
     },
     {
       "id": "art-39",
@@ -625,7 +719,9 @@
       "height": 846,
       "featured": false,
       "description": "Brooding wabi-sabi oil-and-cold-wax still-life painting of twisted silvered driftwood, pale blush sea-fan coral, metallic slate-blue sea thistles, and glowing orange physalis pods set in a cracked matte obsidian raku vessel.",
-      "thumb": "assets/img/artworks/thumbs/charred-driftwood-ikebana.webp"
+      "thumb": "assets/img/artworks/thumbs/charred-driftwood-ikebana.webp",
+      "title_uk": "Ікебана з обвугленого корча та коралу",
+      "description_uk": "Задумливий живопис олією та холодним воском у дусі вабі-сабі: вигнутий сріблястий корч, блідо-рожевий морський корал, сталево-сині синьоголовники та яскраві ліхтарики фізалісу в тріснутій чорній вазі раку."
     },
     {
       "id": "art-40",
@@ -640,7 +736,9 @@
       "height": 896,
       "featured": false,
       "description": "Deep-ocean scientific macro photograph capturing crystalline lattice-woven silica glass sponges and delicate feathery sea anemones anchored on volcanic basalt columns in velvety pitch-black abyssal water.",
-      "thumb": "assets/img/artworks/thumbs/abyssal-glass-sponge-garden.webp"
+      "thumb": "assets/img/artworks/thumbs/abyssal-glass-sponge-garden.webp",
+      "title_uk": "Глибоководний сад скляних губок",
+      "description_uk": "Наукова глибоководна макрофотографія ажурних кремнієвих скляних губок і напівпрозорих пір’ястих актиній на вулканічних базальтових колонах у оксамитовій чорноті океанської безодні."
     },
     {
       "id": "art-41",
@@ -655,7 +753,9 @@
       "height": 896,
       "featured": false,
       "description": "Contemporary Nordic stone lithograph and linocut print portraying braided Icelandic glacial rivers carving luminous verdigris-turquoise, cream, and burnt-ochre mineral channels across black basalt ash plains toward a misty glacier.",
-      "thumb": "assets/img/artworks/thumbs/glacier-melt-ash-lithograph.webp"
+      "thumb": "assets/img/artworks/thumbs/glacier-melt-ash-lithograph.webp",
+      "title_uk": "Літографія талого льодовика та попелу",
+      "description_uk": "Сучасна північна кам’яна літографія й ліногравюра з розгалуженими ісландськими льодовиковими річками, що прорізають сяйливі бірюзові, кремові та охристі русла крізь чорні базальтові рівнини до туманного льодовика."
     },
     {
       "id": "art-42",
@@ -670,7 +770,9 @@
       "height": 960,
       "featured": true,
       "description": "Warm, nostalgic painterly Jurassic valley bathed in late-afternoon gold, pairing giant tree ferns, golden cycads, monkey-puzzle araucaria conifers, and twin waterfalls cascading into a serene turquoise geothermal lagoon.",
-      "thumb": "assets/img/artworks/thumbs/cycad-valley-golden-sun.webp"
+      "thumb": "assets/img/artworks/thumbs/cycad-valley-golden-sun.webp",
+      "title_uk": "Долина саговників золотого сонця",
+      "description_uk": "Теплий ностальгійний живописний юрський пейзаж у надвечірньому золоті з гігантськими деревоподібними папоротями, саговниками, араукаріями та подвійним водоспадом, що спадає в тиху бірюзову геотермальну лагуну."
     },
     {
       "id": "art-43",
@@ -685,7 +787,9 @@
       "height": 960,
       "featured": false,
       "description": "Photorealistic medium-format study inside an untouched Cretaceous subtropical forest at sunrise, where golden sunbeams cut through drifting morning mist across colossal tree-fern fronds, giant horsetails, and a still amber creek.",
-      "thumb": "assets/img/artworks/thumbs/cretaceous-fern-canopy.webp"
+      "thumb": "assets/img/artworks/thumbs/cretaceous-fern-canopy.webp",
+      "title_uk": "Крейдяна завіса папоротей на світанку",
+      "description_uk": "Фотореалістична середньоформатна студія недоторканого субтропічного лісу крейдяного періоду на світанку, де золоті промені прорізають ранковий серпанок над велетенськими папоротями, хвощами й бурштиновим струмком."
     },
     {
       "id": "art-44",
@@ -700,7 +804,9 @@
       "height": 960,
       "featured": true,
       "description": "Warm fantasy concept illustration of an early human settlement built into sunlit ochre cliff terraces above a lush prehistoric fern-and-waterfall valley, glowing with woven-thatch roundhouses, timber walkways, and evening hearth firelight.",
-      "thumb": "assets/img/artworks/thumbs/hearth-sun-terrace-tribe.webp"
+      "thumb": "assets/img/artworks/thumbs/hearth-sun-terrace-tribe.webp",
+      "title_uk": "Вогнище племені сонячних терас",
+      "description_uk": "Тепла фентезійна концепт-ілюстрація раннього людського поселення на залитих сонцем охристих терасах над прадавньою долиною папоротей і водоспадів, із круглими хатинами під солом’яними дахами, дерев’яними містками та вечірніми ліхтарями."
     },
     {
       "id": "art-45",
@@ -715,7 +821,9 @@
       "height": 960,
       "featured": false,
       "description": "Dramatic fine-art landscape photograph of a primeval Triassic volcanic rift valley at fiery twilight, where wet hexagonal basalt columns and red sandstone canyons frame a steaming verdigris river and an erupting distant caldera.",
-      "thumb": "assets/img/artworks/thumbs/triassic-obsidian-rift.webp"
+      "thumb": "assets/img/artworks/thumbs/triassic-obsidian-rift.webp",
+      "title_uk": "Тріасовий обсидіановий розлом і попіл",
+      "description_uk": "Драматична художня фотографія прадавнього тріасового вулканічного розлому в полум’яних сутінках: мокрі шестикутні базальтові колони й червоні пісковикові каньйони обрамляють паруючу бірюзову річку та далеке виверження кальдери."
     },
     {
       "id": "art-46",
@@ -730,7 +838,9 @@
       "height": 960,
       "featured": false,
       "description": "Dreamlike, warmly nostalgic surreal seascape envisioning colossal eroded Cretaceous chalk arches and mushroom-shaped karst pillars draped in hanging emerald fern gardens above mirror-calm turquoise tidal lagoons.",
-      "thumb": "assets/img/artworks/thumbs/hanging-atolls-lost-sea.webp"
+      "thumb": "assets/img/artworks/thumbs/hanging-atolls-lost-sea.webp",
+      "title_uk": "Висячі атоли втраченого моря",
+      "description_uk": "Сновидний теплий сюрреалістичний морський пейзаж крейдяної доби з колосальними вивітреними вапняковими арками та грибоподібними карстовими стовпами, завішаними смарагдовими садами папоротей над дзеркальною бірюзовою лагуною."
     }
   ],
   "models": [

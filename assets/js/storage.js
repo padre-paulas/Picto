@@ -5,6 +5,8 @@
  * enforces limits & uniqueness, recovers from corrupt JSON, and renders XSS-safe toasts.
  */
 
+import { t } from './i18n.js';
+
 export const COLLECTION_STORAGE_KEY = 'picto_collections_v2';
 export const LEGACY_COLLECTION_STORAGE_KEY = 'picto_collection_v1';
 export const THEME_STORAGE_KEY = 'picto_theme_v1';
@@ -697,22 +699,22 @@ export async function fetchCatalogData(url = 'assets/data/data.json') {
       headers: { Accept: 'application/json' },
     });
   } catch {
-    throw new Error('Network error while loading the gallery catalog. Please check your connection and retry.');
+    throw new Error(t('err.catalogNetwork'));
   }
 
   if (!response.ok) {
-    throw new Error(`Unable to load the gallery catalog (HTTP ${response.status}).`);
+    throw new Error(t('err.catalogHttp', { status: response.status }));
   }
 
   let data;
   try {
     data = await response.json();
   } catch {
-    throw new Error('The gallery catalog file contains malformed JSON data.');
+    throw new Error(t('err.catalogJson'));
   }
 
   if (!data || !Array.isArray(data.artworks)) {
-    throw new Error('The gallery catalog structure is invalid: expected an artworks list.');
+    throw new Error(t('err.catalogStructure'));
   }
 
   const validArtworks = data.artworks.filter(
@@ -728,7 +730,7 @@ export async function fetchCatalogData(url = 'assets/data/data.json') {
   );
 
   if (validArtworks.length === 0) {
-    throw new Error('No valid artwork entries were found in the gallery catalog.');
+    throw new Error(t('err.catalogEmpty'));
   }
 
   const models = Array.isArray(data.models)
@@ -777,7 +779,7 @@ export function showToast(message, variant = 'info', durationMs = 3600) {
   closeBtn.type = 'button';
   closeBtn.className =
     'ml-1 -mr-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-stone-600 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100';
-  closeBtn.setAttribute('aria-label', 'Dismiss notification');
+  closeBtn.setAttribute('aria-label', t('toast.dismiss'));
 
   const ns = 'http://www.w3.org/2000/svg';
   const makeEl = (tag) =>

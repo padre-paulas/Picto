@@ -6,13 +6,14 @@
  */
 
 import { showToast } from './storage.js';
+import { formatCountPhrase, t } from './i18n.js';
 
-export const NAME_REGEX = /^[A-Za-zÀ-ÖØ-öø-ÿ' -]{2,80}$/;
+export const NAME_REGEX = /^[\p{L}'’ -]{2,80}$/u;
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_CHARS_REGEX = /^\+?[\d\s().-]{10,22}$/;
 
 /**
- * Validate contact form values and return field-level error strings.
+ * Validate contact form values and return localized field-level error strings.
  * @param {{ name: string, email: string, phone: string, subject: string, message: string }} values
  * @returns {{ valid: boolean, errors: Record<string, string> }}
  */
@@ -26,37 +27,36 @@ export function validateContactFields(values) {
   const message = (values.message || '').trim();
 
   if (name.length < 2) {
-    errors.name = 'Please enter at least 2 characters for your full name.';
+    errors.name = t('contact.errNameShort');
   } else if (!NAME_REGEX.test(name)) {
-    errors.name = 'Name may only contain letters, spaces, hyphens, or apostrophes.';
+    errors.name = t('contact.errNameInvalid');
   }
 
   if (!email) {
-    errors.email = 'Please enter your email address.';
+    errors.email = t('contact.errEmailEmpty');
   } else if (!EMAIL_REGEX.test(email)) {
-    errors.email = 'Please enter a valid email address (for example, name@studio.com).';
+    errors.email = t('contact.errEmailInvalid');
   }
 
   const normalizedDigits = phone.replace(/\D/g, '');
   if (!phone) {
-    errors.phone = 'Please enter your phone number.';
+    errors.phone = t('contact.errPhoneEmpty');
   } else if (
     !PHONE_CHARS_REGEX.test(phone) ||
     normalizedDigits.length < 10 ||
     normalizedDigits.length > 15
   ) {
-    errors.phone =
-      'Please enter a valid phone number with 10 to 15 digits (for example, +380 67 123 45 67).';
+    errors.phone = t('contact.errPhoneInvalid');
   }
 
   if (!subject) {
-    errors.subject = 'Please select an inquiry topic.';
+    errors.subject = t('contact.errTopicEmpty');
   }
 
   if (message.length < 10) {
-    errors.message = 'Please enter a message of at least 10 characters.';
+    errors.message = t('contact.errMsgShort');
   } else if (message.length > 1500) {
-    errors.message = 'Message must be 1,500 characters or fewer.';
+    errors.message = t('contact.errMsgLong');
   }
 
   return {
@@ -95,6 +95,38 @@ function initContactForm() {
   const statusDetail = document.getElementById('form-status-detail');
 
   const touched = new Set();
+  /** @type {null | { type: 'error', count: number } | { type: 'success', name: string, subjectValue: string }} */
+  let lastBannerState = null;
+
+  const getLocalizedSubjectLabel = (subjectValue) => {
+    if (!fields.subject) {
+      return subjectValue;
+    }
+    const opts = Array.from(fields.subject.options || fields.subject.querySelectorAll('option') || []);
+    const matched = opts.find((opt) => opt.value === subjectValue);
+    return matched && matched.textContent ? matched.textContent.trim() : subjectValue;
+  };
+
+  const renderStatusBanner = () => {
+    if (!statusBanner || !statusTitle || !statusDetail || !lastBannerState) {
+      return;
+    }
+    statusBanner.classList.remove('hidden');
+    if (lastBannerState.type === 'error') {
+      statusBanner.className =
+        'mt-6 rounded-2xl border border-red-200 bg-red-50/80 p-4 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200';
+      statusTitle.textContent = t('contact.bannerErrTitle');
+      statusDetail.textContent = formatCountPhrase('fieldsNeedAttention', lastBannerState.count);
+    } else {
+      statusBanner.className =
+        'mt-6 rounded-2xl border border-sage-600/30 bg-sage-50 p-4 text-sm text-sage-900 dark:border-sage-500/40 dark:bg-sage-950/60 dark:text-sage-200';
+      statusTitle.textContent = t('contact.bannerOkTitle');
+      statusDetail.textContent = t('contact.bannerOkDetail', {
+        name: lastBannerState.name,
+        subject: getLocalizedSubjectLabel(lastBannerState.subjectValue),
+      });
+    }
+  };
 
   const readValues = () => ({
     name: fields.name?.value || '',
@@ -125,7 +157,7 @@ function initContactForm() {
       return;
     }
     const count = fields.message.value.trim().length;
-    messageCounter.textContent = `${count} / 1500 characters`;
+    messageCounter.textContent = formatCountPhrase('charsCount', count, 1500);
   };
 
   Object.entries(fields).forEach(([key, input]) => {
@@ -162,43 +194,39 @@ function initContactForm() {
     });
 
     if (!valid) {
-      if (statusBanner && statusTitle && statusDetail) {
-        statusBanner.classList.remove('hidden');
-        statusBanner.className =
-          'mt-6 rounded-2xl border border-red-200 bg-red-50/80 p-4 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200';
-        statusTitle.textContent = 'Please correct the highlighted fields';
-        const errorCount = Object.keys(errors).length;
-        statusDetail.textContent = `${errorCount} ${
-          errorCount === 1 ? 'field needs' : 'fields need'
-        } attention before your inquiry can be submitted.`;
-      }
+      lastBannerState = { type: 'error', count: Object.keys(errors).length };
+      renderStatusBanner();
 
       const firstInvalidKey = Object.keys(fields).find((key) => Boolean(errors[key]));
       if (firstInvalidKey && fields[firstInvalidKey]) {
         fields[firstInvalidKey].focus();
       }
 
-      showToast('Please check the form fields and fix the validation errors.', 'error');
+      showToast(t('contact.toastErr'), 'error');
       return;
     }
 
     const cleanName = values.name.trim();
     const cleanSubject = values.subject.trim();
 
-    if (statusBanner && statusTitle && statusDetail) {
-      statusBanner.classList.remove('hidden');
-      statusBanner.className =
-        'mt-6 rounded-2xl border border-sage-600/30 bg-sage-50 p-4 text-sm text-sage-900 dark:border-sage-500/40 dark:bg-sage-950/60 dark:text-sage-200';
-      statusTitle.textContent = 'Inquiry received';
-      statusDetail.textContent = `Thank you, ${cleanName}. Your "${cleanSubject}" message has been validated and prepared for the Picto curatorial team. We reply within 2 business days.`;
-    }
+    lastBannerState = { type: 'success', name: cleanName, subjectValue: cleanSubject };
+    renderStatusBanner();
 
-    showToast(`Message sent. Thank you for reaching out, ${cleanName}.`, 'success', 4500);
+    showToast(t('contact.toastOk', { name: cleanName }), 'success', 4500);
 
     form.reset();
     touched.clear();
     Object.keys(fields).forEach((key) => renderFieldError(key, ''));
     updateMessageCounter();
+  });
+
+  window.addEventListener('picto:lang-changed', () => {
+    updateMessageCounter();
+    if (touched.size > 0) {
+      const { errors } = validateContactFields(readValues());
+      touched.forEach((key) => renderFieldError(key, errors[key]));
+    }
+    renderStatusBanner();
   });
 
   updateMessageCounter();

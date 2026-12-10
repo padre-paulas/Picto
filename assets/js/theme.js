@@ -12,6 +12,12 @@ import {
   getTotalSavedReferencesCount,
   setStoredTheme,
 } from './storage.js';
+import {
+  displayCollectionTitle,
+  formatCountPhrase,
+  initI18n,
+  t,
+} from './i18n.js';
 
 /**
  * Resolve the initial theme from localStorage or system preference.
@@ -37,17 +43,12 @@ export function applyTheme(theme) {
   document.documentElement.classList.toggle('dark', isDark);
   document.documentElement.dataset.theme = theme;
 
+  const togglePrompt = isDark ? t('theme.toLight') : t('theme.toDark');
   const toggles = document.querySelectorAll('[data-theme-toggle]');
   toggles.forEach((button) => {
     button.setAttribute('aria-pressed', String(isDark));
-    button.setAttribute(
-      'aria-label',
-      isDark ? 'Switch to light mode' : 'Switch to dark mode',
-    );
-    button.setAttribute(
-      'title',
-      isDark ? 'Switch to light mode' : 'Switch to dark mode',
-    );
+    button.setAttribute('aria-label', togglePrompt);
+    button.setAttribute('title', togglePrompt);
 
     const sunIcon = button.querySelector('[data-theme-icon="sun"]');
     const moonIcon = button.querySelector('[data-theme-icon="moon"]');
@@ -60,7 +61,7 @@ export function applyTheme(theme) {
       moonIcon.classList.toggle('hidden', isDark);
     }
     if (label) {
-      label.textContent = isDark ? 'Light' : 'Dark';
+      label.textContent = isDark ? t('theme.light') : t('theme.dark');
     }
   });
 }
@@ -87,9 +88,7 @@ export function syncCollectionBadges(state = getCollectionsState()) {
   const collectionCount = state.collections.length;
   const activeCol =
     state.collections.find((c) => c.id === state.activeCollectionId) || state.collections[0];
-  const summaryLabel = `Collections (${totalSaved} saved ${
-    totalSaved === 1 ? 'artwork' : 'artworks'
-  } across ${collectionCount} ${collectionCount === 1 ? 'collection' : 'collections'})`;
+  const summaryLabel = formatCountPhrase('navSummaryAria', totalSaved, collectionCount);
 
   document.querySelectorAll('[data-collection-count]').forEach((badge) => {
     badge.textContent = String(totalSaved);
@@ -104,7 +103,7 @@ export function syncCollectionBadges(state = getCollectionsState()) {
   });
 
   document.querySelectorAll('[data-collection-title-display]').forEach((el) => {
-    el.textContent = activeCol ? activeCol.title : '';
+    el.textContent = activeCol ? displayCollectionTitle(activeCol.title) : '';
   });
 }
 
@@ -126,7 +125,7 @@ function initMobileMenu() {
     toggleBtn.setAttribute('aria-expanded', String(open));
     toggleBtn.setAttribute(
       'aria-label',
-      open ? 'Close navigation menu' : 'Open navigation menu',
+      open ? t('menu.close') : t('menu.open'),
     );
     if (openIcon) {
       openIcon.classList.toggle('hidden', open);
@@ -151,12 +150,17 @@ function initMobileMenu() {
       toggleBtn.focus();
     }
   });
+  window.addEventListener('picto:lang-changed', () => {
+    const isCurrentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    toggleBtn.setAttribute('aria-label', isCurrentlyOpen ? t('menu.close') : t('menu.open'));
+  });
 }
 
 /**
- * Initialize theme controls, mobile menu, and cross-tab storage listeners.
+ * Initialize i18n, theme controls, mobile menu, and cross-tab storage listeners.
  */
 export function initShell() {
+  initI18n();
   applyTheme(resolvePreferredTheme());
   syncCollectionBadges();
   initMobileMenu();
@@ -165,6 +169,11 @@ export function initShell() {
     button.addEventListener('click', () => {
       toggleTheme();
     });
+  });
+
+  window.addEventListener('picto:lang-changed', () => {
+    applyTheme(resolvePreferredTheme());
+    syncCollectionBadges();
   });
 
   window.addEventListener('picto:collections-changed', (event) => {

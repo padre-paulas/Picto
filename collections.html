@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="collections">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +15,11 @@
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.classList.add('dark');
         }
+        var lang = localStorage.getItem('picto_lang_v1');
+        if (lang === 'uk' || lang === 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.dataset.lang = lang;
+        }
       } catch (e) {}
     })();
   </script>
@@ -26,35 +31,42 @@
 
   <link rel="stylesheet" href="assets/css/tailwind.min.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="modulepreload" href="assets/js/i18n.js">
   <link rel="modulepreload" href="assets/js/storage.js">
   <link rel="modulepreload" href="assets/js/theme.js">
   <link rel="modulepreload" href="assets/js/gallery.js">
   <link rel="modulepreload" href="assets/js/collections.js">
 </head>
 <body class="min-h-screen flex flex-col bg-[#F7F5F0] text-stone-900 transition-colors duration-200 dark:bg-[#111110] dark:text-stone-100">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="skip.main">Skip to main content</a>
 
   <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-[#F7F5F0]/90 backdrop-blur-md dark:border-stone-800/80 dark:bg-[#111110]/90">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
       <a href="index.html" class="flex items-center gap-2.5 text-stone-900 dark:text-stone-50">
-        <img src="assets/img/logo.svg" alt="Picto logo" width="36" height="36" class="h-9 w-9 rounded-lg">
+        <img src="assets/img/logo.svg" alt="Picto logo" data-i18n-alt="brand.logoAlt" width="36" height="36" class="h-9 w-9 rounded-lg">
         <div class="leading-tight">
           <span class="font-display block text-xl font-medium tracking-tight">Picto</span>
-          <span class="font-mono-meta block text-[10px] uppercase tracking-[0.18em] text-stone-600 dark:text-stone-400">AI Art Inspiration</span>
+          <span data-i18n="brand.tagline" class="font-mono-meta block text-[10px] uppercase tracking-[0.18em] text-stone-600 dark:text-stone-400">AI Art Inspiration</span>
         </div>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
-        <a href="index.html" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Home</a>
-        <a href="gallery.html" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Gallery</a>
+      <nav aria-label="Primary navigation" data-i18n-aria="nav.primaryAria" class="hidden items-center gap-1 md:flex">
+        <a href="index.html" data-i18n="nav.home" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Home</a>
+        <a href="gallery.html" data-i18n="nav.gallery" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Gallery</a>
         <a href="collections.html" aria-current="page" class="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-3.5 py-2 text-sm font-semibold text-white dark:bg-stone-100 dark:text-stone-950">
-          <span>Collections</span>
+          <span data-i18n="nav.collections">Collections</span>
           <span data-collection-count class="font-mono-meta inline-flex min-w-[1.35rem] items-center justify-center rounded-full bg-accent-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">0</span>
         </a>
-        <a href="contact.html" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Contact</a>
+        <a href="contact.html" data-i18n="nav.contact" class="rounded-xl px-3.5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2">
+        <button type="button" data-lang-toggle aria-pressed="false" aria-label="Switch language to Ukrainian" title="Перемкнути на українську" class="font-mono-meta inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-xs font-semibold transition hover:border-accent-500 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-accent-400">
+          <span data-lang-code="en" class="text-accent-700 dark:text-accent-400">EN</span>
+          <span class="text-stone-600 dark:text-stone-400" aria-hidden="true">/</span>
+          <span data-lang-code="uk" class="text-stone-600 dark:text-stone-400">UA</span>
+        </button>
+
         <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-accent-500 hover:text-accent-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-accent-400">
           <svg data-theme-icon="sun" class="hidden h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -77,15 +89,15 @@
       </div>
     </div>
 
-    <nav id="mobile-nav-panel" data-mobile-menu aria-label="Mobile navigation" class="hidden border-t border-stone-200 bg-[#F7F5F0] px-4 py-3 md:hidden dark:border-stone-800 dark:bg-[#111110]">
+    <nav id="mobile-nav-panel" data-mobile-menu aria-label="Mobile navigation" data-i18n-aria="nav.mobileAria" class="hidden border-t border-stone-200 bg-[#F7F5F0] px-4 py-3 md:hidden dark:border-stone-800 dark:bg-[#111110]">
       <div class="flex flex-col gap-1">
-        <a href="index.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Home</a>
-        <a href="gallery.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Gallery</a>
+        <a href="index.html" data-i18n="nav.home" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Home</a>
+        <a href="gallery.html" data-i18n="nav.gallery" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Gallery</a>
         <a href="collections.html" aria-current="page" class="flex items-center justify-between rounded-xl bg-stone-900 px-3.5 py-2.5 text-sm font-semibold text-white dark:bg-stone-100 dark:text-stone-950">
-          <span>Collections</span>
+          <span data-i18n="nav.collections">Collections</span>
           <span data-collection-count class="font-mono-meta rounded-full bg-accent-600 px-2 py-0.5 text-xs font-semibold text-white">0</span>
         </a>
-        <a href="contact.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Contact</a>
+        <a href="contact.html" data-i18n="nav.contact" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800">Contact</a>
       </div>
     </nav>
   </header>
@@ -96,9 +108,9 @@
       <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="font-mono-meta text-xs uppercase tracking-widest text-sage-600 dark:text-sage-400">Multi-Board Studio · LocalStorage</p>
-            <h1 class="font-display mt-1 text-3xl font-medium text-stone-950 sm:text-4xl dark:text-stone-50">AI Inspiration Collections</h1>
-            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+            <p data-i18n="col.eyebrow" class="font-mono-meta text-xs uppercase tracking-widest text-sage-600 dark:text-sage-400">Multi-Board Studio · LocalStorage</p>
+            <h1 data-i18n="col.heading" class="font-display mt-1 text-3xl font-medium text-stone-950 sm:text-4xl dark:text-stone-50">AI Inspiration Collections</h1>
+            <p data-i18n="col.intro" class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
               Create separate named collections for different themes, color studies, or AI models. Switch between boards below, rename or delete collections, and curate different pictures in each.
             </p>
           </div>
@@ -110,14 +122,14 @@
         <!-- Create New Collection Bar -->
         <form id="new-collection-form" novalidate class="mt-7 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5 dark:border-stone-800 dark:bg-stone-900">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label for="new-collection-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+            <label for="new-collection-input" data-i18n="col.createLabel" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
               Create New Collection
             </label>
             <span id="new-collection-counter" class="font-mono-meta text-[11px] text-stone-600 dark:text-stone-400">0 / 60</span>
           </div>
           <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
-            <input id="new-collection-input" type="text" maxlength="60" placeholder="e.g. Surreal Architecture, Botanical Prints, FLUX Warm Studies…" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400">
-            <button id="new-collection-submit" type="submit" class="shrink-0 rounded-xl bg-accent-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700">
+            <input id="new-collection-input" type="text" maxlength="60" placeholder="e.g. Surreal Architecture, Botanical Prints, FLUX Warm Studies…" data-i18n-placeholder="col.createPlaceholder" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400">
+            <button id="new-collection-submit" type="submit" data-i18n="col.createSubmit" class="shrink-0 rounded-xl bg-accent-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700">
               + Create Collection
             </button>
           </div>
@@ -126,7 +138,7 @@
 
         <!-- All Collections Switcher Grid -->
         <div id="boards-section" class="mt-6 scroll-mt-24">
-          <p class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Your Boards (click to open)</p>
+          <p data-i18n="col.yourBoards" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Your Boards (click to open)</p>
           <div id="collections-list" class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
         </div>
       </div>
@@ -136,7 +148,7 @@
     <section aria-labelledby="active-collection-heading" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono-meta text-xs uppercase tracking-widest text-accent-700 dark:text-accent-400">Selected Collection</p>
+          <p data-i18n="col.selectedEyebrow" class="font-mono-meta text-xs uppercase tracking-widest text-accent-700 dark:text-accent-400">Selected Collection</p>
           <h2 id="active-collection-heading" class="font-display mt-1 text-3xl font-medium text-stone-950 dark:text-stone-50">My Collection</h2>
         </div>
         <a id="add-to-active-gallery-link" href="gallery.html" class="inline-flex max-w-full items-center gap-2 truncate rounded-xl bg-accent-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-700 dark:bg-accent-600 dark:hover:bg-accent-700">
@@ -150,14 +162,14 @@
         <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm lg:col-span-5 dark:border-stone-800 dark:bg-stone-900">
           <form id="collection-title-form" novalidate>
             <div class="flex items-center justify-between gap-2">
-              <label for="collection-title-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+              <label for="collection-title-input" data-i18n="col.renameLabel" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
                 Rename Selected Collection
               </label>
               <span id="collection-title-counter" class="font-mono-meta text-[11px] text-stone-600 dark:text-stone-400">0 / 60</span>
             </div>
             <div class="mt-2 flex flex-col gap-2.5 sm:flex-row">
-              <input id="collection-title-input" type="text" maxlength="60" placeholder="Collection title" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm font-medium text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400">
-              <button type="submit" class="shrink-0 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-600 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-accent-400">
+              <input id="collection-title-input" type="text" maxlength="60" placeholder="Collection title" data-i18n-placeholder="col.renamePlaceholder" autocomplete="off" class="flex-1 rounded-xl border border-stone-300 bg-[#F7F5F0] px-3.5 py-2.5 text-sm font-medium text-stone-900 placeholder:text-stone-600 transition focus:border-accent-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400">
+              <button type="submit" data-i18n="col.saveTitle" class="shrink-0 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-accent-600 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-accent-400">
                 Save Title
               </button>
             </div>
@@ -165,14 +177,14 @@
           </form>
 
           <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4 dark:border-stone-800">
-            <button id="clear-collection-btn" type="button" class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-stone-700 dark:text-stone-300 dark:hover:border-red-900/60 dark:hover:bg-red-950/40 dark:hover:text-red-300">
+            <button id="clear-collection-btn" type="button" data-i18n="col.clearBtn" class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-stone-700 dark:text-stone-300 dark:hover:border-red-900/60 dark:hover:bg-red-950/40 dark:hover:text-red-300">
               Clear Artworks
             </button>
-            <button id="delete-collection-btn" type="button" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-900/50 dark:text-red-300 dark:hover:bg-red-950/40">
+            <button id="delete-collection-btn" type="button" data-i18n="col.deleteBtn" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-50 dark:border-red-900/50 dark:text-red-300 dark:hover:bg-red-950/40">
               Delete Collection
             </button>
           </div>
-          <p id="delete-collection-hint" class="mt-2 hidden text-[11px] text-stone-600 dark:text-stone-400">
+          <p id="delete-collection-hint" data-i18n="col.deleteHint" class="mt-2 hidden text-[11px] text-stone-600 dark:text-stone-400">
             Create another collection first to delete this one, or use Clear Artworks to empty it.
           </p>
 
@@ -183,10 +195,10 @@
                 Remove all artworks from this collection?
               </p>
               <div class="flex items-center gap-2">
-                <button id="clear-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
+                <button id="clear-confirm-cancel" type="button" data-i18n="gallery.cancel" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
                   Cancel
                 </button>
-                <button id="clear-confirm-accept" type="button" class="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800">
+                <button id="clear-confirm-accept" type="button" data-i18n="col.yesClear" class="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800">
                   Yes, Clear
                 </button>
               </div>
@@ -200,10 +212,10 @@
                 Permanently delete this collection?
               </p>
               <div class="flex items-center gap-2">
-                <button id="delete-confirm-cancel" type="button" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
+                <button id="delete-confirm-cancel" type="button" data-i18n="gallery.cancel" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
                   Cancel
                 </button>
-                <button id="delete-confirm-accept" type="button" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700">
+                <button id="delete-confirm-accept" type="button" data-i18n="col.yesDelete" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700">
                   Yes, Delete
                 </button>
               </div>
@@ -214,22 +226,22 @@
         <!-- Summary Stats for Selected Collection -->
         <div class="grid grid-cols-1 gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:col-span-7 dark:border-stone-800 dark:bg-stone-900">
           <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-            <p class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Saved References</p>
+            <p data-i18n="col.statRefs" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Saved References</p>
             <p id="summary-artwork-count" class="font-display mt-1 text-3xl font-medium text-stone-900 dark:text-stone-50">0 / 20</p>
           </div>
 
           <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-            <p class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">AI Models Included</p>
+            <p data-i18n="col.statModels" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">AI Models Included</p>
             <p id="summary-artist-count" class="font-display mt-1 text-3xl font-medium text-stone-900 dark:text-stone-50">0</p>
           </div>
 
           <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-            <p class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Genres Included</p>
+            <p data-i18n="col.statGenres" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Genres Included</p>
             <div id="summary-genres-list" class="mt-2 flex flex-wrap gap-1.5"></div>
           </div>
 
           <div class="rounded-xl bg-[#F7F5F0] p-4 dark:bg-stone-950/70">
-            <p class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Visual Styles Included</p>
+            <p data-i18n="col.statStyles" class="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">Visual Styles Included</p>
             <div id="summary-techniques-list" class="mt-2 flex flex-wrap gap-1.5"></div>
           </div>
         </div>
@@ -241,7 +253,7 @@
           <h3 id="collection-images-heading" class="font-display text-2xl font-medium text-stone-900 dark:text-stone-100">
             Artworks in My Collection
           </h3>
-          <a href="#boards-section" class="inline-flex items-center py-1.5 text-xs font-semibold text-stone-600 transition hover:text-accent-700 dark:text-stone-400 dark:hover:text-accent-400">
+          <a href="#boards-section" data-i18n="col.backToBoards" class="inline-flex items-center py-1.5 text-xs font-semibold text-stone-600 transition hover:text-accent-700 dark:text-stone-400 dark:hover:text-accent-400">
             ↑ Back to Boards
           </a>
         </div>
@@ -253,21 +265,21 @@
   <footer class="border-t border-stone-200/90 bg-white/70 dark:border-stone-800 dark:bg-stone-950/60">
     <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
       <div class="flex items-center gap-3">
-        <img src="assets/img/logo.svg" alt="Picto logo" width="32" height="32" class="h-8 w-8 rounded-lg">
+        <img src="assets/img/logo.svg" alt="Picto logo" data-i18n-alt="brand.logoAlt" width="32" height="32" class="h-8 w-8 rounded-lg">
         <div>
-          <p class="font-display text-base font-medium text-stone-900 dark:text-stone-100">Picto AI Art Gallery</p>
-          <p class="text-xs text-stone-600 dark:text-stone-400">Transparent AI art inspiration &amp; model style archive.</p>
+          <p data-i18n="footer.title" class="font-display text-base font-medium text-stone-900 dark:text-stone-100">Picto AI Art Gallery</p>
+          <p data-i18n="footer.tagline" class="text-xs text-stone-600 dark:text-stone-400">Transparent AI art inspiration &amp; model style archive.</p>
         </div>
       </div>
 
-      <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-stone-600 dark:text-stone-400">
-        <a href="index.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Home</a>
-        <a href="gallery.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Gallery</a>
-        <a href="collections.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Collections</a>
-        <a href="contact.html" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Contact</a>
+      <nav aria-label="Footer navigation" data-i18n-aria="nav.footerAria" class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-stone-600 dark:text-stone-400">
+        <a href="index.html" data-i18n="nav.home" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Home</a>
+        <a href="gallery.html" data-i18n="nav.gallery" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Gallery</a>
+        <a href="collections.html" data-i18n="nav.collections" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Collections</a>
+        <a href="contact.html" data-i18n="nav.contact" class="inline-flex items-center py-1.5 hover:text-accent-700 dark:hover:text-accent-400">Contact</a>
       </nav>
 
-      <p class="font-mono-meta text-xs text-stone-600 dark:text-stone-400">© 2026 Picto Artspace</p>
+      <p data-i18n="footer.copy" class="font-mono-meta text-xs text-stone-600 dark:text-stone-400">© 2026 Picto Artspace</p>
     </div>
   </footer>
 
