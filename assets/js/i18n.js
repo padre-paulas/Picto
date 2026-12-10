@@ -936,25 +936,24 @@ export function applyTranslations(root = typeof document !== 'undefined' ? docum
     }
   });
 
-  // Sync EN / UA switcher buttons
+  // Sync EN / UA animated slider buttons
   if (hasDoc && typeof document.querySelectorAll === 'function') {
     document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
       const isUk = lang === 'uk';
       button.setAttribute('aria-pressed', String(isUk));
       button.setAttribute('aria-label', t('lang.switchAria'));
       button.setAttribute('title', t('lang.switchTitle'));
+      if (button.dataset) {
+        button.dataset.activeLang = lang;
+      }
 
       const enSpan = button.querySelector('[data-lang-code="en"]');
       const ukSpan = button.querySelector('[data-lang-code="uk"]');
-      if (enSpan) {
-        enSpan.className = isUk
-          ? 'text-stone-600 dark:text-stone-400'
-          : 'text-accent-700 dark:text-accent-400';
+      if (enSpan && enSpan.classList) {
+        enSpan.classList.toggle('is-active', !isUk);
       }
-      if (ukSpan) {
-        ukSpan.className = isUk
-          ? 'text-accent-700 dark:text-accent-400'
-          : 'text-stone-600 dark:text-stone-400';
+      if (ukSpan && ukSpan.classList) {
+        ukSpan.classList.toggle('is-active', isUk);
       }
     });
   }
