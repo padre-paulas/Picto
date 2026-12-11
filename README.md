@@ -35,7 +35,7 @@ Picto/
 │   ├── data/
 │   │   └── data.json           # Curated trilingual (UA/PL/EN) catalog of 46 AI artworks across 6 real generating models
 │   ├── img/
-│   │   ├── logo.svg            # Bauhaus architectural "P" Picto emblem
+│   │   ├── logo.svg            # Postmodern sculptural equilibrium Picto emblem
 │   │   └── artworks/           # 46 full-res 3:2 .webp studies + thumbs/ 600×400 responsive card thumbnails
 │   └── js/
 │       ├── i18n.js             # Native Ukrainian / Polish / English (UA / PL / EN) i18n engine, pluralization & live DOM translation
