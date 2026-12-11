@@ -7,7 +7,6 @@
 
 import {
   MAX_COLLECTIONS,
-  MAX_COLLECTION_ITEMS,
   MAX_TITLE_LENGTH,
   clearCollectionItems,
   createCollection,
@@ -228,7 +227,7 @@ async function initCollectionsPage() {
 
       const count = document.createElement('p');
       count.className = 'font-mono-meta mt-0.5 text-[11px] text-stone-600 dark:text-stone-400';
-      count.textContent = formatCountPhrase('piecesCap', colArtworks.length, MAX_COLLECTION_ITEMS);
+      count.textContent = formatCountPhrase('artworksCount', colArtworks.length);
 
       textGroup.append(name, count);
       meta.appendChild(textGroup);
@@ -291,7 +290,7 @@ async function initCollectionsPage() {
     const uniqueTechniques = [...new Set(savedArtworks.map((a) => a.technique))].sort();
 
     if (summaryCount) {
-      summaryCount.textContent = `${savedArtworks.length} / ${MAX_COLLECTION_ITEMS}`;
+      summaryCount.textContent = String(savedArtworks.length);
     }
     if (summaryArtists) {
       summaryArtists.textContent = String(uniqueArtists.length);

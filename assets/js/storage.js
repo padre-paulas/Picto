@@ -13,7 +13,6 @@ export const THEME_STORAGE_KEY = 'picto_theme_v1';
 export const DEFAULT_COLLECTION_ID = 'col-default';
 export const DEFAULT_COLLECTION_TITLE = 'My Collection';
 export const MAX_COLLECTIONS = 12;
-export const MAX_COLLECTION_ITEMS = 20;
 export const MAX_TITLE_LENGTH = 60;
 
 /**
@@ -83,7 +82,7 @@ export function createDefaultCollectionsState() {
 }
 
 /**
- * Sanitize an artwork ID array (unique non-empty strings, capped at MAX_COLLECTION_ITEMS).
+ * Sanitize an artwork ID array (unique non-empty strings, unlimited capacity).
  * @param {unknown} rawItems
  * @returns {{ items: string[], changed: boolean }}
  */
@@ -99,7 +98,7 @@ function sanitizeItemsList(rawItems) {
   for (const entry of rawItems) {
     if (typeof entry === 'string' && entry.trim().length > 0) {
       const cleanId = entry.trim();
-      if (!seen.has(cleanId) && uniqueItems.length < MAX_COLLECTION_ITEMS) {
+      if (!seen.has(cleanId)) {
         seen.add(cleanId);
         uniqueItems.push(cleanId);
       } else {
@@ -555,7 +554,7 @@ export function deleteCollection(collectionId) {
 
 /**
  * Toggle an artwork ID in or out of a specific collection (defaults to the active collection).
- * Enforces uniqueness within that collection and MAX_COLLECTION_ITEMS cap.
+ * Enforces uniqueness within that collection with no artwork cap.
  * @param {string} artworkId
  * @param {string | null} [collectionId=null]
  */
@@ -588,10 +587,6 @@ export function toggleArtworkInCollection(artworkId, collectionId = null) {
     });
     const updated = nextState.collections.find((c) => c.id === target.id) || target;
     return { status: saved ? 'removed' : 'error', collection: updated, state: nextState };
-  }
-
-  if (target.items.length >= MAX_COLLECTION_ITEMS) {
-    return { status: 'limit', collection: target, state };
   }
 
   const nextCollections = state.collections.map((c) =>

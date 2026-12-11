@@ -5,7 +5,6 @@
 
 import {
   MAX_COLLECTIONS,
-  MAX_COLLECTION_ITEMS,
   MAX_TITLE_LENGTH,
   createCollection,
   fetchCatalogData,
@@ -642,14 +641,6 @@ export class ArtworkLightboxController {
             t('toast.removed', { art: artTitle, col: displayCollectionTitle(result.collection.title) }),
             'info',
           );
-        } else if (result.status === 'limit' && result.collection) {
-          showToast(
-            t('toast.limitReached', {
-              col: displayCollectionTitle(result.collection.title),
-              max: MAX_COLLECTION_ITEMS,
-            }),
-            'error',
-          );
         }
       });
 
@@ -1177,7 +1168,6 @@ export class SaveToCollectionsModal {
 
     state.collections.forEach((col) => {
       const checked = col.items.includes(artwork.id);
-      const isFull = !checked && col.items.length >= MAX_COLLECTION_ITEMS;
       const isActive = col.id === state.activeCollectionId;
       const colTitle = displayCollectionTitle(col.title);
 
@@ -1192,7 +1182,6 @@ export class SaveToCollectionsModal {
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.checked = checked;
-      checkbox.disabled = isFull;
       checkbox.className =
         'h-4 w-4 rounded border-stone-300 accent-[#2E665A] dark:border-stone-600';
       checkbox.setAttribute(
@@ -1206,12 +1195,6 @@ export class SaveToCollectionsModal {
           showToast(t('toast.added', { art: artTitle, col: colTitle }), 'success');
         } else if (result.status === 'removed') {
           showToast(t('toast.removed', { art: artTitle, col: colTitle }), 'info');
-        } else if (result.status === 'limit') {
-          checkbox.checked = false;
-          showToast(
-            t('toast.limitReached', { col: colTitle, max: MAX_COLLECTION_ITEMS }),
-            'error',
-          );
         } else {
           checkbox.checked = checked;
           showToast(t('err.storageUpdateCol'), 'error');
@@ -1238,10 +1221,8 @@ export class SaveToCollectionsModal {
       left.append(checkbox, nameWrap);
 
       const countSpan = document.createElement('span');
-      countSpan.className = isFull
-        ? 'font-mono-meta shrink-0 text-xs font-medium text-red-700 dark:text-red-400'
-        : 'font-mono-meta shrink-0 text-xs text-stone-600 dark:text-stone-400';
-      countSpan.textContent = `${col.items.length} / ${MAX_COLLECTION_ITEMS}`;
+      countSpan.className = 'font-mono-meta shrink-0 text-xs text-stone-600 dark:text-stone-400';
+      countSpan.textContent = formatCountPhrase('artworksCount', col.items.length);
 
       label.append(left, countSpan);
       list.appendChild(label);
@@ -1500,14 +1481,6 @@ function buildArtworkCard(artwork, index, lightbox, saveModal) {
         }),
         'info',
       );
-    } else if (result.status === 'limit' && result.collection) {
-      showToast(
-        t('toast.limitSwitch', {
-          col: displayCollectionTitle(result.collection.title),
-          max: MAX_COLLECTION_ITEMS,
-        }),
-        'error',
-      );
     } else {
       showToast(t('err.storageUpdateCol'), 'error');
     }
@@ -1616,7 +1589,7 @@ async function initGalleryPage() {
     state.collections.forEach((col) => {
       const opt = document.createElement('option');
       opt.value = col.id;
-      opt.textContent = `${displayCollectionTitle(col.title)} (${col.items.length}/${MAX_COLLECTION_ITEMS})`;
+      opt.textContent = `${displayCollectionTitle(col.title)} (${col.items.length})`;
       targetCollectionSelect.appendChild(opt);
     });
     targetCollectionSelect.value = state.activeCollectionId;
