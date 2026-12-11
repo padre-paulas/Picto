@@ -33,18 +33,18 @@ Picto/
 │   │   ├── tailwind.min.css    # Pre-compiled, purged Tailwind CSS utility bundle (~5.8 KB gzipped)
 │   │   └── styles.css          # Warm archival palette tokens, focus states, carousel, lightbox & toast styles
 │   ├── data/
-│   │   └── data.json           # Curated bilingual (EN/UA) catalog of 46 AI artworks across 6 real generating models
+│   │   └── data.json           # Curated trilingual (UA/PL/EN) catalog of 46 AI artworks across 6 real generating models
 │   ├── img/
 │   │   ├── logo.svg            # Bauhaus architectural "P" Picto emblem
 │   │   └── artworks/           # 46 full-res 3:2 .webp studies + thumbs/ 600×400 responsive card thumbnails
 │   └── js/
-│       ├── i18n.js             # Native English / Ukrainian (EN / UA) i18n engine, pluralization & live DOM translation
+│       ├── i18n.js             # Native Ukrainian / Polish / English (UA / PL / EN) i18n engine, pluralization & live DOM translation
 │       ├── theme.js            # Dark/Light Mode toggle, language switcher init, mobile menu & live collection counter sync
 │       ├── storage.js          # Safe multi-collection localStorage CRUD, catalog fetch & toasts
 │       ├── home.js             # Lightweight home module: native scroll-snap showcase slider & collection previews
-│       ├── gallery.js          # Multi-filter engine (bilingual search), XSS-safe DOM rendering, fullscreen lightbox & Lists modal
+│       ├── gallery.js          # Multi-filter engine (trilingual search), XSS-safe DOM rendering, fullscreen lightbox & Lists modal
 │       ├── collections.js      # Multi-collection studio: create, switch, rename, delete, analytics & scroll
-│       └── form.js             # Unicode RegExp contact form validation (Latin & Cyrillic), textContent errors & toasts
+│       └── form.js             # Unicode RegExp contact form validation (Latin, Polish & Cyrillic), textContent errors & toasts
 ├── vercel.json                 # Immutable static asset Cache-Control headers for Vercel
 ├── _headers                    # Immutable static asset Cache-Control headers for Netlify
 └── README.md
@@ -54,7 +54,7 @@ Picto/
 
 - **Transparent Multi-Model Attribution (`assets/data/data.json`):** Every image stores the real AI model that generated it in the catalog's `artist` (AI Model) field along with its provider and true generation year (`2026`).
 - **Dynamic JSON Catalog & Multi-Criteria Filtering (`gallery.html`):** Fetches `assets/data/data.json` with error handling and retry support. Combines **Genre**, **AI Model**, **Visual Style**, and keyword search using logical AND (`&&`), syncs filters with URL query parameters, displays removable filter chips, and offers an empty state with one-click reset.
-- **Native Bilingual Interface (English / Ukrainian):** Switch live between English (`EN`) and Ukrainian (`UA`) from the header toggle next to Dark/Light Mode on every page without reloading. Translates all UI controls, filters, modals, lightbox placards, error/toast feedback, page `<title>` / `<meta description>`, and all 46 artwork titles and descriptions (`title_uk`, `description_uk`) with proper Ukrainian grammatical pluralization, bilingual keyword search, Unicode Latin + Cyrillic name validation, and `localStorage` persistence (`picto_lang_v1`), while intentionally keeping brand/model/provider names (`Picto`, `Gemini Nano Banana 3`, `FLUX.2 Dev`, etc.) authentic.
+- **Native Trilingual Interface (Ukrainian / Polish / English):** Switch live between Ukrainian (`UA`), Polish (`PL`), and English (`EN`) without reloading via a 3-position animated header slider on desktop (and inside the mobile hamburger menu on small screens), with language-invariant header slot sizing. Translates all UI controls, filters, modals, lightbox placards, error/toast feedback, page `<title>` / `<meta description>`, and all 46 artwork titles and descriptions (`title_uk`, `description_uk`, `title_pl`, `description_pl`) with accurate Ukrainian and Polish grammatical pluralization, trilingual keyword search, Unicode Latin/Polish/Cyrillic name validation, and `localStorage` persistence (`picto_lang_v1`), while keeping brand/model/provider names (`Picto`, `Gemini Nano Banana 3`, `FLUX.2 Dev`, etc.) authentic.
 - **Museum-Grade Fullscreen Lightbox Viewer:** Custom accessible fullscreen viewer with a native horizontal scroll-snap stage (full horizontal viewport width on mobile with 1:1 swipe and smooth horizontal scroll transitions on desktop), high-contrast exhibition placard (localized title, AI model, provider, year, resolution, description, direct collection save/lists actions), and keyboard `←`/`→`/`Esc` support.
 - **Featured AI Generations Carousel (`index.html`):** Native zero-dependency CSS scroll-snap carousel showcasing curated highlights across all 6 AI models, plus direct quick-filter entry points by genre, AI model, and visual style.
 - **Multi-Collection AI Moodboards (`collections.html` & `gallery.html`):** Create up to 12 distinct named collections (`1–60` characters, duplicate-name protected) with up to 20 unique artworks per collection, persisted under `picto_collections_v2` in `localStorage` (with automatic migration from legacy `picto_collection_v1` data). Switch quick-save target collections directly from `gallery.html`, assign any artwork to multiple collections via the accessible **Lists** checklist modal, rename or delete collections, and inspect per-collection model/genre/style breakdowns.

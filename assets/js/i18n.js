@@ -1,12 +1,12 @@
 /**
- * Picto — Bilingual Internationalization Engine (English / Ukrainian)
+ * Picto — Trilingual Internationalization Engine (Ukrainian / Polish / English)
  * Persists language preference in localStorage (picto_lang_v1), updates static DOM
- * attributes strictly via textContent (XSS-safe), handles accurate Ukrainian pluralization,
+ * attributes strictly via textContent (XSS-safe), handles accurate Ukrainian & Polish pluralization,
  * and broadcasts live picto:lang-changed events for dynamic modules without page reloads.
  */
 
 export const LANG_STORAGE_KEY = 'picto_lang_v1';
-export const SUPPORTED_LANGS = ['en', 'uk'];
+export const SUPPORTED_LANGS = ['uk', 'pl', 'en'];
 
 export const GENRE_UK_MAP = {
   'Natural Landscapes': 'Природні пейзажі',
@@ -23,6 +23,21 @@ export const STYLE_UK_MAP = {
   'Cinematic Concept Art': 'Кінематографічний концепт-арт',
 };
 
+export const GENRE_PL_MAP = {
+  'Natural Landscapes': 'Pejzaże naturalne',
+  'Architectural Spaces': 'Przestrzenie architektoniczne',
+  'Botanical & Still Life': 'Botanika i martwa natura',
+  'Speculative & Surreal': 'Fantastyka i surrealizm',
+  'Abstract & Optical': 'Abstrakcja i optyka',
+};
+
+export const STYLE_PL_MAP = {
+  'Photorealism & Optics': 'Fotorealizm i optyka',
+  'Painterly & Fluid Media': 'Malarstwo i techniki płynne',
+  'Editorial & Printmaking': 'Ilustracja i grafika warsztatowa',
+  'Cinematic Concept Art': 'Kinowy concept art',
+};
+
 const PAGE_META = {
   home: {
     en: {
@@ -34,6 +49,11 @@ const PAGE_META = {
       title: 'Picto — Галерея ШІ-мистецтва та натхнення',
       description:
         'Picto — швидка й мінімалістична онлайн-галерея ШІ-мистецтва. Переглядайте роботи з чесною вказівкою генеративної моделі, фільтруйте за жанром, моделлю та стилем і збирайте власні добірки просто в браузері.',
+    },
+    pl: {
+      title: 'Picto — Galeria sztuki AI i inspiracji',
+      description:
+        'Picto to szybka, minimalistyczna galeria sztuki AI. Przeglądaj prace z uczciwym wskazaniem modelu generatywnego, filtruj według gatunku, modelu i stylu oraz twórz własne tablice inspiracji w przeglądarce.',
     },
   },
   gallery: {
@@ -47,6 +67,11 @@ const PAGE_META = {
       description:
         'Досліджуйте каталог ШІ-натхнення Picto. Фільтруйте роботи одночасно за жанром, ШІ-моделлю, візуальним стилем і пошуком, відкривайте на весь екран та зберігайте добірки локально.',
     },
+    pl: {
+      title: 'Galeria — Picto Sztuka AI i inspiracje',
+      description:
+        'Odkryj katalog inspiracji AI Picto. Filtruj prace jednocześnie według gatunku, modelu AI, stylu wizualnego i słów kluczowych, oglądaj na pełnym ekranie i zapisuj kolekcje lokalnie.',
+    },
   },
   collections: {
     en: {
@@ -59,6 +84,11 @@ const PAGE_META = {
       description:
         'Створюйте та впорядковуйте кілька тематичних добірок ШІ-арту в Picto. Зберігайте різні роботи на окремих дошках, порівнюйте моделі та стилі локально в браузері.',
     },
+    pl: {
+      title: 'Kolekcje — Picto Sztuka AI i inspiracje',
+      description:
+        'Twórz i porządkuj wiele tematycznych kolekcji sztuki AI w Picto. Zbieraj różne prace na osobnych tablicach, porównuj modele oraz style i zapisuj wszystko lokalnie w przeglądarce.',
+    },
   },
   contact: {
     en: {
@@ -70,6 +100,11 @@ const PAGE_META = {
       title: 'Контакти та подача робіт — Picto ШІ-мистецтво',
       description:
         'Зв’яжіться з командою Picto або запропонуйте власні ШІ-роботи з чесною вказівкою генеративної моделі для майбутніх експозицій.',
+    },
+    pl: {
+      title: 'Kontakt i zgłoszenia prac — Picto Sztuka AI',
+      description:
+        'Skontaktuj się z zespołem Picto lub zgłoś własne studia wizualne AI z przejrzystym wskazaniem modelu generatywnego do nadchodzących ekspozycji.',
     },
   },
 };
@@ -91,8 +126,10 @@ const DICTIONARY = {
     'theme.light': 'Light',
     'theme.toDark': 'Switch to dark mode',
     'theme.toLight': 'Switch to light mode',
-    'lang.switchAria': 'Switch language to Ukrainian',
-    'lang.switchTitle': 'Перемкнути на українську',
+    'lang.groupAria': 'Select language',
+    'lang.label': 'Language',
+    'lang.switchAria': 'Switch language',
+    'lang.switchTitle': 'Switch language',
     'menu.open': 'Open navigation menu',
     'menu.close': 'Close navigation menu',
     'footer.title': 'Picto AI Art Gallery',
@@ -384,8 +421,10 @@ const DICTIONARY = {
     'theme.light': 'Світла',
     'theme.toDark': 'Увімкнути темну тему',
     'theme.toLight': 'Увімкнути світлу тему',
-    'lang.switchAria': 'Switch language to English',
-    'lang.switchTitle': 'Switch to English',
+    'lang.groupAria': 'Вибір мови',
+    'lang.label': 'Мова',
+    'lang.switchAria': 'Змінити мову',
+    'lang.switchTitle': 'Змінити мову',
     'menu.open': 'Відкрити меню навігації',
     'menu.close': 'Закрити меню навігації',
     'footer.title': 'ШІ-арт галерея Picto',
@@ -660,17 +699,312 @@ const DICTIONARY = {
     'toast.deleted': 'Добірку «{col}» видалено.',
     'toast.targetSwitched': 'Швидке збереження перемкнуто на «{col}».',
   },
+
+  pl: {
+    // Shared Shell & Navigation
+    'skip.main': 'Przejdź do głównej treści',
+    'brand.tagline': 'Sztuka AI i inspiracje',
+    'brand.logoAlt': 'Logo Picto',
+    'nav.primaryAria': 'Nawigacja główna',
+    'nav.mobileAria': 'Nawigacja mobilna',
+    'nav.footerAria': 'Nawigacja w stopce',
+    'nav.home': 'Główna',
+    'nav.gallery': 'Galeria',
+    'nav.collections': 'Kolekcje',
+    'nav.contact': 'Kontakt',
+    'theme.dark': 'Ciemny',
+    'theme.light': 'Jasny',
+    'theme.toDark': 'Przełącz na tryb ciemny',
+    'theme.toLight': 'Przełącz na tryb jasny',
+    'lang.groupAria': 'Wybierz język',
+    'lang.label': 'Język',
+    'lang.switchAria': 'Zmień język',
+    'lang.switchTitle': 'Zmień język',
+    'menu.open': 'Otwórz menu nawigacji',
+    'menu.close': 'Zamknij menu nawigacji',
+    'footer.title': 'Galeria sztuki AI Picto',
+    'footer.tagline': 'Przejrzyste archiwum inspiracji AI oraz stylów wizualnych modeli.',
+    'footer.copy': '© 2026 Picto Artspace',
+    'toast.dismiss': 'Zamknij powiadomienie',
+
+    // Home Page
+    'home.eyebrow': 'Archiwum inspiracji AI · 2026',
+    'home.heroTitle': 'Spokojna galeria sztuki AI i studiów stylów wizualnych.',
+    'home.heroBody':
+      'Każda praca w Picto została wygenerowana przez sztuczną inteligencję i uczciwie podpisana dokładnym modelem, który ją stworzył. Filtruj według gatunku, modelu AI i stylu, oglądaj na pełnym ekranie oraz twórz własne tablice inspiracji w przeglądarce bez rejestracji.',
+    'home.ctaExplore': 'Przejdź do galerii',
+    'home.ctaCollections': 'Moje kolekcje',
+    'home.statArtworks': 'Prac AI',
+    'home.statModels': 'Modeli AI',
+    'home.statStyles': 'Stylów wizualnych',
+    'home.heroPieceTitle': 'Cichy poranek nad rzeką',
+    'home.heroPieceMeta': 'Model: Gemini Nano Banana 3 · Malarstwo i techniki płynne · 2026',
+    'home.heroPieceAlt':
+      'Cichy poranek nad rzeką — malarskie studium AI wygenerowane przez Gemini Nano Banana 3',
+    'home.heroInspect': 'Obejrzyj',
+    'home.featuredEyebrow': 'Kuratorska wystawa AI',
+    'home.featuredHeading': 'Wybrane generacje AI',
+    'home.prevSlide': 'Poprzedni slajd wystawy',
+    'home.nextSlide': 'Następny slajd wystawy',
+    'home.slidePaginationAria': 'Nawigacja po slajdach wystawy',
+    'home.slideDotAria': 'Przejdź do wybranej pracy {n}',
+    'home.exploreGenre': 'Zobacz „{genre}” →',
+    'home.genresEyebrow': 'Bezpośredni filtr',
+    'home.genresHeading': 'Przeglądaj według gatunku',
+    'home.openMultiFilter': 'Otwórz pełny multifiltr →',
+    'home.filterByModel': 'Filtruj według modelu AI',
+    'home.jumpToStyle': 'Przejdź do stylu wizualnego',
+    'home.collectionPreviewAria': 'Podgląd zapisanych kolekcji',
+    'home.loadingCollection': 'Wczytywanie zapisanej kolekcji…',
+    'home.collectionEyebrow': 'Tablice AI zapisane w przeglądarce',
+    'home.yourCollections': 'Twoje kolekcje inspiracji',
+    'home.collectionEmptySub':
+      'Stwórz wiele tematycznych tablic z różnymi obrazami bezpośrednio w przeglądarce — bez zakładania konta.',
+    'home.manageCollectionsArrow': 'Zarządzaj kolekcjami →',
+    'home.createCurateArrow': 'Utwórz kolekcję →',
+    'home.emptyBoard': 'Pusta tablica',
+    'home.activeBadge': 'Aktywna',
+    'home.calloutEyebrow': 'Społeczność inspiracji AI',
+    'home.calloutHeading': 'Chcesz podzielić się swoimi pracami AI w Picto?',
+    'home.calloutBody':
+      'Prześlij wyraziste koncepty AI z uczciwym wskazaniem modelu, tagami stylu wizualnego i krótkim opisem kierunku artystycznego do nadchodzących wystaw.',
+    'home.calloutCta': 'Wyślij zgłoszenie →',
+    'home.sliderError': 'Nie udało się wczytać wybranej wystawy.',
+    'home.categoryAlt': 'Podgląd gatunku „{genre}” z pracą „{title}”',
+    'mosaic.coverAlt': 'Okładka kolekcji „{col}” z pracą „{art}”',
+    'mosaic.itemAlt': '„{art}” w kolekcji „{col}”',
+    'art.imgAltShort': '„{title}”, wygenerowano przez {model} ({style})',
+    'art.imgAltFull': '„{title}”, wygenerowano przez {model} — {style}, {genre}',
+    'gallery.unexpectedError': 'Nieoczekiwany błąd podczas wczytywania katalogu galerii.',
+    'col.catalogError': 'Nie udało się wczytać danych katalogu.',
+
+    // Gallery Page
+    'gallery.eyebrow': 'Archiwum inspiracji AI',
+    'gallery.heading': 'Interaktywna galeria sztuki AI',
+    'gallery.intro':
+      'Każda praca poniżej została wygenerowana przez AI i przypisana bezpośrednio do swojego modelu. Łącz gatunek, model AI, styl wizualny oraz wyszukiwanie, aby zebrać referencje do własnych projektów.',
+    'gallery.manageBtn': 'Zarządzaj kolekcjami',
+    'gallery.filtersAria': 'Filtry prac',
+    'gallery.labelGenre': 'Gatunek tematyczny',
+    'gallery.allGenres': 'Wszystkie gatunki',
+    'gallery.labelModel': 'Model AI',
+    'gallery.allModels': 'Wszystkie modele AI',
+    'gallery.labelStyle': 'Styl wizualny',
+    'gallery.allStyles': 'Wszystkie style',
+    'gallery.labelSearch': 'Szukaj',
+    'gallery.searchPlaceholder': 'Tytuł, model AI, styl…',
+    'gallery.loadingCatalog': 'Wczytywanie katalogu wystawy…',
+    'gallery.catalogUnavailable': 'Katalog niedostępny',
+    'gallery.resetFilters': 'Resetuj filtry',
+    'gallery.activeTargetAria': 'Aktywna kolekcja docelowa',
+    'gallery.quickSaveInto': 'Szybki zapis do:',
+    'gallery.newCollectionBtn': '+ Nowa kolekcja',
+    'gallery.quickSaveHintStart': 'Użyj ',
+    'gallery.quickSaveHintSave': 'Zapisz',
+    'gallery.quickSaveHintMid': ', aby dodać jednym kliknięciem, lub ',
+    'gallery.quickSaveHintLists': 'Kolekcje',
+    'gallery.quickSaveHintEnd': ' na dowolnej karcie, aby przypisać pracę do wielu tablic.',
+    'gallery.newColInputAria': 'Nazwa nowej kolekcji',
+    'gallery.newColPlaceholder': 'np. Surrealistyczna architektura, Ciepłe studia FLUX…',
+    'gallery.createSelectBtn': 'Utwórz i wybierz',
+    'gallery.cancel': 'Anuluj',
+    'gallery.gridAria': 'Siatka katalogu prac',
+    'gallery.chipGenre': 'Gatunek',
+    'gallery.chipModel': 'Model AI',
+    'gallery.chipStyle': 'Styl',
+    'gallery.chipSearch': 'Szukaj',
+    'gallery.removeFilterAria': 'Usuń filtr {label}: {value}',
+    'gallery.emptyTitle': 'Nie znaleziono pasujących prac',
+    'gallery.emptyBody':
+      'Spróbuj poszerzyć wybrane połączenie gatunku, modelu AI lub stylu wizualnego, aby odkryć więcej inspiracji w Picto.',
+    'gallery.viewFullscreen': 'Pełny ekran',
+    'gallery.enlarge': 'Powiększ ↗',
+    'gallery.enlargeAria': 'Otwórz na pełnym ekranie: {title} (model {model})',
+    'gallery.modelPrefix': 'Model: {model}',
+    'gallery.modelYearPrefix': 'Model: {model} · {year}',
+    'gallery.saveBtn': '+ Zapisz',
+    'gallery.savedBtn': '✓ Zapisano',
+    'gallery.addToColAria': 'Dodaj „{title}” do „{collection}”',
+    'gallery.removeFromColAria': 'Usuń „{title}” z „{collection}”',
+    'gallery.addToColTitle': 'Zapisz w „{collection}”',
+    'gallery.removeFromColTitle': 'Usuń z „{collection}”',
+    'gallery.listsBtn': 'Kolekcje ▾',
+    'gallery.chooseColsAria': 'Wybierz kolekcje dla „{title}” (obecnie w {count})',
+    'gallery.errorHeading': 'Nie udało się wczytać prac',
+    'gallery.retryLoading': 'Spróbuj ponownie',
+
+    // Lightbox & Lists Modal
+    'lb.swipeHint': 'Przesuń ← / →',
+    'lb.kbdHint': '← / → nawigacja · Esc zamknij',
+    'lb.closeAria': 'Zamknij widok pełnoekranowy',
+    'lb.prevAria': 'Poprzednia praca',
+    'lb.nextAria': 'Następna praca',
+    'lb.carouselAria': 'Pełnoekranowa karuzela prac',
+    'lb.detailsAria': 'Szczegóły pracy',
+    'lb.specModel': 'Model AI',
+    'lb.specProvider': 'Dostawca',
+    'lb.specYear': 'Rok',
+    'lb.specResolution': 'Rozdzielczość',
+    'lb.prevStep': '← Poprzednia',
+    'lb.nextStep': 'Następna →',
+    'lb.saveInto': '+ Zapisz w „{title}”',
+    'lb.inCollection': '✓ W kolekcji „{title}”',
+    'lb.assignAria': 'Przypisz „{title}” do kolekcji (obecnie w {count})',
+    'modal.eyebrow': 'Przypisz do kolekcji',
+    'modal.closeAria': 'Zamknij okno kolekcji',
+    'modal.createLabel': 'Utwórz nową kolekcję i dodaj',
+    'modal.createPlaceholder': 'Nazwa kolekcji…',
+    'modal.createBtn': '+ Utwórz',
+    'modal.openStudio': 'Otwórz studio kolekcji →',
+    'modal.done': 'Gotowe',
+    'modal.checkboxAdd': 'Dodaj do „{title}”',
+    'modal.checkboxRemove': 'Usuń z „{title}”',
+
+    // Collections Page
+    'col.eyebrow': 'Studio kolekcji · LocalStorage',
+    'col.heading': 'Kolekcje inspiracji AI',
+    'col.intro':
+      'Twórz osobne nazwane kolekcje dla różnych tematów, studiów kolorystycznych lub modeli AI. Przełączaj się między tablicami poniżej, zmieniaj ich nazwy, usuwaj i zbieraj różne obrazy w każdej z nich.',
+    'col.createLabel': 'Utwórz nową kolekcję',
+    'col.createPlaceholder': 'np. Surrealistyczna architektura, Grafiki botaniczne, Ciepłe studia FLUX…',
+    'col.createSubmit': '+ Utwórz kolekcję',
+    'col.yourBoards': 'Twoje tablice (kliknij, aby otworzyć)',
+    'col.selectedEyebrow': 'Wybrana kolekcja',
+    'col.selectedBadge': 'Wybrano',
+    'col.addArtworksLink': '+ Dodaj prace do „{title}”',
+    'col.renameLabel': 'Zmień nazwę wybranej kolekcji',
+    'col.renamePlaceholder': 'Nazwa kolekcji',
+    'col.saveTitle': 'Zapisz nazwę',
+    'col.clearBtn': 'Wyczyść prace',
+    'col.deleteBtn': 'Usuń kolekcję',
+    'col.deleteHint':
+      'Najpierw utwórz inną kolekcję, aby móc usunąć tę, lub użyj opcji „Wyczyść prace”.',
+    'col.clearConfirm': 'Usunąć wszystkie prace z „{title}”?',
+    'col.yesClear': 'Tak, wyczyść',
+    'col.deleteConfirm': 'Trwale usunąć kolekcję „{title}”?',
+    'col.yesDelete': 'Tak, usuń',
+    'col.statRefs': 'Zapisane referencje',
+    'col.statModels': 'Modele AI w kolekcji',
+    'col.statGenres': 'Gatunki w kolekcji',
+    'col.statStyles': 'Style wizualne',
+    'col.noGenresYet': 'Brak gatunków',
+    'col.noStylesYet': 'Brak stylów',
+    'col.artworksIn': 'Prace w kolekcji „{title}”',
+    'col.backToBoards': '↑ Wróć do tablic',
+    'col.emptyHeading': 'Kolekcja „{title}” jest jeszcze pusta',
+    'col.emptyBody':
+      'Otwórz galerię, aby dodać studia wizualne AI bezpośrednio do tej kolekcji, lub skopiuj prace z innej tablicy przez menu „Kolekcje”.',
+    'col.browseFor': 'Przeglądaj galerię dla „{title}” →',
+    'col.removeBtn': 'Usuń',
+    'col.manageColsForAria': 'Zarządzaj kolekcjami dla „{title}” (w {count})',
+
+    // Contact Page & Validation
+    'contact.eyebrow': 'Dział kuratorski AI',
+    'contact.heading': 'Kontakt i zgłoszenia prac AI',
+    'contact.intro':
+      'Skontaktuj się z nami, aby zaproponować przegląd nowego modelu AI, przesłać uczciwie opisane studia wizualne AI lub zasugerować kategorie stylów dla Picto.',
+    'contact.deskHeading': 'Kontakt z galerią',
+    'contact.labelEmail': 'E-mail',
+    'contact.labelPhone': 'Telefon',
+    'contact.labelLocation': 'Baza studia',
+    'contact.locationValue': 'Lwów, Ukraina · Galeria online',
+    'contact.labelHours': 'Godziny rozpatrywania',
+    'contact.hoursValue': 'Poniedziałek – piątek, 10:00 – 18:00 EET',
+    'contact.rulesHeading': 'Zasady zgłaszania prac AI',
+    'contact.rule1Lead': 'Uczciwe wskazanie modelu:',
+    'contact.rule1Body':
+      ' każde zgłoszenie musi podawać dokładną nazwę i wersję modelu AI, który wygenerował pracę (bez fikcyjnych pseudonimów artystów).',
+    'contact.rule2Lead': 'Specyfikacja obrazu:',
+    'contact.rule2Pre': ' poziome pliki 3:2 w wysokiej rozdzielczości (co najmniej 1200×800 px), zoptymalizowane w formacie ',
+    'contact.rule2Post': ' bez znaków wodnych.',
+    'contact.rule3Lead': 'Taksonomia i kontekst promptu:',
+    'contact.rule3Body':
+      ' oznacz każdą pracę jej gatunkiem (Pejzaże naturalne, Przestrzenie architektoniczne, Botanika i martwa natura, Fantastyka i surrealizm lub Abstrakcja i optyka), stylem wizualnym (Fotorealizm i optyka, Malarstwo i techniki płynne, Ilustracja i grafika warsztatowa lub Kinowy concept art) oraz krótkim 1–2 zdaniowym opisem koncepcji.',
+    'contact.rule4Lead': 'Czas odpowiedzi:',
+    'contact.rule4Body': ' na każde zgłoszenie odpowiadamy w ciągu 2 dni roboczych.',
+    'contact.formHeading': 'Wyślij wiadomość',
+    'contact.requiredNotePre': 'Wszystkie pola oznaczone ',
+    'contact.requiredNotePost': ' są wymagane i sprawdzane przed wysłaniem.',
+    'contact.nameLabel': 'Imię i nazwisko',
+    'contact.namePlaceholder': 'Anna Kowalska',
+    'contact.emailLabel': 'Adres e-mail',
+    'contact.emailPlaceholder': 'you@example.com',
+    'contact.phoneLabel': 'Numer telefonu',
+    'contact.phonePlaceholder': '+380 67 123 45 67',
+    'contact.topicLabel': 'Temat zgłoszenia',
+    'contact.topicDefault': 'Wybierz temat…',
+    'contact.topic1': 'Zgłoszenie pracy i modelu AI',
+    'contact.topic2': 'Propozycja przeglądu modelu AI',
+    'contact.topic3': 'Pytanie o styl wizualny i prompty',
+    'contact.topic4': 'Ogólne pytanie dotyczące galerii',
+    'contact.messageLabel': 'Wiadomość',
+    'contact.messagePlaceholder':
+      'Podaj nazwę modelu AI, styl wizualny oraz kontekst prac, które chcesz zaproponować do wystawy…',
+    'contact.xssNote': 'Walidacja po stronie klienta z bezpiecznym wyjściem tekstowym (ochrona XSS).',
+    'contact.submitBtn': 'Wyślij wiadomość →',
+    'contact.errNameShort': 'Wpisz co najmniej 2 znaki w polu imię i nazwisko.',
+    'contact.errNameInvalid': 'Imię i nazwisko może zawierać wyłącznie litery, spacje, myślniki lub apostrofy.',
+    'contact.errEmailEmpty': 'Wpisz swój adres e-mail.',
+    'contact.errEmailInvalid': 'Wpisz poprawny adres e-mail (np. name@studio.com).',
+    'contact.errPhoneEmpty': 'Wpisz swój numer telefonu.',
+    'contact.errPhoneInvalid':
+      'Wpisz poprawny numer telefonu zawierający od 10 do 15 cyfr (np. +380 67 123 45 67).',
+    'contact.errTopicEmpty': 'Wybierz temat zgłoszenia.',
+    'contact.errMsgShort': 'Wiadomość musi zawierać co najmniej 10 znaków.',
+    'contact.errMsgLong': 'Wiadomość może mieć maksymalnie 1 500 znaków.',
+    'contact.bannerErrTitle': 'Popraw zaznaczone pola',
+    'contact.bannerOkTitle': 'Wiadomość odebrana',
+    'contact.bannerOkDetail':
+      'Dziękujemy, {name}. Twoja wiadomość w temacie „{subject}” została zweryfikowana i przygotowana dla zespołu kuratorskiego Picto. Odpowiadamy w ciągu 2 dni roboczych.',
+    'contact.toastErr': 'Sprawdź pola formularza i popraw błędy walidacji.',
+    'contact.toastOk': 'Wiadomość wysłana. Dziękujemy za kontakt, {name}.',
+
+    // Feedback, Errors & Toasts
+    'err.emptyColName': 'Wpisz nazwę nowej kolekcji.',
+    'err.emptyColNameShort': 'Wpisz nazwę kolekcji.',
+    'err.colNameBlank': 'Nazwa kolekcji nie może być pusta.',
+    'err.duplicateCol': 'Kolekcja o takiej nazwie już istnieje. Wybierz inną nazwę.',
+    'err.duplicateColShort': 'Kolekcja o takiej nazwie już istnieje.',
+    'err.duplicateOtherCol': 'Inna kolekcja ma już taką nazwę.',
+    'err.maxCols': 'Osiągnięto maksymalny limit {max} kolekcji.',
+    'err.maxColsShort': 'Osiągnięto limit ({max} kolekcji).',
+    'err.storageSaveNew': 'Nie udało się zapisać nowej kolekcji w pamięci przeglądarki.',
+    'err.storageUpdateCol': 'Nie udało się zaktualizować kolekcji w pamięci przeglądarki.',
+    'err.storageRename': 'Nie udało się zmienić nazwy kolekcji.',
+    'err.storageClear': 'Nie udało się wyczyścić kolekcji w pamięci przeglądarki.',
+    'err.lastColDelete': 'Nie można usunąć ostatniej pozostałej kolekcji.',
+    'err.deleteCol': 'Nie udało się usunąć kolekcji.',
+    'err.catalogNetwork':
+      'Błąd sieci podczas wczytywania katalogu galerii. Sprawdź połączenie i spróbuj ponownie.',
+    'err.catalogHttp': 'Nie udało się wczytać katalogu galerii (HTTP {status}).',
+    'err.catalogJson': 'Plik katalogu galerii zawiera uszkodzony format JSON.',
+    'err.catalogStructure': 'Nieprawidłowa struktura katalogu: oczekiwano listy prac.',
+    'err.catalogEmpty': 'W katalogu galerii nie znaleziono poprawnych wpisów.',
+    'toast.added': 'Dodano „{art}” do „{col}”.',
+    'toast.removed': 'Usunięto „{art}” z „{col}”.',
+    'toast.limitReached': 'Kolekcja „{col}” osiągnęła limit {max} prac.',
+    'toast.limitSwitch':
+      'Kolekcja „{col}” osiągnęła limit {max} prac. Wybierz inną kolekcję lub utwórz nową.',
+    'toast.createdAndAdded': 'Utworzono „{col}” i dodano „{art}”.',
+    'toast.createdActive': 'Utworzono „{col}” — teraz to aktywna kolekcja do szybkiego zapisu.',
+    'toast.created': 'Utworzono kolekcję „{col}”.',
+    'toast.renamed': 'Zmieniono nazwę kolekcji na „{col}”.',
+    'toast.savedTitle': 'Zapisano nazwę „{col}”.',
+    'toast.cleared': 'Usunięto wszystkie prace z „{col}”.',
+    'toast.deleted': 'Usunięto kolekcję „{col}”.',
+    'toast.targetSwitched': 'Szybki zapis przełączono na „{col}”.',
+  },
 };
 
 /**
- * Safely read persisted language preference ('en' | 'uk').
- * @returns {'en' | 'uk'}
+ * Safely read persisted language preference ('uk' | 'pl' | 'en').
+ * @returns {'uk' | 'pl' | 'en'}
  */
 export function getLanguage() {
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (stored === 'uk' || stored === 'en') {
+      if (stored === 'uk' || stored === 'pl' || stored === 'en') {
         return stored;
       }
     }
@@ -681,11 +1015,14 @@ export function getLanguage() {
     typeof document !== 'undefined'
       ? document.documentElement?.dataset?.lang || document.documentElement?.lang
       : '';
-  return docLang === 'uk' ? 'uk' : 'en';
+  if (docLang === 'uk' || docLang === 'pl') {
+    return docLang;
+  }
+  return 'en';
 }
 
 /**
- * Select proper Ukrainian grammatical plural form (1 / 2-4 / 5-20).
+ * Select proper Ukrainian grammatical plural form (1, 21 / 2-4, 22-24 / 0, 5-20).
  * @param {number} count
  * @param {string} one
  * @param {string} few
@@ -702,7 +1039,24 @@ export function pluralUk(count, one, few, many) {
 }
 
 /**
- * Format localized count phrases with accurate EN/UK pluralization.
+ * Select proper Polish grammatical plural form (1 / 2-4, 22-24 / 0, 5-21, 25-31).
+ * @param {number} count
+ * @param {string} one
+ * @param {string} few
+ * @param {string} many
+ * @returns {string}
+ */
+export function pluralPl(count, one, few, many) {
+  const abs = Math.abs(Math.trunc(Number(count) || 0));
+  const mod10 = abs % 10;
+  const mod100 = abs % 100;
+  if (abs === 1) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+/**
+ * Format localized count phrases with accurate EN / UK / PL pluralization.
  */
 export function formatCountPhrase(kind, count, extra = null) {
   const lang = getLanguage();
@@ -713,6 +1067,9 @@ export function formatCountPhrase(kind, count, extra = null) {
     if (lang === 'uk') {
       return `Показано ${n} із ${total} ${pluralUk(total, 'роботи', 'робіт', 'робіт')}`;
     }
+    if (lang === 'pl') {
+      return `Wyświetlono ${n} z ${total} ${total === 1 ? 'pracy' : 'prac'}`;
+    }
     return `Showing ${n} of ${total} ${n === 1 ? 'artwork' : 'artworks'}`;
   }
 
@@ -720,12 +1077,18 @@ export function formatCountPhrase(kind, count, extra = null) {
     if (lang === 'uk') {
       return `${n} ${pluralUk(n, 'робота', 'роботи', 'робіт')}`;
     }
+    if (lang === 'pl') {
+      return `${n} ${pluralPl(n, 'praca', 'prace', 'prac')}`;
+    }
     return `${n} curated ${n === 1 ? 'piece' : 'pieces'}`;
   }
 
   if (kind === 'artworksCount') {
     if (lang === 'uk') {
       return `${n} ${pluralUk(n, 'робота', 'роботи', 'робіт')}`;
+    }
+    if (lang === 'pl') {
+      return `${n} ${pluralPl(n, 'praca', 'prace', 'prac')}`;
     }
     return `${n} ${n === 1 ? 'artwork' : 'artworks'}`;
   }
@@ -735,6 +1098,9 @@ export function formatCountPhrase(kind, count, extra = null) {
     if (lang === 'uk') {
       return `${n} / ${cap} ${pluralUk(cap, 'роботи', 'робіт', 'робіт')}`;
     }
+    if (lang === 'pl') {
+      return `${n} / ${cap} ${cap === 1 ? 'pracy' : 'prac'}`;
+    }
     return `${n} / ${cap} ${n === 1 ? 'piece' : 'pieces'}`;
   }
 
@@ -742,6 +1108,9 @@ export function formatCountPhrase(kind, count, extra = null) {
     const cap = Number(extra) || 12;
     if (lang === 'uk') {
       return `${n} / ${cap} ${pluralUk(cap, 'добірки', 'добірок', 'добірок')}`;
+    }
+    if (lang === 'pl') {
+      return `${n} / ${cap} kolekcji`;
     }
     return `${n} / ${cap} ${n === 1 ? 'collection' : 'collections'}`;
   }
@@ -751,6 +1120,9 @@ export function formatCountPhrase(kind, count, extra = null) {
     if (lang === 'uk') {
       return `${n} ${pluralUk(n, 'добірка', 'добірки', 'добірок')} ▾`;
     }
+    if (lang === 'pl') {
+      return `${n} ${pluralPl(n, 'kolekcja', 'kolekcje', 'kolekcji')} ▾`;
+    }
     return n === 1 ? '1 list ▾' : `${n} lists ▾`;
   }
 
@@ -758,6 +1130,9 @@ export function formatCountPhrase(kind, count, extra = null) {
     const colCount = Number(extra) || 1;
     if (lang === 'uk') {
       return `Добірки (${n} ${pluralUk(n, 'збережена робота', 'збережені роботи', 'збережених робіт')} у ${colCount} ${pluralUk(colCount, 'добірці', 'добірках', 'добірках')})`;
+    }
+    if (lang === 'pl') {
+      return `Kolekcje (${n} ${pluralPl(n, 'zapisana praca', 'zapisane prace', 'zapisanych prac')} w ${colCount} ${colCount === 1 ? 'kolekcji' : 'kolekcjach'})`;
     }
     return `Collections (${n} saved ${n === 1 ? 'artwork' : 'artworks'} across ${colCount} ${
       colCount === 1 ? 'collection' : 'collections'
@@ -769,6 +1144,9 @@ export function formatCountPhrase(kind, count, extra = null) {
     if (lang === 'uk') {
       return `${n} ${pluralUk(n, 'добірка', 'добірки', 'добірок')} · ${totalSaved} ${pluralUk(totalSaved, 'збережений ШІ-референс', 'збережені ШІ-референси', 'збережених ШІ-референсів')} у сховищі браузера.`;
     }
+    if (lang === 'pl') {
+      return `${n} ${pluralPl(n, 'kolekcja', 'kolekcje', 'kolekcji')} · ${totalSaved} ${pluralPl(totalSaved, 'zapisana referencja AI', 'zapisane referencje AI', 'zapisanych referencji AI')} w pamięci przeglądarki.`;
+    }
     return `${n} ${n === 1 ? 'collection' : 'collections'} · ${totalSaved} saved AI art ${
       totalSaved === 1 ? 'reference' : 'references'
     } stored locally in your browser.`;
@@ -779,12 +1157,18 @@ export function formatCountPhrase(kind, count, extra = null) {
     if (lang === 'uk') {
       return `${n} / ${max} ${pluralUk(max, 'символ', 'символи', 'символів')}`;
     }
+    if (lang === 'pl') {
+      return `${n} / ${max} ${pluralPl(max, 'znak', 'znaki', 'znaków')}`;
+    }
     return `${n} / ${max} characters`;
   }
 
   if (kind === 'fieldsNeedAttention') {
     if (lang === 'uk') {
       return `${n} ${pluralUk(n, 'поле потребує', 'поля потребують', 'полів потребують')} уваги перед відправкою звернення.`;
+    }
+    if (lang === 'pl') {
+      return `${n} ${pluralPl(n, 'pole wymaga', 'pola wymagają', 'pól wymaga')} poprawy przed wysłaniem wiadomości.`;
     }
     return `${n} ${n === 1 ? 'field needs' : 'fields need'} attention before your inquiry can be submitted.`;
   }
@@ -814,8 +1198,12 @@ export function t(key, vars = {}) {
  * @returns {string}
  */
 export function translateGenre(genre) {
-  if (getLanguage() === 'uk' && GENRE_UK_MAP[genre]) {
+  const lang = getLanguage();
+  if (lang === 'uk' && GENRE_UK_MAP[genre]) {
     return GENRE_UK_MAP[genre];
+  }
+  if (lang === 'pl' && GENRE_PL_MAP[genre]) {
+    return GENRE_PL_MAP[genre];
   }
   return genre;
 }
@@ -826,8 +1214,12 @@ export function translateGenre(genre) {
  * @returns {string}
  */
 export function translateStyle(style) {
-  if (getLanguage() === 'uk' && STYLE_UK_MAP[style]) {
+  const lang = getLanguage();
+  if (lang === 'uk' && STYLE_UK_MAP[style]) {
     return STYLE_UK_MAP[style];
+  }
+  if (lang === 'pl' && STYLE_PL_MAP[style]) {
+    return STYLE_PL_MAP[style];
   }
   return style;
 }
@@ -839,7 +1231,10 @@ export function translateStyle(style) {
  */
 export function getArtworkTitle(art) {
   if (!art) return '';
-  return getLanguage() === 'uk' && art.title_uk ? art.title_uk : art.title || '';
+  const lang = getLanguage();
+  if (lang === 'uk' && art.title_uk) return art.title_uk;
+  if (lang === 'pl' && art.title_pl) return art.title_pl;
+  return art.title || '';
 }
 
 /**
@@ -849,7 +1244,10 @@ export function getArtworkTitle(art) {
  */
 export function getArtworkDescription(art) {
   if (!art) return '';
-  return getLanguage() === 'uk' && art.description_uk ? art.description_uk : art.description || '';
+  const lang = getLanguage();
+  if (lang === 'uk' && art.description_uk) return art.description_uk;
+  if (lang === 'pl' && art.description_pl) return art.description_pl;
+  return art.description || '';
 }
 
 /**
@@ -858,15 +1256,17 @@ export function getArtworkDescription(art) {
  * @returns {string}
  */
 export function displayCollectionTitle(rawTitle) {
-  if (rawTitle === 'My Collection' && getLanguage() === 'uk') {
-    return 'Моя добірка';
+  if (rawTitle === 'My Collection') {
+    const lang = getLanguage();
+    if (lang === 'uk') return 'Моя добірка';
+    if (lang === 'pl') return 'Moja kolekcja';
   }
   return rawTitle;
 }
 
 /**
  * Apply translations to static HTML elements annotated with data-i18n* attributes
- * and synchronize language toggle buttons and document metadata.
+ * and synchronize 3-way language sliders and document metadata.
  * @param {Document | HTMLElement} [root=document]
  */
 export function applyTranslations(root = typeof document !== 'undefined' ? document : null) {
@@ -936,24 +1336,20 @@ export function applyTranslations(root = typeof document !== 'undefined' ? docum
     }
   });
 
-  // Sync EN / UA animated slider buttons
+  // Sync 3-position language sliders (desktop header + mobile hamburger menu)
   if (hasDoc && typeof document.querySelectorAll === 'function') {
-    document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
-      const isUk = lang === 'uk';
-      button.setAttribute('aria-pressed', String(isUk));
-      button.setAttribute('aria-label', t('lang.switchAria'));
-      button.setAttribute('title', t('lang.switchTitle'));
-      if (button.dataset) {
-        button.dataset.activeLang = lang;
+    document.querySelectorAll('[data-lang-switcher]').forEach((group) => {
+      if (group.dataset) {
+        group.dataset.activeLang = lang;
       }
+    });
 
-      const enSpan = button.querySelector('[data-lang-code="en"]');
-      const ukSpan = button.querySelector('[data-lang-code="uk"]');
-      if (enSpan && enSpan.classList) {
-        enSpan.classList.toggle('is-active', !isUk);
-      }
-      if (ukSpan && ukSpan.classList) {
-        ukSpan.classList.toggle('is-active', isUk);
+    document.querySelectorAll('[data-lang-set]').forEach((btn) => {
+      const targetLang = btn.getAttribute('data-lang-set') || btn.dataset?.langSet || '';
+      const isActive = targetLang === lang;
+      btn.setAttribute('aria-pressed', String(isActive));
+      if (btn.classList) {
+        btn.classList.toggle('is-active', isActive);
       }
     });
   }
@@ -961,11 +1357,11 @@ export function applyTranslations(root = typeof document !== 'undefined' ? docum
 
 /**
  * Set language, persist in localStorage, re-apply DOM translations, and notify modules.
- * @param {'en' | 'uk'} nextLang
- * @returns {'en' | 'uk'}
+ * @param {'uk' | 'pl' | 'en'} nextLang
+ * @returns {'uk' | 'pl' | 'en'}
  */
 export function setLanguage(nextLang) {
-  const normalized = nextLang === 'uk' ? 'uk' : 'en';
+  const normalized = nextLang === 'uk' || nextLang === 'pl' ? nextLang : 'en';
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       window.localStorage.setItem(LANG_STORAGE_KEY, normalized);
@@ -993,11 +1389,13 @@ export function setLanguage(nextLang) {
 }
 
 /**
- * Toggle between English and Ukrainian.
- * @returns {'en' | 'uk'}
+ * Cycle through supported languages (uk → pl → en → uk).
+ * @returns {'uk' | 'pl' | 'en'}
  */
 export function toggleLanguage() {
-  return setLanguage(getLanguage() === 'uk' ? 'en' : 'uk');
+  const idx = SUPPORTED_LANGS.indexOf(getLanguage());
+  const next = SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
+  return setLanguage(next);
 }
 
 /**
@@ -1010,13 +1408,14 @@ export function initI18n() {
   applyTranslations(document);
 
   if (typeof document.querySelectorAll === 'function') {
-    document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
+    document.querySelectorAll('[data-lang-set]').forEach((button) => {
       if (button.dataset?.langBound) return;
       if (button.dataset) {
         button.dataset.langBound = 'true';
       }
       button.addEventListener('click', () => {
-        toggleLanguage();
+        const targetLang = button.getAttribute('data-lang-set') || button.dataset?.langSet || 'en';
+        setLanguage(/** @type {'uk' | 'pl' | 'en'} */ (targetLang));
       });
     });
   }

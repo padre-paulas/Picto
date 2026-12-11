@@ -18,7 +18,9 @@ import {
   toggleArtworkInCollection,
 } from './storage.js';
 import {
+  GENRE_PL_MAP,
   GENRE_UK_MAP,
+  STYLE_PL_MAP,
   STYLE_UK_MAP,
   applyTranslations,
   displayCollectionTitle,
@@ -32,7 +34,7 @@ import {
 
 /**
  * Pure multi-criteria filter using logical AND across all active filters.
- * Supports bilingual keyword matching across both English and Ukrainian metadata.
+ * Supports trilingual keyword matching across English, Ukrainian, and Polish metadata.
  * @param {Array<Record<string, any>>} artworks
  * @param {{ genre?: string, artist?: string, technique?: string, query?: string }} filters
  * @returns {Array<Record<string, any>>}
@@ -53,14 +55,18 @@ export function filterArtworks(artworks, filters = {}) {
       const searchable = [
         artwork.title,
         artwork.title_uk || '',
+        artwork.title_pl || '',
         artwork.artist,
         artwork.provider || '',
         artwork.genre,
         GENRE_UK_MAP[artwork.genre] || '',
+        GENRE_PL_MAP[artwork.genre] || '',
         artwork.technique,
         STYLE_UK_MAP[artwork.technique] || '',
+        STYLE_PL_MAP[artwork.technique] || '',
         artwork.description || '',
         artwork.description_uk || '',
+        artwork.description_pl || '',
         String(artwork.year || ''),
       ]
         .join(' ')
